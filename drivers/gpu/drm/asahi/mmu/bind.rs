@@ -133,10 +133,11 @@ impl Vm {
         while index < batch.ops.len() {
             let result = match &mut batch.ops[index] {
                 PreparedUserBindOp::Map(map) => {
+                    self.wait_for_object_cleanup(&map.gem)?;
                     // SAFETY: See `lock_vm()`. As in `Vm::bind_object()`, the object itself is
                     // not locked: the map step may still populate its pages.
                     let mut inner = unsafe { self.gpuvm.exec_lock(None, true)? };
-                    match self.mapping_commit() {
+                    match self.mapping_commit_object(&map.gem) {
                         Ok(commit) => {
                             let (flags, repeat) = if map.single_page {
                                 (GpuVaFlag::REPEAT.into(), UAT_PGSZ as u32)
@@ -170,6 +171,10 @@ impl Vm {
                             drop(commit);
                             drop(retired);
                             Some(result)
+                        }
+                        Err(error) if error == EAGAIN => {
+                            drop(inner);
+                            continue;
                         }
                         Err(error) if error == EIO => {
                             drop(inner);

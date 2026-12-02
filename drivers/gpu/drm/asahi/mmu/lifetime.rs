@@ -439,8 +439,41 @@ impl Vm {
         self.retain_job()
     }
 
+    /// A close cleanup owns the old mappings of a GEM, even if the same
+    /// dma-buf is imported again before the previous GPU job retires.
+    /// Never let that cleanup remove a newly accepted bind. Wait outside
+    /// GPUVM reservations, then recheck while acquiring map admission.
+    pub(super) fn wait_for_object_cleanup(&self, gem: &gem::Object) -> Result {
+        let Some(lifetime) = self.lifetime.as_ref() else { return Ok(()); };
+        let mut state = lifetime.state.lock();
+        let mut remaining = msecs_to_jiffies(ADMISSION_WAIT_MS);
+        loop {
+            if state.closed { return Err(ENOENT); }
+            if state.blocked || self.status.as_ref().is_some_and(|s| s.get() != 0) {
+                return Err(EIO);
+            }
+            if !state.draining && !state.objects.iter().any(|o| core::ptr::eq(&**o, gem)) {
+                return Ok(());
+            }
+            if remaining == 0 { return Err(EBUSY); }
+            remaining = match lifetime.changed.wait_interruptible_timeout(&mut state, remaining) {
+                CondVarTimeoutResult::Signal { .. } => return Err(ERESTARTSYS),
+                CondVarTimeoutResult::Timeout => 0,
+                CondVarTimeoutResult::Woken { jiffies } => jiffies,
+            };
+        }
+    }
+
     /// Called only after the GPUVM exec/reservation locks have been acquired.
     pub(super) fn mapping_commit(&self) -> Result<Option<MappingCommit>> {
+        self.mapping_commit_inner(None)
+    }
+
+    pub(super) fn mapping_commit_object(&self, gem: &gem::Object) -> Result<Option<MappingCommit>> {
+        self.mapping_commit_inner(Some(gem))
+    }
+
+    fn mapping_commit_inner(&self, gem: Option<&gem::Object>) -> Result<Option<MappingCommit>> {
         let Some(lifetime) = self.lifetime.as_ref() else {
             return Ok(None);
         };
@@ -450,6 +483,11 @@ impl Vm {
         }
         if state.blocked {
             return Err(EIO);
+        }
+        if let Some(gem) = gem {
+            if state.draining || state.objects.iter().any(|o| core::ptr::eq(&**o, gem)) {
+                return Err(EAGAIN);
+            }
         }
         state.commits = state.commits.checked_add(1).ok_or(EOVERFLOW)?;
         Ok(Some(MappingCommit {
