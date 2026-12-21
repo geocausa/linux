@@ -53,6 +53,18 @@ jobs:
           - part: tools
             config: |
               paths: [tools]
+              paths-ignore: [tools/testing/selftests]
+          - part: selftests
+            config: |
+              paths: [tools/testing/selftests]
+              paths-ignore: [tools/testing/selftests/bpf]
+          - part: bpf-tests
+            config: |
+              paths: [tools/testing/selftests/bpf]
+              paths-ignore: [tools/testing/selftests/bpf/progs]
+          - part: bpf-programs
+            config: |
+              paths: [tools/testing/selftests/bpf/progs]
           - part: gpu-amd
             config: |
               paths: [drivers/gpu/drm/amd]
