@@ -1,0 +1,146 @@
+name: Kernel CodeQL
+
+on:
+  push:
+    branches: [asahi]
+  pull_request:
+    branches: [asahi]
+  schedule:
+    - cron: '23 3 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.part }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include:
+          - part: python
+            language: python
+          - part: rust
+            language: rust
+          # Each C/C++ job gets a separate database and a stable upload category.
+          # Keep shared headers available. Only filter the analysis inputs.
+          # The core and drivers entries cover new directories by default.
+          - part: core
+            config: |
+              paths-ignore: [arch, drivers, fs, net, sound, tools]
+          - part: arch
+            config: |
+              paths: [arch]
+              paths-ignore: [arch/x86, arch/powerpc, arch/mips]
+          - part: arch-pc
+            config: |
+              paths: [arch/x86, arch/powerpc, arch/mips]
+          - part: filesystems
+            config: |
+              paths: [fs]
+          - part: net
+            config: |
+              paths: [net]
+          - part: audio
+            config: |
+              paths: [sound]
+          - part: tools
+            config: |
+              paths: [tools]
+          - part: gpu-amd
+            config: |
+              paths: [drivers/gpu/drm/amd]
+          - part: gpu
+            config: |
+              paths: [drivers/gpu]
+              paths-ignore: [drivers/gpu/drm/amd]
+          - part: ethernet
+            config: |
+              paths: [drivers/net]
+              paths-ignore: [drivers/net/wireless, drivers/net/ethernet/intel,
+                drivers/net/ethernet/mellanox, drivers/net/ethernet/broadcom,
+                drivers/net/ethernet/marvell, drivers/net/ethernet/qlogic]
+          - part: net-adapters
+            config: |
+              paths: [drivers/net/ethernet/intel, drivers/net/ethernet/mellanox,
+                drivers/net/ethernet/broadcom, drivers/net/ethernet/marvell,
+                drivers/net/ethernet/qlogic]
+          - part: wireless
+            config: |
+              paths: [drivers/net/wireless]
+          - part: media
+            config: |
+              paths: [drivers/media]
+          - part: storage
+            config: |
+              paths: [drivers/scsi, drivers/md, drivers/mtd, drivers/mmc, drivers/ata,
+                drivers/block, drivers/nvme, drivers/ufs]
+          - part: clocks
+            config: |
+              paths: [drivers/clk, drivers/pinctrl, drivers/gpio]
+          - part: peripherals
+            config: |
+              paths: [drivers/usb, drivers/iio, drivers/input, drivers/hid, drivers/hwmon,
+                drivers/tty]
+          - part: interconnect
+            config: |
+              paths: [drivers/infiniband, drivers/pci, drivers/phy, drivers/dma, drivers/spi,
+                drivers/i2c, drivers/interconnect, drivers/iommu, drivers/target, drivers/s390]
+          - part: platform
+            config: |
+              paths: [drivers/acpi, drivers/firmware, drivers/platform, drivers/mfd,
+                drivers/regulator, drivers/soc, drivers/power, drivers/base, drivers/cpufreq,
+                drivers/thermal, drivers/rtc, drivers/irqchip, drivers/watchdog, drivers/edac]
+          - part: misc
+            config: |
+              paths: [drivers/video, drivers/staging, drivers/crypto, drivers/accel,
+                drivers/comedi, drivers/misc, drivers/char, drivers/leds, drivers/perf,
+                drivers/bluetooth, drivers/hwtracing]
+          - part: drivers
+            config: |
+              paths: [drivers]
+              paths-ignore: [drivers/accel, drivers/acpi, drivers/ata, drivers/base,
+                drivers/block, drivers/bluetooth, drivers/char, drivers/clk, drivers/comedi,
+                drivers/cpufreq, drivers/crypto, drivers/dma, drivers/edac, drivers/firmware,
+                drivers/gpio, drivers/gpu, drivers/hid, drivers/hwmon, drivers/hwtracing,
+                drivers/i2c, drivers/iio, drivers/infiniband, drivers/input,
+                drivers/interconnect, drivers/iommu, drivers/irqchip, drivers/leds, drivers/md,
+                drivers/media, drivers/mfd, drivers/misc, drivers/mmc, drivers/mtd, drivers/net,
+                drivers/nvme, drivers/pci, drivers/perf, drivers/phy, drivers/pinctrl,
+                drivers/platform, drivers/power, drivers/regulator, drivers/rtc, drivers/s390,
+                drivers/scsi, drivers/soc, drivers/spi, drivers/staging, drivers/target,
+                drivers/thermal, drivers/tty, drivers/ufs, drivers/usb, drivers/video,
+                drivers/watchdog]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language || 'c-cpp' }}
+          build-mode: none
+          config: ${{ matrix.config }}
+
+      - name: Check runner storage
+        run: df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+
+      - name: Analyze and upload
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: ${{ matrix.language && format('/language:{0}', matrix.language) || format('/language:c-cpp/part:{0}', matrix.part) }}
+          upload-database: false
+          wait-for-processing: true
+
+      - name: Record remaining storage
+        if: always()
+        run: df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
