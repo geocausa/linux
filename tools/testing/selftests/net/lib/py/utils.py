@@ -296,7 +296,8 @@ def rand_ports(count, stype=socket.SOCK_STREAM):
         for _ in range(count):
             s = socket.socket(socket.AF_INET6, stype)
             sockets.append(s)
-            s.bind(("", 0))
+            # Reserve the port locally without exposing a test socket.
+            s.bind(("::1", 0))
             ports.append(s.getsockname()[1])
     finally:
         for s in sockets:

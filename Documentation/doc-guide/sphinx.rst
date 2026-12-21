@@ -139,9 +139,12 @@ the minimal version will still be supported. Nowadays, it is
 becoming harder to do that on modern distributions, as it is not
 possible to install with Python 3.13 and above.
 
-Testing with the lowest supported Python version as defined at
-Documentation/process/changes.rst can be done by creating
-a venv with it with, and install minimal requirements with::
+The requirements file uses Sphinx 4.5.0 so that the documentation
+can be tested with Jinja2 3.1.6 or newer. This environment does
+not test the historical Sphinx 3.4.3 compatibility floor.
+
+To test with the lowest supported Python version listed in
+Documentation/process/changes.rst, create a virtual environment::
 
 	/usr/bin/python3.9 -m venv sphinx_min
 	. sphinx_min/bin/activate
