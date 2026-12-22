@@ -90,6 +90,11 @@ static void qcomtee_get_async_buffer(struct qcomtee_object_invoke_ctx *oic,
 			offset += qcomtee_msg_offset_align(msg->args[i].b.size);
 	}
 
+	if (offset > oic->out_msg.size) {
+		async_buffer->addr = oic->out_msg.addr;
+		async_buffer->size = 0;
+		return;
+	}
 	async_buffer->addr = oic->out_msg.addr + offset;
 	async_buffer->size = oic->out_msg.size - offset;
 }
@@ -108,16 +113,24 @@ static size_t async_release(struct qcomtee_object_invoke_ctx *oic,
 {
 	struct qcomtee_async_release_msg *msg;
 	struct qcomtee_object *object;
-	int i;
+	size_t len;
+	u32 count, i;
 
 	msg = (struct qcomtee_async_release_msg *)async_msg;
+	if (size < sizeof(*msg))
+		return 0;
 
-	for (i = 0; i < msg->counts; i++) {
+	count = READ_ONCE(msg->counts);
+	len = struct_size(msg, object_ids, count);
+	if (len > size)
+		return 0;
+
+	for (i = 0; i < count; i++) {
 		object = qcomtee_idx_erase(oic, msg->object_ids[i]);
 		qcomtee_object_put(object);
 	}
 
-	return struct_size(msg, object_ids, msg->counts);
+	return len;
 }
 
 /**
@@ -131,12 +144,13 @@ void qcomtee_fetch_async_reqs(struct qcomtee_object_invoke_ctx *oic)
 {
 	struct qcomtee_async_msg_hdr *async_msg;
 	struct qcomtee_buffer async_buffer;
-	size_t consumed, used = 0;
+	size_t consumed, remaining, used = 0;
 	u16 major_ver;
 
 	qcomtee_get_async_buffer(oic, &async_buffer);
+	remaining = async_buffer.size;
 
-	while (async_buffer.size - used > QCOMTEE_ASYNC_MSG_ZERO) {
+	while (remaining > QCOMTEE_ASYNC_MSG_ZERO) {
 		async_msg = (struct qcomtee_async_msg_hdr *)(async_buffer.addr +
 							     used);
 		/*
@@ -157,8 +171,7 @@ void qcomtee_fetch_async_reqs(struct qcomtee_object_invoke_ctx *oic)
 
 		switch (async_msg->op) {
 		case QCOMTEE_MSG_OBJECT_OP_RELEASE:
-			consumed = async_release(oic, async_msg,
-						 async_buffer.size - used);
+			consumed = async_release(oic, async_msg, remaining);
 			break;
 		default:
 			pr_err("Unsupported async message %u\n", async_msg->op);
@@ -173,7 +186,11 @@ void qcomtee_fetch_async_reqs(struct qcomtee_object_invoke_ctx *oic)
 		}
 
 		/* Next async message. */
-		used += qcomtee_msg_offset_align(consumed);
+		consumed = qcomtee_msg_offset_align(consumed);
+		if (!consumed || consumed > remaining)
+			goto out;
+		used += consumed;
+		remaining -= consumed;
 	}
 
 out:
