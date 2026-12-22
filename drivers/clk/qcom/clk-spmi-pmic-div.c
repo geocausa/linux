@@ -72,9 +72,9 @@ __spmi_pmic_clkdiv_set_enable_state(struct clkdiv *clkdiv, bool enable,
 		return ret;
 
 	if (enable)
-		ndelay((2 + 3 * div) * ns);
+		ndelay((2 + 3UL * div) * ns);
 	else
-		ndelay(3 * div * ns);
+		ndelay(3UL * div * ns);
 
 	return 0;
 }

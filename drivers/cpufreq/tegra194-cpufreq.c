@@ -738,7 +738,7 @@ static int tegra194_cpufreq_probe(struct platform_device *pdev)
 			return PTR_ERR(data->regs);
 	}
 
-	data->cpu_data = devm_kcalloc(&pdev->dev, data->soc->num_clusters *
+	data->cpu_data = devm_kcalloc(&pdev->dev, (size_t)data->soc->num_clusters *
 				      data->soc->maxcpus_per_cluster,
 				      sizeof(*data->cpu_data), GFP_KERNEL);
 	if (!data->cpu_data)

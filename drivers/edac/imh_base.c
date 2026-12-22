@@ -162,7 +162,7 @@ static void imc_release(struct device *dev)
 static int __get_ddr_munits(struct res_config *cfg, struct skx_dev *d,
 			    bool north, int lmc)
 {
-	unsigned long size = cfg->ddr_chan_mmio_sz * cfg->ddr_chan_num;
+	unsigned long size = (unsigned long)cfg->ddr_chan_mmio_sz * cfg->ddr_chan_num;
 	unsigned long bitmap = get_imc_bitmap(cfg, d->pkg, north);
 	void __iomem *mbase;
 	struct device *dev;

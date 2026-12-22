@@ -380,7 +380,7 @@ static int qat_hal_check_ae_alive(struct icp_qat_fw_loader_handle *handle)
 {
 	unsigned long ae_mask = handle->hal_handle->ae_mask;
 	unsigned int base_cnt, cur_cnt;
-	unsigned char ae;
+	unsigned int ae;
 	int times = MAX_RETRY_TIMES;
 
 	for_each_set_bit(ae, &ae_mask, handle->hal_handle->ae_max_num) {
@@ -419,7 +419,7 @@ static void qat_hal_reset_timestamp(struct icp_qat_fw_loader_handle *handle)
 {
 	unsigned long ae_mask = handle->hal_handle->ae_mask;
 	unsigned int misc_ctl_csr, misc_ctl;
-	unsigned char ae;
+	unsigned int ae;
 
 	misc_ctl_csr = handle->chip_info->misc_ctl_csr;
 	/* stop the timestamp timers */
@@ -477,7 +477,7 @@ int qat_hal_clr_reset(struct icp_qat_fw_loader_handle *handle)
 	unsigned int reset_mask = handle->chip_info->icp_rst_mask;
 	unsigned int reset_csr = handle->chip_info->icp_rst_csr;
 	unsigned long ae_mask = handle->hal_handle->ae_mask;
-	unsigned char ae = 0;
+	unsigned int ae = 0;
 	unsigned int times = 100;
 	unsigned int csr_val;
 
@@ -606,7 +606,7 @@ static void qat_hal_enable_ctx(struct icp_qat_fw_loader_handle *handle,
 static void qat_hal_clear_xfer(struct icp_qat_fw_loader_handle *handle)
 {
 	unsigned long ae_mask = handle->hal_handle->ae_mask;
-	unsigned char ae;
+	unsigned int ae;
 	unsigned short reg;
 
 	for_each_set_bit(ae, &ae_mask, handle->hal_handle->ae_max_num) {
@@ -622,7 +622,7 @@ static void qat_hal_clear_xfer(struct icp_qat_fw_loader_handle *handle)
 static int qat_hal_clear_gpr(struct icp_qat_fw_loader_handle *handle)
 {
 	unsigned long ae_mask = handle->hal_handle->ae_mask;
-	unsigned char ae;
+	unsigned int ae;
 	unsigned int ctx_mask = ICP_QAT_UCLO_AE_ALL_CTX;
 	int times = MAX_RETRY_TIMES;
 	unsigned int csr_val = 0;
@@ -690,7 +690,7 @@ static int qat_hal_chip_init(struct icp_qat_fw_loader_handle *handle,
 	struct adf_bar *sram_bar;
 	unsigned int csr_val = 0;
 	unsigned long ae_mask;
-	unsigned char ae = 0;
+	unsigned int ae = 0;
 	int ret = 0;
 
 	handle->pci_dev = pci_info->pci_dev;
@@ -898,7 +898,7 @@ int qat_hal_start(struct icp_qat_fw_loader_handle *handle)
 	u32 wakeup_val = handle->chip_info->wakeup_event_val;
 	u32 fcu_ctl_csr, fcu_sts_csr;
 	unsigned int fcu_sts;
-	unsigned char ae;
+	unsigned int ae;
 	u32 ae_ctr = 0;
 	int retry = 0;
 

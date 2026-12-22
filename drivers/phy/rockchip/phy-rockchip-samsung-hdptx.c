@@ -2025,7 +2025,7 @@ static void rk_hdptx_phy_set_voltage(struct rk_hdptx_phy *hdptx,
 static int rk_hdptx_phy_set_voltages(struct rk_hdptx_phy *hdptx,
 				     struct phy_configure_opts_dp *dp)
 {
-	u8 lane;
+	unsigned int lane;
 	u32 status;
 	int ret;
 

@@ -765,7 +765,7 @@ static void fwnet_receive_broadcast(struct fw_iso_context *context,
 
 	spin_lock_irqsave(&dev->lock, flags);
 
-	offset = dev->rcv_buffer_size * dev->broadcast_rcv_next_ptr;
+	offset = (unsigned long)dev->rcv_buffer_size * dev->broadcast_rcv_next_ptr;
 	buf_ptr = dev->broadcast_rcv_buffer_ptrs[dev->broadcast_rcv_next_ptr++];
 	if (dev->broadcast_rcv_next_ptr == dev->num_broadcast_rcv_ptrs)
 		dev->broadcast_rcv_next_ptr = 0;

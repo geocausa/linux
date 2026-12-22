@@ -452,7 +452,7 @@ static inline void meson_spicc_setup_burst(struct meson_spicc_device *spicc)
 	/* Setup Xfer variables */
 	spicc->tx_remain = burst_len;
 	spicc->rx_remain = burst_len;
-	spicc->xfer_remain -= burst_len * spicc->bytes_per_word;
+	spicc->xfer_remain -= (unsigned long)burst_len * spicc->bytes_per_word;
 
 	/* Setup burst length */
 	writel_bits_relaxed(SPICC_BURSTLENGTH_MASK,

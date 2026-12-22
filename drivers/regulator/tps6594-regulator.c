@@ -719,7 +719,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
 		of_node_put(np);
 	}
 
-	reg_irq_nb = desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
+	reg_irq_nb = (size_t)desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
 
 	irq_data = devm_kmalloc_array(tps->dev, reg_irq_nb,
 				      sizeof(struct tps6594_regulator_irq_data), GFP_KERNEL);

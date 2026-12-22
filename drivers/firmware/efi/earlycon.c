@@ -78,7 +78,7 @@ static void efi_earlycon_clear_scanline(unsigned int y, const struct screen_info
 	u16 len;
 
 	len = si->lfb_linelength;
-	dst = efi_earlycon_map(y*len, len);
+	dst = efi_earlycon_map((unsigned long)y*len, len);
 	if (!dst)
 		return;
 
@@ -104,11 +104,11 @@ static void efi_earlycon_scroll_up(const struct screen_info *si)
 	height = si->lfb_height;
 
 	for (i = 0; i < height - font->height; i++) {
-		dst = efi_earlycon_map(i*len, len);
+		dst = efi_earlycon_map((unsigned long)i*len, len);
 		if (!dst)
 			return;
 
-		src = efi_earlycon_map((i + font->height) * len, len);
+		src = efi_earlycon_map((unsigned long)(i + font->height) * len, len);
 		if (!src) {
 			efi_earlycon_unmap(dst, len);
 			return;
@@ -166,7 +166,7 @@ efi_earlycon_write(struct console *con, const char *str, unsigned int num)
 		for (h = 0; h < font->height; h++) {
 			unsigned int n, x;
 
-			dst = efi_earlycon_map((efi_y + h) * len, len);
+			dst = efi_earlycon_map((unsigned long)(efi_y + h) * len, len);
 			if (!dst)
 				return;
 

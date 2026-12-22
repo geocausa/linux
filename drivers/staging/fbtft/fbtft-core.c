@@ -266,8 +266,8 @@ static void fbtft_update_display(struct fbtft_par *par, unsigned int start_line,
 		par->fbtftops.set_addr_win(par, 0, start_line,
 				par->info->var.xres - 1, end_line);
 
-	offset = start_line * par->info->fix.line_length;
-	len = (end_line - start_line + 1) * par->info->fix.line_length;
+	offset = (size_t)start_line * par->info->fix.line_length;
+	len = (size_t)(end_line - start_line + 1) * par->info->fix.line_length;
 	ret = par->fbtftops.write_vmem(par, offset, len);
 	if (ret < 0)
 		dev_err(par->info->device,
@@ -574,7 +574,7 @@ struct fb_info *fbtft_framebuffer_alloc(struct fbtft_display *display,
 
 	if (display->gamma_num && display->gamma_len) {
 		gamma_curves = devm_kcalloc(dev,
-					    display->gamma_num *
+					    (size_t)display->gamma_num *
 					    display->gamma_len,
 					    sizeof(gamma_curves[0]),
 					    GFP_KERNEL);

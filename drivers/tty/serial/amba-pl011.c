@@ -2211,7 +2211,7 @@ pl011_set_termios(struct uart_port *port, struct ktermios *termios,
 	if (uap->vendor->set_uartclk_rate) {
 		int err;
 
-		err = clk_set_rate(uap->clk, baud * clkdiv);
+		err = clk_set_rate(uap->clk, (unsigned long)baud * clkdiv);
 		if (err) {
 			dev_err(port->dev, "Failed to set clock rate: %d\n", err);
 			return;

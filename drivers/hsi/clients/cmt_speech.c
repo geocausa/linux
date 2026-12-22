@@ -810,7 +810,7 @@ static void set_buffer_sizes(struct cs_hsi_iface *hi, int rx_bufs, int tx_bufs)
 static int check_buf_params(struct cs_hsi_iface *hi,
 					const struct cs_buffer_config *buf_cfg)
 {
-	size_t buf_size_aligned = L1_CACHE_ALIGN(buf_cfg->buf_size) *
+	size_t buf_size_aligned = (size_t)L1_CACHE_ALIGN(buf_cfg->buf_size) *
 					(buf_cfg->rx_bufs + buf_cfg->tx_bufs);
 	size_t ctrl_size_aligned = L1_CACHE_ALIGN(sizeof(*hi->mmap_cfg));
 	int r = 0;

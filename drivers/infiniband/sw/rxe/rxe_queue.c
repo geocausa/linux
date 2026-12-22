@@ -84,7 +84,7 @@ struct rxe_queue *rxe_queue_init(struct rxe_dev *rxe, int *num_elem,
 	num_slots = roundup_pow_of_two(num_slots);
 	q->index_mask = num_slots - 1;
 
-	buf_size = sizeof(struct rxe_queue_buf) + num_slots * elem_size;
+	buf_size = sizeof(struct rxe_queue_buf) + (unsigned long)num_slots * elem_size;
 
 	q->buf = vmalloc_user(buf_size);
 	if (!q->buf)

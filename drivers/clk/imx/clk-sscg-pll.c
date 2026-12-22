@@ -348,7 +348,7 @@ static unsigned long clk_sscg_pll_recalc_rate(struct clk_hw *hw,
 		do_div(temp64, (divr2 + 1) * (divq + 1));
 	} else {
 		temp64 *= 2;
-		temp64 *= (divf1 + 1) * (divf2 + 1);
+		temp64 *= (unsigned long long)(divf1 + 1) * (divf2 + 1);
 		do_div(temp64, (divr1 + 1) * (divr2 + 1) * (divq + 1));
 	}
 

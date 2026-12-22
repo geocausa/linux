@@ -748,7 +748,7 @@ static int s3c64xx_spi_config(struct s3c64xx_spi_driver_data *sdd)
 	writel(val, regs + S3C64XX_SPI_MODE_CFG);
 
 	if (sdd->port_conf->clk_from_cmu) {
-		ret = clk_set_rate(sdd->src_clk, sdd->cur_speed * div);
+		ret = clk_set_rate(sdd->src_clk, (unsigned long)sdd->cur_speed * div);
 		if (ret)
 			return ret;
 		sdd->cur_speed = clk_get_rate(sdd->src_clk) / div;

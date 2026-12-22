@@ -360,7 +360,7 @@ static int inject_ecc_fn(void *arg)
 		 */
 		asm volatile("dc civac, %0\n"
 			     "dsb sy\n"
-			     : : "r"(addr + i * cline_size));
+			     : : "r"(addr + (unsigned long)i * cline_size));
 	}
 
 	for (i = 0; i < lines; i++) {
@@ -370,7 +370,7 @@ static int inject_ecc_fn(void *arg)
 		 * and ECC corruption according to the masks set.
 		 */
 		__asm__ volatile("sys #0,c11,C1,#2, %0\n"
-				 : : "r"(phys + i * cline_size));
+				 : : "r"(phys + (unsigned long)i * cline_size));
 	}
 
 	for (i = 0; i < lines; i++) {
@@ -380,7 +380,7 @@ static int inject_ecc_fn(void *arg)
 		 * from the DRAM and an error interrupt
 		 */
 		__asm__ volatile("sys #0,c11,C1,#1, %0"
-				 : : "r"(phys + i * cline_size));
+				 : : "r"(phys + (unsigned long)i * cline_size));
 	}
 
 	for (i = 0; i < lines; i++) {
@@ -391,7 +391,7 @@ static int inject_ecc_fn(void *arg)
 		 */
 		asm volatile("dc ivac, %0\n"
 			     "dsb sy\n"
-			     : : "r"(addr + i * cline_size));
+			     : : "r"(addr + (unsigned long)i * cline_size));
 	}
 
 	return 0;

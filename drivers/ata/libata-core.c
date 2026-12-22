@@ -1186,10 +1186,10 @@ static u64 ata_id_n_sectors(const u16 *id)
 	}
 
 	if (ata_id_current_chs_valid(id))
-		return (u32)id[ATA_ID_CUR_CYLS] * (u32)id[ATA_ID_CUR_HEADS] *
+		return (u64)id[ATA_ID_CUR_CYLS] * (u32)id[ATA_ID_CUR_HEADS] *
 		       (u32)id[ATA_ID_CUR_SECTORS];
 
-	return (u32)id[ATA_ID_CYLS] * (u32)id[ATA_ID_HEADS] *
+	return (u64)id[ATA_ID_CYLS] * (u32)id[ATA_ID_HEADS] *
 	       (u32)id[ATA_ID_SECTORS];
 }
 

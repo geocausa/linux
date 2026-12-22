@@ -397,7 +397,7 @@ static int mchp_core_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm
 	prescale = readb_relaxed(mchp_core_pwm->base + MCHPCOREPWM_PRESCALE);
 	period_steps = readb_relaxed(mchp_core_pwm->base + MCHPCOREPWM_PERIOD);
 
-	state->period = (period_steps + 1) * (prescale + 1);
+	state->period = (u64)(period_steps + 1) * (prescale + 1);
 	state->period *= NSEC_PER_SEC;
 	state->period = DIV64_U64_ROUND_UP(state->period, rate);
 

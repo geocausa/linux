@@ -219,7 +219,7 @@ static int tmp51x_get_value(struct tmp51x_data *data, u8 reg, u8 pos,
 	case TMP51X_POWER_RESULT:
 	case TMP51X_POWER_LIMIT:
 		// Power = (current * BusVoltage) / 5000
-		*val = regval * data->pwr_lsb_uw;
+		*val = (long)regval * data->pwr_lsb_uw;
 		break;
 	case TMP51X_BUS_CURRENT_RESULT:
 		// Current = (ShuntVoltage * CalibrationRegister) / 4096

@@ -220,7 +220,7 @@ cxgbit_copy_frags(struct sk_buff *skb, const struct pkt_gl *gl,
 		  unsigned int offset)
 {
 	u8 skb_frag_idx = skb_shinfo(skb)->nr_frags;
-	u8 i;
+	unsigned int i;
 
 	/* usually there's just one frag */
 	__skb_fill_page_desc(skb, skb_frag_idx, gl->frags[0].page,

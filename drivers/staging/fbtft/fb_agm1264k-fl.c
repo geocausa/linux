@@ -284,7 +284,7 @@ static int write_vmem(struct fbtft_par *par, size_t offset, size_t len)
 
 	/* buffer to convert RGB565 -> grayscale16 -> Dithered image 1bpp */
 	signed short *convert_buf = kmalloc_objs(signed short,
-						 par->info->var.xres * par->info->var.yres,
+						 (size_t)par->info->var.xres * par->info->var.yres,
 						 GFP_NOIO);
 
 	if (!convert_buf)

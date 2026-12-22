@@ -63,7 +63,8 @@ static struct drbd_state_change *alloc_state_change(unsigned int n_devices, unsi
 	size = sizeof(struct drbd_state_change) +
 	       n_devices * sizeof(struct drbd_device_state_change) +
 	       n_connections * sizeof(struct drbd_connection_state_change) +
-	       n_devices * n_connections * sizeof(struct drbd_peer_device_state_change);
+	       (unsigned long)n_devices * n_connections *
+		sizeof(struct drbd_peer_device_state_change);
 	state_change = kmalloc(size, gfp);
 	if (!state_change)
 		return NULL;

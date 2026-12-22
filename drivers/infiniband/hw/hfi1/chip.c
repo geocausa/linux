@@ -6828,7 +6828,7 @@ static void rxe_freeze(struct hfi1_devdata *dd)
 static void rxe_kernel_unfreeze(struct hfi1_devdata *dd)
 {
 	u32 rcvmask;
-	u16 i;
+	unsigned int i;
 	struct hfi1_ctxtdata *rcd;
 
 	/* enable all kernel contexts */

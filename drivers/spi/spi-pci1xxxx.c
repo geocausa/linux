@@ -325,7 +325,8 @@ static void pci1xxxx_spi_dma_config(struct pci1xxxx_spi *spi_bus)
 static int pci1xxxx_spi_dma_init(struct pci1xxxx_spi *spi_bus, int hw_inst, int num_vector)
 {
 	struct pci1xxxx_spi_internal *spi_sub_ptr;
-	u8 iter, irq_index;
+	int iter;
+	u8 irq_index;
 	int ret;
 
 	irq_index = hw_inst;

@@ -795,7 +795,7 @@ static long round_rate(struct ccu_data *ccu, struct bcm_clk_div *div,
  */
 static u8 parent_index(struct bcm_clk_sel *sel, u8 parent_sel)
 {
-	u8 i;
+	unsigned int i;
 
 	BUG_ON(sel->parent_count > (u32)U8_MAX);
 	for (i = 0; i < sel->parent_count; i++)

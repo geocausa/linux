@@ -191,11 +191,11 @@ static void hci_dma_free(void *data)
 		kfree(rh->src_xfers);
 		if (rh->ibi_status)
 			dma_free_coherent(rings->sysdev,
-					  rh->ibi_status_sz * rh->ibi_status_entries,
+					  (size_t)rh->ibi_status_sz * rh->ibi_status_entries,
 					  rh->ibi_status, rh->ibi_status_dma);
 		if (rh->ibi_data_dma)
 			dma_unmap_single(rings->sysdev, rh->ibi_data_dma,
-					 rh->ibi_chunk_sz * rh->ibi_chunks_total,
+					 (size_t)rh->ibi_chunk_sz * rh->ibi_chunks_total,
 					 DMA_FROM_DEVICE);
 		kfree(rh->ibi_data);
 	}

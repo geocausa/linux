@@ -126,7 +126,7 @@ static ssize_t store_gamma_curve(struct device *device,
 
 	mutex_lock(&par->gamma.lock);
 	memcpy(par->gamma.curves, tmp_curves,
-	       par->gamma.num_curves * par->gamma.num_values *
+	       (unsigned long)par->gamma.num_curves * par->gamma.num_values *
 	       sizeof(tmp_curves[0]));
 	mutex_unlock(&par->gamma.lock);
 

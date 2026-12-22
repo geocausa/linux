@@ -702,7 +702,8 @@ static void adi_i3c_master_handle_ibi(struct adi_i3c_master *master,
 	struct adi_i3c_i2c_dev_data *data;
 	struct i3c_ibi_slot *slot;
 	struct i3c_dev_desc *dev;
-	u8 da, id, mdb, len;
+	u8 da, mdb, len;
+	unsigned int id;
 	u8 *buf;
 
 	da = FIELD_GET(GENMASK(23, 17), raw);

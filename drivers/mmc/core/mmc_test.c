@@ -1451,7 +1451,7 @@ static int mmc_test_area_io_seq(struct mmc_test_card *test, unsigned long sz,
 		if (t->max_seg_sz >= PAGE_SIZE)
 			max_tfr = t->max_segs * PAGE_SIZE;
 		else
-			max_tfr = t->max_segs * t->max_seg_sz;
+			max_tfr = (unsigned long)t->max_segs * t->max_seg_sz;
 		if (sz > max_tfr)
 			sz = max_tfr;
 	}
@@ -2018,7 +2018,7 @@ static int mmc_test_seq_perf(struct mmc_test_card *test, int write,
 		if (t->max_seg_sz >= PAGE_SIZE)
 			max_tfr = t->max_segs * PAGE_SIZE;
 		else
-			max_tfr = t->max_segs * t->max_seg_sz;
+			max_tfr = (unsigned long)t->max_segs * t->max_seg_sz;
 		if (sz > max_tfr)
 			sz = max_tfr;
 	}

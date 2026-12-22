@@ -673,7 +673,7 @@ static int imx_rproc_prepare(struct rproc *rproc)
 					   resource_size(&res), da,
 					   rproc_mem_entry_ioremap_wc,
 					   rproc_mem_entry_iounmap,
-					   "%.*s", strchrnul(res.name, '@') - res.name,
+					   "%.*s", (int)(strchrnul(res.name, '@') - res.name),
 					   res.name);
 		if (!mem)
 			return -ENOMEM;

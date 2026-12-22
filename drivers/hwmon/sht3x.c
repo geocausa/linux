@@ -320,7 +320,7 @@ static int humidity1_input_read(struct device *dev, long *humidity)
 static int limits_update(struct sht3x_data *data)
 {
 	int ret;
-	u8 index;
+	size_t index;
 	int temperature;
 	u32 humidity;
 	u16 raw;

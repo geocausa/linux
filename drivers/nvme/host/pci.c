@@ -2103,7 +2103,7 @@ static int nvme_cmb_qdepth(struct nvme_dev *dev, int nr_io_queues,
 	unsigned q_size_aligned = roundup(q_depth * entry_size,
 					  NVME_CTRL_PAGE_SIZE);
 
-	if (q_size_aligned * nr_io_queues > dev->cmb_size) {
+	if ((unsigned long)q_size_aligned * nr_io_queues > dev->cmb_size) {
 		u64 mem_per_q = div_u64(dev->cmb_size, nr_io_queues);
 
 		mem_per_q = round_down(mem_per_q, NVME_CTRL_PAGE_SIZE);

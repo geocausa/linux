@@ -1008,7 +1008,7 @@ static void vmballoon_enqueue_page_list(struct vmballoon *b,
 		}
 
 		list_splice_init(pages, &b->huge_pages);
-		__count_vm_events(BALLOON_INFLATE, *n_pages *
+		__count_vm_events(BALLOON_INFLATE, (long)*n_pages *
 				  vmballoon_page_in_frames(VMW_BALLOON_2M_PAGE));
 		spin_unlock(&b->huge_pages_lock);
 	}
@@ -1056,7 +1056,7 @@ static void vmballoon_dequeue_page_list(struct vmballoon *b,
 	}
 
 	__count_vm_events(BALLOON_DEFLATE,
-			  i * vmballoon_page_in_frames(VMW_BALLOON_2M_PAGE));
+			  (long)i * vmballoon_page_in_frames(VMW_BALLOON_2M_PAGE));
 	spin_unlock(&b->huge_pages_lock);
 	*n_pages = i;
 }
@@ -1131,7 +1131,7 @@ static void vmballoon_inflate(struct vmballoon *b)
 			break;
 
 		/* Update the balloon size */
-		atomic64_add(ctl.n_pages * page_in_frames, &b->size);
+		atomic64_add((s64)ctl.n_pages * page_in_frames, &b->size);
 
 		vmballoon_enqueue_page_list(b, &ctl.pages, &ctl.n_pages,
 					    ctl.page_size);
@@ -1233,7 +1233,7 @@ static unsigned long vmballoon_deflate(struct vmballoon *b, uint64_t n_frames,
 		 * Before pages are moving to the refused list, count their
 		 * frames as frames that we tried to deflate.
 		 */
-		tried_frames += ctl.n_pages * page_in_frames;
+		tried_frames += (unsigned long)ctl.n_pages * page_in_frames;
 
 		/*
 		 * Unlock the pages by communicating with the hypervisor if the

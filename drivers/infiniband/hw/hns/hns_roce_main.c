@@ -920,7 +920,7 @@ static int hns_roce_init_hem(struct hns_roce_dev *hr_dev)
 
 	ret = hns_roce_init_hem_table(hr_dev, &hr_dev->qp_table.irrl_table,
 				      HEM_TYPE_IRRL,
-				      hr_dev->caps.irrl_entry_sz *
+				      (unsigned long)hr_dev->caps.irrl_entry_sz *
 				      hr_dev->caps.max_qp_init_rdma,
 				      hr_dev->caps.num_qps);
 	if (ret) {
@@ -932,7 +932,7 @@ static int hns_roce_init_hem(struct hns_roce_dev *hr_dev)
 		ret = hns_roce_init_hem_table(hr_dev,
 					      &hr_dev->qp_table.trrl_table,
 					      HEM_TYPE_TRRL,
-					      hr_dev->caps.trrl_entry_sz *
+					      (unsigned long)hr_dev->caps.trrl_entry_sz *
 					      hr_dev->caps.max_qp_dest_rdma,
 					      hr_dev->caps.num_qps);
 		if (ret) {

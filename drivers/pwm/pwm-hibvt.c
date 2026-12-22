@@ -103,8 +103,8 @@ static void hibvt_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
 
 	freq = div_u64(clk_get_rate(hi_pwm_chip->clk), 1000000);
 
-	period = div_u64(freq * period_ns, 1000);
-	duty = div_u64(period * duty_cycle_ns, period_ns);
+	period = div_u64((u64)freq * period_ns, 1000);
+	duty = div_u64((u64)period * duty_cycle_ns, period_ns);
 
 	hibvt_pwm_set_bits(hi_pwm_chip->base, PWM_CFG0_ADDR(pwm->hwpwm),
 			PWM_PERIOD_MASK, period);

@@ -98,7 +98,7 @@ static int ipu7_isys_buf_prepare(struct vb2_buffer *vb)
 
 	dev_dbg(dev, "buffer: %s: bytesperline %u, height %u\n",
 		av->vdev.name, bytesperline, height);
-	vb2_set_plane_payload(vb, 0, bytesperline * height);
+	vb2_set_plane_payload(vb, 0, (unsigned long)bytesperline * height);
 
 	return 0;
 }

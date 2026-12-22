@@ -710,7 +710,9 @@ static int imx_dsp_rproc_add_carveout(struct imx_dsp_rproc *priv)
 					   resource_size(&res), da,
 					   rproc_mem_entry_ioremap_wc,
 					   rproc_mem_entry_iounmap,
-					   "%.*s", strchrnul(res.name, '@') - res.name, res.name);
+					   "%.*s",
+						(int)(strchrnul(res.name, '@') - res.name),
+					   res.name);
 		if (!mem)
 			return -ENOMEM;
 

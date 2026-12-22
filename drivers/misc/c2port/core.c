@@ -631,7 +631,7 @@ static ssize_t __c2port_read_flash_data(struct c2port_device *dev,
 	int i, ret;
 
 	/* Check for flash end */
-	if (offset >= ops->block_size * ops->blocks_num)
+	if (offset >= (long long)ops->block_size * ops->blocks_num)
 		return 0;
 
 	if (ops->block_size * ops->blocks_num - offset < nread)
@@ -747,7 +747,7 @@ static ssize_t __c2port_write_flash_data(struct c2port_device *dev,
 		nwrite = ops->block_size * ops->blocks_num - offset;
 
 	/* Check for flash end */
-	if (offset >= ops->block_size * ops->blocks_num)
+	if (offset >= (long long)ops->block_size * ops->blocks_num)
 		return -EINVAL;
 
 	/* Target the C2 flash programming data register for C2 data register
@@ -881,7 +881,7 @@ static size_t c2port_bin_attr_size(struct kobject *kobj,
 	struct c2port_device *c2dev = dev_get_drvdata(kobj_to_dev(kobj));
 
 	if (attr == &bin_attr_flash_data)
-		return c2dev->ops->blocks_num * c2dev->ops->block_size;
+		return (size_t)c2dev->ops->blocks_num * c2dev->ops->block_size;
 
 	return attr->size;
 }

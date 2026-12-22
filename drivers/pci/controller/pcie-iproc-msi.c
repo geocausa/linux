@@ -261,7 +261,7 @@ static int iproc_msi_irq_domain_alloc(struct irq_domain *domain,
 	 * each time
 	 */
 	hwirq = bitmap_find_free_region(msi->bitmap, msi->nr_msi_vecs,
-					order_base_2(msi->nr_cpus * nr_irqs));
+					order_base_2((unsigned long)msi->nr_cpus * nr_irqs));
 
 	mutex_unlock(&msi->bitmap_lock);
 
@@ -289,7 +289,7 @@ static void iproc_msi_irq_domain_free(struct irq_domain *domain,
 
 	hwirq = hwirq_to_canonical_hwirq(msi, data->hwirq);
 	bitmap_release_region(msi->bitmap, hwirq,
-			      order_base_2(msi->nr_cpus * nr_irqs));
+			      order_base_2((unsigned long)msi->nr_cpus * nr_irqs));
 
 	mutex_unlock(&msi->bitmap_lock);
 

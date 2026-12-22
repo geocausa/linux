@@ -910,7 +910,7 @@ static int rtd_ai_cmd(struct comedi_device *dev, struct comedi_subdevice *s)
 	/* First, setup when to stop */
 	switch (cmd->stop_src) {
 	case TRIG_COUNT:	/* stop after N scans */
-		devpriv->ai_count = cmd->stop_arg * cmd->chanlist_len;
+		devpriv->ai_count = (long)cmd->stop_arg * cmd->chanlist_len;
 		if ((devpriv->xfer_count > 0) &&
 		    (devpriv->xfer_count > devpriv->ai_count)) {
 			devpriv->xfer_count = devpriv->ai_count;

@@ -452,7 +452,7 @@ static int sd_rw_multi(struct rtsx_usb_sdmmc *host, struct mmc_request *mrq)
 	u8 cfg2, trans_mode;
 	int err;
 	u8 flag;
-	size_t data_len = data->blksz * data->blocks;
+	size_t data_len = (size_t)data->blksz * data->blocks;
 	unsigned int pipe;
 
 	if (read) {

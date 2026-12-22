@@ -482,7 +482,7 @@ static int add_mem_regions_carveout(struct rproc *rproc)
 							 rproc_mem_entry_ioremap_wc,
 							 rproc_mem_entry_iounmap,
 							 "%.*s",
-							 strchrnul(res.name, '@') - res.name,
+							 (int)(strchrnul(res.name, '@') - res.name),
 							 res.name);
 		}
 

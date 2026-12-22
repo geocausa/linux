@@ -943,7 +943,7 @@ static int rcar_i2c_master_xfer(struct i2c_adapter *adap,
 	rcar_i2c_first_msg(priv, msgs, num);
 
 	time_left = wait_event_timeout(priv->wait, priv->flags & ID_DONE,
-				     num * adap->timeout);
+				     (long)num * adap->timeout);
 
 	/* cleanup DMA if it couldn't complete properly due to an error */
 	if (priv->dma_direction != DMA_NONE)
@@ -992,7 +992,7 @@ static int rcar_i2c_master_xfer_atomic(struct i2c_adapter *adap,
 	rcar_i2c_init(priv);
 	rcar_i2c_first_msg(priv, msgs, num);
 
-	j = jiffies + num * adap->timeout;
+	j = jiffies + (unsigned long)num * adap->timeout;
 	do {
 		u32 msr = rcar_i2c_read(priv, ICMSR);
 

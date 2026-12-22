@@ -58,7 +58,7 @@ int stm32_timers_dma_burst_read(struct device *dev, u32 *buf,
 	unsigned long timeout = msecs_to_jiffies(tmo_ms);
 	struct regmap *regmap = ddata->regmap;
 	struct stm32_timers_dma *dma = &ddata->dma;
-	size_t len = num_reg * bursts * sizeof(u32);
+	size_t len = (unsigned long)num_reg * bursts * sizeof(u32);
 	struct dma_async_tx_descriptor *desc;
 	struct dma_slave_config config;
 	dma_cookie_t cookie;

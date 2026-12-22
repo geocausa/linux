@@ -908,7 +908,7 @@ static void set_origin(struct vc_data *vc)
 		vc->vc_origin = (unsigned long)vc->vc_screenbuf;
 	vc->vc_visible_origin = vc->vc_origin;
 	vc->vc_scr_end = vc->vc_origin + vc->vc_screenbuf_size;
-	vc->vc_pos = vc->vc_origin + vc->vc_size_row * vc->state.y +
+	vc->vc_pos = vc->vc_origin + (unsigned long)vc->vc_size_row * vc->state.y +
 		2 * vc->state.x;
 }
 
@@ -1260,7 +1260,7 @@ static int vc_do_resize(struct tty_struct *tty, struct vc_data *vc,
 			 */
 			first_copied_row = (vc->state.y - new_rows/2);
 		}
-		old_origin += first_copied_row * old_row_size;
+		old_origin += (unsigned long)first_copied_row * old_row_size;
 	} else
 		first_copied_row = 0;
 	end = old_origin + old_row_size * min(old_rows, new_rows);
@@ -1453,7 +1453,7 @@ static void gotoxy(struct vc_data *vc, int new_x, int new_y)
 		vc->state.y = max_y - 1;
 	else
 		vc->state.y = new_y;
-	vc->vc_pos = vc->vc_origin + vc->state.y * vc->vc_size_row +
+	vc->vc_pos = vc->vc_origin + (unsigned long)vc->state.y * vc->vc_size_row +
 		(vc->state.x << 1);
 	vc->vc_need_wrap = 0;
 }

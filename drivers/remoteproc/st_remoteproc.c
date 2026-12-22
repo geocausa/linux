@@ -114,7 +114,7 @@ static int st_rproc_parse_fw(struct rproc *rproc, const struct firmware *fw)
 						   rproc_mem_entry_ioremap_wc,
 						   rproc_mem_entry_iounmap,
 						   "%.*s",
-						   strchrnul(res.name, '@') - res.name,
+						   (int)(strchrnul(res.name, '@') - res.name),
 						   res.name);
 		} else {
 			/* Register reserved memory for vdev buffer allocation */

@@ -479,7 +479,7 @@ int av7110_fw_request(struct av7110 *av7110, u16 *request_buf,
 		      int request_buf_len, u16 *reply_buf, int reply_buf_len)
 {
 	int err;
-	s16 i;
+	int i;
 	unsigned long start;
 #ifdef COM_DEBUG
 	u32 stat;

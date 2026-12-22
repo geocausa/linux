@@ -919,7 +919,7 @@ static int find_sub_ctxt(struct hfi1_filedata *fd,
 {
 	struct hfi1_ctxtdata *uctxt;
 	struct hfi1_devdata *dd = fd->dd;
-	u16 i;
+	unsigned int i;
 	int ret;
 
 	if (!uinfo->subctxt_cnt)
@@ -1056,14 +1056,14 @@ static int setup_subctxt(struct hfi1_ctxtdata *uctxt)
 		return -ENOMEM;
 
 	/* We can take the size of the RcvHdr Queue from the master */
-	uctxt->subctxt_rcvhdr_base = vmalloc_user(rcvhdrq_size(uctxt) *
+	uctxt->subctxt_rcvhdr_base = vmalloc_user((size_t)rcvhdrq_size(uctxt) *
 						  num_subctxts);
 	if (!uctxt->subctxt_rcvhdr_base) {
 		ret = -ENOMEM;
 		goto bail_ureg;
 	}
 
-	uctxt->subctxt_rcvegrbuf = vmalloc_user(uctxt->egrbufs.size *
+	uctxt->subctxt_rcvegrbuf = vmalloc_user((size_t)uctxt->egrbufs.size *
 						num_subctxts);
 	if (!uctxt->subctxt_rcvegrbuf) {
 		ret = -ENOMEM;
@@ -1500,7 +1500,7 @@ int hfi1_set_uevent_bits(struct hfi1_pportdata *ppd, const int evtbit)
 {
 	struct hfi1_ctxtdata *uctxt;
 	struct hfi1_devdata *dd = ppd->dd;
-	u16 ctxt;
+	unsigned int ctxt;
 
 	if (!dd->events)
 		return -EINVAL;

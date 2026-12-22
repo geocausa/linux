@@ -957,7 +957,8 @@ static int mpam_msc_hw_probe(struct mpam_msc *msc)
 {
 	u64 idr;
 	u16 partid_max;
-	u8 ris_idx, pmg_max;
+	u8 pmg_max;
+	unsigned int ris_idx;
 	struct mpam_msc_ris *ris;
 	struct device *dev = &msc->pdev->dev;
 

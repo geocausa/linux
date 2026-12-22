@@ -435,7 +435,7 @@ static int sd_read_long_data(struct realtek_pci_sdmmc *host,
 	u8 cfg2 = 0;
 	int err;
 	int resp_type;
-	size_t data_len = data->blksz * data->blocks;
+	size_t data_len = (size_t)data->blksz * data->blocks;
 
 	dev_dbg(sdmmc_dev(host), "%s: SD/MMC CMD %d, arg = 0x%08x\n",
 		__func__, cmd->opcode, cmd->arg);
@@ -492,7 +492,7 @@ static int sd_write_long_data(struct realtek_pci_sdmmc *host,
 	int uhs = mmc_card_uhs(card);
 	u8 cfg2;
 	int err;
-	size_t data_len = data->blksz * data->blocks;
+	size_t data_len = (size_t)data->blksz * data->blocks;
 
 	sd_send_cmd_get_rsp(host, cmd);
 	if (cmd->error)

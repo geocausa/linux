@@ -506,7 +506,7 @@ static void sh_mmcif_clock_control(struct sh_mmcif_host *host, unsigned int clk)
 			 */
 
 			div = 1 << (i + 1);
-			freq = clk_round_rate(host->clk, clk * div);
+			freq = clk_round_rate(host->clk, (unsigned long)clk * div);
 			myclk = freq / div;
 			diff = (myclk > clk) ? myclk - clk : clk - myclk;
 

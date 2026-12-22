@@ -1459,7 +1459,7 @@ int atomisp_gdc_cac_table(struct atomisp_sub_device *asd, int flag,
 
 		for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
 			ret = copy_to_user(config->coordinates_x[i],
-					   tab.coordinates_x[i], tab.height *
+					   tab.coordinates_x[i], (unsigned long)tab.height *
 					   tab.width * sizeof(*tab.coordinates_x[i]));
 			if (ret) {
 				dev_err(isp->dev,
@@ -1467,7 +1467,7 @@ int atomisp_gdc_cac_table(struct atomisp_sub_device *asd, int flag,
 				return -EFAULT;
 			}
 			ret = copy_to_user(config->coordinates_y[i],
-					   tab.coordinates_y[i], tab.height *
+					   tab.coordinates_y[i], (unsigned long)tab.height *
 					   tab.width * sizeof(*tab.coordinates_y[i]));
 			if (ret) {
 				dev_err(isp->dev,
@@ -1497,7 +1497,7 @@ int atomisp_gdc_cac_table(struct atomisp_sub_device *asd, int flag,
 		for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
 			ret = copy_from_user(tab->coordinates_x[i],
 					     config->coordinates_x[i],
-					     config->height * config->width *
+					     (unsigned long)config->height * config->width *
 					     sizeof(*config->coordinates_x[i]));
 			if (ret) {
 				dev_err(isp->dev,
@@ -1508,7 +1508,7 @@ int atomisp_gdc_cac_table(struct atomisp_sub_device *asd, int flag,
 			}
 			ret = copy_from_user(tab->coordinates_y[i],
 					     config->coordinates_y[i],
-					     config->height * config->width *
+					     (unsigned long)config->height * config->width *
 					     sizeof(*config->coordinates_y[i]));
 			if (ret) {
 				dev_err(isp->dev,
@@ -2634,28 +2634,28 @@ int atomisp_cp_dvs_6axis_config(struct atomisp_sub_device *asd,
 
 		if (copy_from_compatible(dvs_6axis_config->xcoords_y,
 					t_6axis_config.xcoords_y,
-					t_6axis_config.width_y *
+					(unsigned long)t_6axis_config.width_y *
 					t_6axis_config.height_y *
 					sizeof(*dvs_6axis_config->xcoords_y),
 					from_user))
 			goto error;
 		if (copy_from_compatible(dvs_6axis_config->ycoords_y,
 					t_6axis_config.ycoords_y,
-					t_6axis_config.width_y *
+					(unsigned long)t_6axis_config.width_y *
 					t_6axis_config.height_y *
 					sizeof(*dvs_6axis_config->ycoords_y),
 					from_user))
 			goto error;
 		if (copy_from_compatible(dvs_6axis_config->xcoords_uv,
 					t_6axis_config.xcoords_uv,
-					t_6axis_config.width_uv *
+					(unsigned long)t_6axis_config.width_uv *
 					t_6axis_config.height_uv *
 					sizeof(*dvs_6axis_config->xcoords_uv),
 					from_user))
 			goto error;
 		if (copy_from_compatible(dvs_6axis_config->ycoords_uv,
 					t_6axis_config.ycoords_uv,
-					t_6axis_config.width_uv *
+					(unsigned long)t_6axis_config.width_uv *
 					t_6axis_config.height_uv *
 					sizeof(*dvs_6axis_config->ycoords_uv),
 					from_user))
@@ -2761,14 +2761,14 @@ int atomisp_cp_morph_table(struct atomisp_sub_device *asd,
 		for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
 			if (copy_from_compatible(morph_table->coordinates_x[i],
 						(__force void *)source_morph_table->coordinates_x[i],
-						mtbl.height * mtbl.width *
+						(unsigned long)mtbl.height * mtbl.width *
 						sizeof(*morph_table->coordinates_x[i]),
 						from_user))
 				goto error;
 
 			if (copy_from_compatible(morph_table->coordinates_y[i],
 						(__force void *)source_morph_table->coordinates_y[i],
-						mtbl.height * mtbl.width *
+						(unsigned long)mtbl.height * mtbl.width *
 						sizeof(*morph_table->coordinates_y[i]),
 						from_user))
 				goto error;
@@ -2785,14 +2785,16 @@ int atomisp_cp_morph_table(struct atomisp_sub_device *asd,
 		for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
 			if (copy_from_compatible(morph_table->coordinates_x[i],
 						(__force void *)source_morph_table->coordinates_x[i],
-						source_morph_table->height * source_morph_table->width *
+						(unsigned long)source_morph_table->height *
+							source_morph_table->width *
 						sizeof(*source_morph_table->coordinates_x[i]),
 						from_user))
 				goto error;
 
 			if (copy_from_compatible(morph_table->coordinates_y[i],
 						(__force void *)source_morph_table->coordinates_y[i],
-						source_morph_table->height * source_morph_table->width *
+						(unsigned long)source_morph_table->height *
+							source_morph_table->width *
 						sizeof(*source_morph_table->coordinates_y[i]),
 						from_user))
 				goto error;

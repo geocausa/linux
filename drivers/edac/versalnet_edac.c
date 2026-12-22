@@ -402,11 +402,11 @@ static unsigned long convert_to_physical(struct mc_priv *priv,
 	if (priv->dwidth == DEV_X16) {
 		blk = err_addr / MC5_X16_SIZE;
 		rsh_req_addr = (blk << 8) + ilc_base_ctrl_add;
-		err_addr = rsh_req_addr * interleave * 2;
+		err_addr = (unsigned long)rsh_req_addr * interleave * 2;
 	} else {
 		blk = err_addr / MC5_X32_SIZE;
 		rsh_req_addr = (blk << 9) + ilc_base_ctrl_add;
-		err_addr = rsh_req_addr * interleave * 2;
+		err_addr = (unsigned long)rsh_req_addr * interleave * 2;
 	}
 
 	if ((priv->adec[ADEC2 + offset] & MC5_HIGH_MEM_EN) && err_addr >= high_mem_base)

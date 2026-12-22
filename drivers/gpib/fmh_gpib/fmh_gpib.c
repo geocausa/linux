@@ -686,7 +686,7 @@ static int fmh_gpib_fifo_write(struct gpib_board *board, u8 *buffer, size_t leng
 
 		if (fifo_xfer_counter_mask < remainder)	{
 			// round transfer size to a multiple of half fifo size
-			transfer_size = (fifo_xfer_counter_mask /
+			transfer_size = (size_t)(fifo_xfer_counter_mask /
 					 fmh_gpib_half_fifo_size(e_priv)) *
 				fmh_gpib_half_fifo_size(e_priv);
 			last_pass = 0;
@@ -1003,7 +1003,7 @@ static int fmh_gpib_fifo_read(struct gpib_board *board, u8 *buffer, size_t lengt
 	while (remain > 0) {
 		if (fifo_xfer_counter_mask < remain) {
 			// round transfer size to a multiple of half fifo size
-			transfer_size = (fifo_xfer_counter_mask /
+			transfer_size = (size_t)(fifo_xfer_counter_mask /
 					 fmh_gpib_half_fifo_size(e_priv)) *
 				fmh_gpib_half_fifo_size(e_priv);
 		} else {

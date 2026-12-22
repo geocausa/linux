@@ -369,7 +369,7 @@ static int gb_sdio_transfer(struct gb_sdio_host *host, struct mmc_data *data)
 		goto out;
 	}
 
-	left = data->blksz * data->blocks;
+	left = (size_t)data->blksz * data->blocks;
 
 	while (left) {
 		/* check if a stop transmission is pending */

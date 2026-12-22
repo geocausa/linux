@@ -484,7 +484,7 @@ static void rzv2h_rspi_find_rate_variable(struct clk *clk, u32 hz,
 			max_rate_spr = RSPI_SPBR_SPR_MAX;
 
 		for (spr = min_rate_spr; spr <= max_rate_spr; spr++) {
-			clk_rate = (spr + 1) * rate_div;
+			clk_rate = (long)(spr + 1) * rate_div;
 
 			clk_rate = clk_round_rate(clk, clk_rate);
 			if (clk_rate <= 0)

@@ -523,7 +523,7 @@ discard:
 static irqreturn_t ab8500_hierarchical_irq(int irq, void *dev)
 {
 	struct ab8500 *ab8500 = dev;
-	u8 i;
+	int i;
 
 	dev_vdbg(ab8500->dev, "interrupt\n");
 

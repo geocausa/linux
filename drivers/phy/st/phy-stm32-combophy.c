@@ -117,7 +117,7 @@ static int stm32_impedance_tune(struct stm32_combophy *combophy)
 {
 	u8 imp_size = ARRAY_SIZE(imp_lookup);
 	u8 vswing_size = ARRAY_SIZE(imp_lookup[0].vswing);
-	u8 imp_of, vswing_of;
+	unsigned int imp_of, vswing_of;
 	u32 max_imp = imp_lookup[0].microohm;
 	u32 min_imp = imp_lookup[imp_size - 1].microohm;
 	u32 max_vswing;

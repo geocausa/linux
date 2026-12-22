@@ -499,7 +499,7 @@ static inline long in_from_reg(u16 reg, u8 src)
 	if (src == MON_SRC_VCC || src == MON_SRC_VSB || src == MON_SRC_AVSB ||
 	    src == MON_SRC_VBAT)
 		scale <<= 1;
-	return reg * scale;
+	return (long)reg * scale;
 }
 
 static u16 nct6683_read(struct nct6683_data *data, u16 reg)

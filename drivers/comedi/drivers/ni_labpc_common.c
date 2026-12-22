@@ -634,7 +634,7 @@ static int labpc_ai_cmd(struct comedi_device *dev, struct comedi_subdevice *s)
 
 	/*  initialize software conversion count */
 	if (cmd->stop_src == TRIG_COUNT)
-		devpriv->count = cmd->stop_arg * cmd->chanlist_len;
+		devpriv->count = (unsigned long long)cmd->stop_arg * cmd->chanlist_len;
 
 	/*  setup hardware conversion counter */
 	if (cmd->stop_src == TRIG_EXT) {

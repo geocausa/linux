@@ -598,7 +598,7 @@ static int do_sensor_read(struct m10bmc_hwmon *hw,
 	if (regval == 0xdeadbeef)
 		return -ENODATA;
 
-	*val = regval * data->multiplier;
+	*val = (long)regval * data->multiplier;
 
 	return 0;
 }

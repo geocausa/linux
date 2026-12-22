@@ -2111,7 +2111,7 @@ static int msb_init_disk(struct memstick_dev *card)
 	msb->disk->fops = &msb_bdops;
 	msb->disk->private_data = msb;
 
-	capacity = msb->pages_in_block * msb->logical_block_count;
+	capacity = (unsigned long)msb->pages_in_block * msb->logical_block_count;
 	capacity *= (msb->page_size / 512);
 	set_capacity(msb->disk, capacity);
 	dbg("Set total disk size to %lu sectors", capacity);

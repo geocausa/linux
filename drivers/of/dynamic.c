@@ -1003,14 +1003,20 @@ int of_changeset_add_prop_string_array(struct of_changeset *ocs,
 				       const char * const *str_array, size_t sz)
 {
 	struct property prop;
-	int i, ret;
+	size_t i;
+	int ret;
 	char *vp;
 
 	prop.name = (char *)prop_name;
 
 	prop.length = 0;
-	for (i = 0; i < sz; i++)
-		prop.length += strlen(str_array[i]) + 1;
+	for (i = 0; i < sz; i++) {
+		size_t len = strlen(str_array[i]);
+
+		if (len >= INT_MAX - prop.length)
+			return -EOVERFLOW;
+		prop.length += len + 1;
+	}
 
 	prop.value = kmalloc(prop.length, GFP_KERNEL);
 	if (!prop.value)
@@ -1018,10 +1024,13 @@ int of_changeset_add_prop_string_array(struct of_changeset *ocs,
 
 	vp = prop.value;
 	for (i = 0; i < sz; i++) {
-		vp += snprintf(vp, (char *)prop.value + prop.length - vp, "%s",
-			       str_array[i]) + 1;
+		ret = strscpy(vp, str_array[i], (char *)prop.value + prop.length - vp);
+		if (ret < 0)
+			goto out;
+		vp += ret + 1;
 	}
 	ret = of_changeset_add_prop_helper(ocs, np, &prop);
+out:
 	kfree(prop.value);
 
 	return ret;

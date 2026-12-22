@@ -41,7 +41,7 @@ static void cpufreq_stats_reset_table(struct cpufreq_stats *stats)
 	unsigned int count = stats->max_state;
 
 	memset(stats->time_in_state, 0, count * sizeof(u64));
-	memset(stats->trans_table, 0, count * count * sizeof(int));
+	memset(stats->trans_table, 0, (unsigned long)count * count * sizeof(int));
 	stats->last_time = local_clock();
 	stats->total_trans = 0;
 
@@ -232,7 +232,7 @@ void cpufreq_stats_create_table(struct cpufreq_policy *policy)
 
 	alloc_size = count * sizeof(int) + count * sizeof(u64);
 
-	alloc_size += count * count * sizeof(int);
+	alloc_size += (unsigned long)count * count * sizeof(int);
 
 	/* Allocate memory for time_in_state/freq_table/trans_table in one go */
 	stats->time_in_state = kzalloc(alloc_size, GFP_KERNEL);

@@ -1011,7 +1011,7 @@ find_primary_channel_by_offer(const struct vmbus_channel_offer_channel *offer)
 static bool vmbus_is_valid_offer(const struct vmbus_channel_offer_channel *offer)
 {
 	const guid_t *guid = &offer->offer.if_type;
-	u16 i;
+	unsigned int i;
 
 	if (!hv_is_isolation_supported())
 		return true;

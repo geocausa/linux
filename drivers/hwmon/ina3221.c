@@ -306,7 +306,7 @@ static int ina3221_read_in(struct device *dev, u32 attr, int channel, long *val)
 		 * Scale of shunt voltage (uV): LSB is 40uV
 		 * Scale of bus voltage (mV): LSB is 8mV
 		 */
-		*val = regval * (is_shunt ? 40 : 8);
+		*val = (long)regval * (is_shunt ? 40 : 8);
 		return 0;
 	case hwmon_in_enable:
 		*val = ina3221_is_enabled(ina, channel);

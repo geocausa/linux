@@ -714,7 +714,7 @@ static int stm_char_mmap_prepare(struct vm_area_desc *desc)
 
 	size = vma_desc_size(desc);
 
-	if (stmf->output.nr_chans * stm->data->sw_mmiosz != size)
+	if ((unsigned long)stmf->output.nr_chans * stm->data->sw_mmiosz != size)
 		return -EINVAL;
 
 	phys = stm->data->mmio_addr(stm->data, stmf->output.master,

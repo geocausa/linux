@@ -1746,7 +1746,7 @@ u32 hfi1_build_tid_rdma_read_packet(struct rvt_swqe *wqe,
 	KDETH_RESET(rreq->kdeth0, KVER, 0x1);
 	KDETH_RESET(rreq->kdeth1, JKEY, remote->jkey);
 	rreq->reth.vaddr = cpu_to_be64(wqe->rdma_wr.remote_addr +
-			   req->cur_seg * req->seg_len + flow->sent);
+			   (u64)req->cur_seg * req->seg_len + flow->sent);
 	rreq->reth.rkey = cpu_to_be32(wqe->rdma_wr.rkey);
 	rreq->reth.length = cpu_to_be32(*len);
 	rreq->tid_flow_psn =

@@ -557,7 +557,7 @@ has_int_reg:
 		}
 
 		t_offset = msb->req_sg[msb->current_seg].offset;
-		t_offset += msb->current_page * msb->page_size;
+		t_offset += (unsigned long)msb->current_page * msb->page_size;
 
 		sg_set_page(&t_sg,
 			    sg_page(&(msb->req_sg[msb->current_seg])) + (t_offset >> PAGE_SHIFT),

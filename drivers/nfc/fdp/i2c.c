@@ -64,7 +64,8 @@ static void fdp_nci_i2c_disable(void *phy_id)
 static void fdp_nci_i2c_add_len_lrc(struct sk_buff *skb)
 {
 	u8 lrc = 0;
-	u16 len, i;
+	u16 len;
+	int i;
 
 	/* Add length header */
 	len = skb->len;

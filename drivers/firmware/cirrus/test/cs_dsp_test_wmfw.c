@@ -178,7 +178,7 @@ static void wmfw_write_multiple_oneblock_payloads(struct kunit *test)
 	readback = kunit_kcalloc(test, num_payloads, payload_size_bytes, GFP_KERNEL);
 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, readback);
 
-	get_random_bytes(payload_data, num_payloads * payload_size_bytes);
+	get_random_bytes(payload_data, (size_t)num_payloads * payload_size_bytes);
 
 	/* Tests on XM must be after the XM header */
 	if (param->mem_type == WMFW_ADSP2_XM)
@@ -203,12 +203,12 @@ static void wmfw_write_multiple_oneblock_payloads(struct kunit *test)
 	reg_addr += cs_dsp_mock_reg_addr_inc_per_unpacked_word(priv) * mem_offset_dsp_words;
 	KUNIT_EXPECT_EQ(test,
 			regmap_raw_read(priv->dsp->regmap, reg_addr, readback,
-					num_payloads * payload_size_bytes),
+					(size_t)num_payloads * payload_size_bytes),
 			0);
 	KUNIT_EXPECT_MEMEQ(test, readback, payload_data, num_payloads * payload_size_bytes);
 
 	/* Drop expected writes and the cache should then be clean */
-	cs_dsp_mock_regmap_drop_bytes(priv, reg_addr, num_payloads * payload_size_bytes);
+	cs_dsp_mock_regmap_drop_bytes(priv, reg_addr, (size_t)num_payloads * payload_size_bytes);
 	cs_dsp_mock_xm_header_drop_from_regmap_cache(priv);
 	KUNIT_EXPECT_FALSE(test, cs_dsp_mock_regmap_is_dirty(priv, true));
 }
@@ -245,7 +245,7 @@ static void wmfw_write_multiple_oneblock_payloads_reverse(struct kunit *test)
 	readback = kunit_kcalloc(test, num_payloads, payload_size_bytes, GFP_KERNEL);
 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, readback);
 
-	get_random_bytes(payload_data, num_payloads * payload_size_bytes);
+	get_random_bytes(payload_data, (size_t)num_payloads * payload_size_bytes);
 
 	/* Tests on XM must be after the XM header */
 	if (param->mem_type == WMFW_ADSP2_XM)
@@ -270,12 +270,12 @@ static void wmfw_write_multiple_oneblock_payloads_reverse(struct kunit *test)
 	reg_addr += cs_dsp_mock_reg_addr_inc_per_unpacked_word(priv) * mem_offset_dsp_words;
 	KUNIT_EXPECT_EQ(test,
 			regmap_raw_read(priv->dsp->regmap, reg_addr, readback,
-					num_payloads * payload_size_bytes),
+					(size_t)num_payloads * payload_size_bytes),
 			0);
 	KUNIT_EXPECT_MEMEQ(test, readback, payload_data, num_payloads * payload_size_bytes);
 
 	/* Drop expected writes and the cache should then be clean */
-	cs_dsp_mock_regmap_drop_bytes(priv, reg_addr, num_payloads * payload_size_bytes);
+	cs_dsp_mock_regmap_drop_bytes(priv, reg_addr, (size_t)num_payloads * payload_size_bytes);
 	cs_dsp_mock_xm_header_drop_from_regmap_cache(priv);
 	KUNIT_EXPECT_FALSE(test, cs_dsp_mock_regmap_is_dirty(priv, true));
 }

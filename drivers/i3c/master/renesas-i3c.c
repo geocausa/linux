@@ -675,7 +675,8 @@ static int renesas_i3c_daa(struct i3c_master_controller *m)
 	struct renesas_i3c_cmd *cmd;
 	unsigned long time_left;
 	u32 olddevs, newdevs;
-	u8 last_addr = 0, pos;
+	u8 last_addr = 0;
+	int pos;
 	int ret;
 
 	struct renesas_i3c_xfer *xfer __free(kfree) = renesas_i3c_alloc_xfer(i3c, 1);

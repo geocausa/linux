@@ -66,7 +66,7 @@ static unsigned long ccu_mp_find_best_with_parent_adj(struct clk_hw *hw,
 	 * The maximum divider we can use without overflowing
 	 * unsigned long in rate * m * p below
 	 */
-	maxdiv = max_m * max_p;
+	maxdiv = (unsigned long)max_m * max_p;
 	maxdiv = min(ULONG_MAX / rate, maxdiv);
 
 	for (_p = 1; _p <= max_p; _p = next_div(_p, shift)) {
