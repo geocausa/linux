@@ -2278,7 +2278,7 @@ static int arizona_calc_fll(struct arizona_fll *fll,
 	cfg->n = target / (ratio * Fref);
 
 	if (target % (ratio * Fref)) {
-		gcd_fll = gcd(target, ratio * Fref);
+		gcd_fll = gcd(target, (unsigned long)ratio * Fref);
 		arizona_fll_dbg(fll, "GCD=%u\n", gcd_fll);
 
 		cfg->theta = (target - (cfg->n * ratio * Fref))

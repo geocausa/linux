@@ -307,7 +307,8 @@ static int amdtp_stream_get_max_ctx_payload_size(struct amdtp_stream *s)
 	else
 		multiplier = 1;
 
-	return s->syt_interval * s->data_block_quadlets * sizeof(__be32) * multiplier;
+	return (unsigned long)s->syt_interval * s->data_block_quadlets *
+		sizeof(__be32) * multiplier;
 }
 
 /**
@@ -1126,7 +1127,7 @@ static snd_pcm_sframes_t compute_pcm_extra_delay(struct amdtp_stream *s,
 		}
 	}
 end:
-	return data_block_count * s->pcm_frame_multiplier;
+	return (snd_pcm_sframes_t)data_block_count * s->pcm_frame_multiplier;
 }
 
 static void process_ctx_payloads(struct amdtp_stream *s,
@@ -1374,7 +1375,8 @@ static void drop_tx_packets(struct fw_iso_context *context, u32 tstamp, size_t h
 
 	packets = header_length / s->ctx_data.tx.ctx_header_size;
 
-	ctx_header += (packets - 1) * s->ctx_data.tx.ctx_header_size / sizeof(*ctx_header);
+	ctx_header += (unsigned long)(packets - 1) *
+		s->ctx_data.tx.ctx_header_size / sizeof(*ctx_header);
 	cycle = compute_ohci_cycle_count(ctx_header[1]);
 	s->next_cycle = increment_ohci_cycle_count(cycle, 1);
 
@@ -1417,7 +1419,7 @@ static void process_tx_packets_intermediately(struct fw_iso_context *context, u3
 	ctx_header = header;
 
 	if (offset > 0) {
-		size_t length = s->ctx_data.tx.ctx_header_size * offset;
+		size_t length = (size_t)s->ctx_data.tx.ctx_header_size * offset;
 
 		drop_tx_packets(context, tstamp, length, ctx_header, s);
 		if (amdtp_streaming_error(s))
@@ -1713,7 +1715,7 @@ static int amdtp_stream_start(struct amdtp_stream *s, int channel, int speed,
 
 	s->context = fw_iso_context_create_with_header_storage_size(
 			fw_parent_device(s->unit)->card, type, channel, speed, ctx_header_size,
-			ctx_header_size * queue_size, amdtp_stream_first_callback, s);
+			(size_t)ctx_header_size * queue_size, amdtp_stream_first_callback, s);
 	if (IS_ERR(s->context)) {
 		err = PTR_ERR(s->context);
 		if (err == -EBUSY)

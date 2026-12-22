@@ -352,7 +352,7 @@ static int pll_factors(struct pll_div *pll_div, unsigned int target,
 	 * region of 90-100MHz.
 	 */
 	for (i = 0; i < ARRAY_SIZE(post_table); i++) {
-		tmp = target * post_table[i].div;
+		tmp = (unsigned long)target * post_table[i].div;
 		if ((tmp >= 90000000 && tmp <= 100000000) &&
 		    (mclk_div == post_table[i].mclkdiv)) {
 			pll_div->freqmode = post_table[i].freqmode;

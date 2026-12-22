@@ -646,7 +646,7 @@ int snd_soc_bytes_get(struct snd_kcontrol *kcontrol,
 	if (component->regmap)
 		ret = regmap_raw_read(component->regmap, params->base,
 				      ucontrol->value.bytes.data,
-				      params->num_regs * val_bytes);
+				      (size_t)params->num_regs * val_bytes);
 	else
 		ret = -EINVAL;
 

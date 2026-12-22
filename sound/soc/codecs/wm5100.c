@@ -1738,7 +1738,7 @@ static int fll_factors(struct _fll_div *fll_div, unsigned int Fref,
 		fll_div->theta = 0;
 		fll_div->lambda = 0;
 	} else {
-		gcd_fll = gcd(target, fratio * Fref);
+		gcd_fll = gcd(target, (unsigned long)fratio * Fref);
 
 		fll_div->theta = (target - (fll_div->n * fratio * Fref))
 			/ gcd_fll;

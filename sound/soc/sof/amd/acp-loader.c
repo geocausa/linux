@@ -121,7 +121,7 @@ static void configure_pte_for_fw_loading(int type, int num_pages, struct acp_dev
 	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
 	unsigned int low, high;
 	dma_addr_t addr;
-	u16 page_idx;
+	int page_idx;
 	u32 offset;
 
 	switch (type) {

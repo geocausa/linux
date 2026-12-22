@@ -40,7 +40,7 @@ EXPORT_SYMBOL(snd_akm4xxx_write);
 static void ak4524_reset(struct snd_akm4xxx *ak, int state)
 {
 	unsigned int chip;
-	unsigned char reg;
+	unsigned int reg;
 
 	for (chip = 0; chip < ak->num_dacs/2; chip++) {
 		snd_akm4xxx_write(ak, chip, 0x01, state ? 0x00 : 0x03);
@@ -81,7 +81,7 @@ static void ak4529_reset(struct snd_akm4xxx *ak, int state)
 /* reset procedure for AK4355 and AK4358 */
 static void ak435X_reset(struct snd_akm4xxx *ak, int state)
 {
-	unsigned char reg;
+	unsigned int reg;
 
 	if (state) {
 		snd_akm4xxx_write(ak, 0, 0x01, 0x02); /* reset and soft-mute */
@@ -98,7 +98,7 @@ static void ak435X_reset(struct snd_akm4xxx *ak, int state)
 static void ak4381_reset(struct snd_akm4xxx *ak, int state)
 {
 	unsigned int chip;
-	unsigned char reg;
+	unsigned int reg;
 	for (chip = 0; chip < ak->num_dacs/2; chip++) {
 		snd_akm4xxx_write(ak, chip, 0x00, state ? 0x0c : 0x0f);
 		if (state)

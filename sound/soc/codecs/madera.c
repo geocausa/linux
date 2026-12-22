@@ -3627,7 +3627,7 @@ static int madera_calc_fll(struct madera_fll *fll,
 	cfg->n = fll->fout / (ratio * fref);
 
 	if (fll->fout % (ratio * fref)) {
-		gcd_fll = gcd(fll->fout, ratio * fref);
+		gcd_fll = gcd(fll->fout, (unsigned long)ratio * fref);
 		madera_fll_dbg(fll, "GCD=%u\n", gcd_fll);
 
 		cfg->theta = (fll->fout - (cfg->n * ratio * fref))
@@ -4484,7 +4484,7 @@ static int madera_fllhj_apply(struct madera_fll *fll, int fin)
 		       lockdet_thr, hp, fbdiv);
 
 	/* Calculate N.K values */
-	fllgcd = gcd(fout, fbdiv * fref);
+	fllgcd = gcd(fout, (unsigned long)fbdiv * fref);
 	num = fout / fllgcd;
 	lambda = (fref * fbdiv) / fllgcd;
 	fll_n = num / lambda;

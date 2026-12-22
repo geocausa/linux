@@ -286,7 +286,7 @@ static int lpass_cpu_daiops_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	ret = clk_set_rate(drvdata->mi2s_bit_clk[id],
-			   rate * bitwidth * 2);
+			   (unsigned long)rate * bitwidth * 2);
 	if (ret) {
 		dev_err(dai->dev, "error setting mi2s bitclk to %u: %d\n",
 			rate * bitwidth * 2, ret);

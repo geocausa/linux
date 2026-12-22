@@ -100,7 +100,7 @@ int cs4245_read_spi(struct oxygen *chip, u8 addr)
 int cs4245_shadow_control(struct oxygen *chip, enum cs4245_shadow_operation op)
 {
 	struct dg *data = chip->model_data;
-	unsigned char addr;
+	unsigned int addr;
 	int ret;
 
 	for (addr = 1; addr < ARRAY_SIZE(data->cs4245_shadow); addr++) {

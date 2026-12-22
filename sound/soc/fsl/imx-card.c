@@ -298,7 +298,7 @@ static unsigned long akcodec_get_mclk_rate(struct snd_pcm_substream *substream,
 			/* min = max = slots * slots_width */
 			if (width != plat_data->tdm_fs_mul[i].min)
 				continue;
-			return rate * plat_data->tdm_fs_mul[i].mul;
+			return (unsigned long)rate * plat_data->tdm_fs_mul[i].mul;
 		}
 	} else {
 		for (i = 0; i < plat_data->num_fs_mul; i++) {
@@ -310,7 +310,7 @@ static unsigned long akcodec_get_mclk_rate(struct snd_pcm_substream *substream,
 				/* Adjust SAI bclk:mclk ratio */
 				width *= link_data->one2one_ratio ? 1 : 2;
 
-				return rate * width;
+				return (unsigned long)rate * width;
 			}
 		}
 	}
@@ -388,7 +388,7 @@ static int imx_aif_hw_params(struct snd_pcm_substream *substream,
 	if (codec_is_akcodec(plat_data->type))
 		mclk_freq = akcodec_get_mclk_rate(substream, params, slots, slot_width);
 	else
-		mclk_freq = params_rate(params) * slots * slot_width;
+		mclk_freq = (unsigned long)params_rate(params) * slots * slot_width;
 
 	if (format_is_dsd(params)) {
 		/* Use the maximum freq from DSD512 (512*44100 = 22579200) */

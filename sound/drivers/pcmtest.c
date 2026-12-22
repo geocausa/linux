@@ -275,7 +275,7 @@ static void fill_block_pattern_i(struct pcmtst_buf_iter *v_iter, struct snd_pcm_
 {
 	size_t sample;
 	size_t pos_in_ch, pos_pattern;
-	short ch, pos_sample;
+	int ch, pos_sample;
 
 	pos_in_ch = ch_pos_i(v_iter->total_bytes, runtime->channels, v_iter->sample_bytes);
 

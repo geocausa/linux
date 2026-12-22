@@ -574,7 +574,7 @@ static int mchp_pdmc_hw_params(struct snd_pcm_substream *substream,
 		if (diff_rate < best_diff_rate) {
 			best_diff_rate = diff_rate;
 			osr = osr_start;
-			gclk_rate = fs * 16 * osr;
+			gclk_rate = (unsigned long)fs * 16 * osr;
 		}
 	}
 	if (!gclk_rate) {

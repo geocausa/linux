@@ -1672,7 +1672,7 @@ static int cs48l32_fllhj_apply(struct cs48l32_fll *fll, int fin)
 	cs48l32_fll_dbg(fll, "lockdet=%d, hp=#%x, fbdiv:%d\n", lockdet_thr, hp, fbdiv);
 
 	/* Calculate N.K values */
-	fllgcd = gcd(fout, fbdiv * fref);
+	fllgcd = gcd(fout, (unsigned long)fbdiv * fref);
 	num = fout / fllgcd;
 	lambda = (fref * fbdiv) / fllgcd;
 	fll_n = num / lambda;

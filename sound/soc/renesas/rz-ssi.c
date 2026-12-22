@@ -238,7 +238,7 @@ static int rz_ssi_clk_setup(struct rz_ssi_priv *ssi, struct snd_pcm_substream *s
 {
 	static u8 ckdv[] = { 1,  2,  4,  8, 16, 32, 64, 128, 6, 12, 24, 48, 96 };
 	unsigned int channel_bits = 32;	/* System Word Length */
-	unsigned long bclk_rate = rate * channels * channel_bits;
+	unsigned long bclk_rate = (unsigned long)rate * channels * channel_bits;
 	struct snd_dmaengine_dai_dma_data *dma_dai;
 	unsigned int div;
 	unsigned int i;

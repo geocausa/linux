@@ -988,7 +988,8 @@ static int da7210_set_dai_pll(struct snd_soc_dai *codec_dai, int pll_id,
 	struct snd_soc_component *component = codec_dai->component;
 	struct da7210_priv *da7210 = snd_soc_component_get_drvdata(component);
 
-	u8 pll_div1, pll_div2, pll_div3, cnt;
+	u8 pll_div1, pll_div2, pll_div3;
+	unsigned int cnt;
 
 	/* In slave mode, there is only one set of divisors */
 	if (!da7210->master)

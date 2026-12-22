@@ -341,7 +341,7 @@ static int max9867_dai_hw_params(struct snd_pcm_substream *substream,
 		if (max9867->dsp_a) {
 			value = MAX9867_IFC1B_48X;
 		} else {
-			rate = params_rate(params) * 2 * params_width(params);
+			rate = (unsigned long)params_rate(params) * 2 * params_width(params);
 			ratio = max9867->pclk / rate;
 			switch (params_width(params)) {
 			case 8:

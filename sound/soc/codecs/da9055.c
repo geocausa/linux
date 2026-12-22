@@ -1281,7 +1281,8 @@ static int da9055_set_dai_pll(struct snd_soc_dai *codec_dai, int pll_id,
 	struct snd_soc_component *component = codec_dai->component;
 	struct da9055_priv *da9055 = snd_soc_component_get_drvdata(component);
 
-	u8 pll_frac_top, pll_frac_bot, pll_integer, cnt;
+	u8 pll_frac_top, pll_frac_bot, pll_integer;
+	unsigned int cnt;
 
 	/* Disable PLL before setting the divisors */
 	snd_soc_component_update_bits(component, DA9055_PLL_CTRL, DA9055_PLL_EN, 0);

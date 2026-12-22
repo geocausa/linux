@@ -272,7 +272,7 @@ static int axg_tdm_iface_set_sclk(struct snd_soc_dai *dai,
 	unsigned long srate;
 	int ret;
 
-	srate = iface->slots * iface->slot_width * params_rate(params);
+	srate = (unsigned long)iface->slots * iface->slot_width * params_rate(params);
 
 	if (!iface->mclk_rate) {
 		/* If no specific mclk is requested, default to bit clock * 2 */

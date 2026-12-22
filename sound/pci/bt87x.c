@@ -518,7 +518,8 @@ static snd_pcm_uframes_t snd_bt87x_pointer(struct snd_pcm_substream *substream)
 	struct snd_bt87x *chip = snd_pcm_substream_chip(substream);
 	struct snd_pcm_runtime *runtime = substream->runtime;
 
-	return (snd_pcm_uframes_t)bytes_to_frames(runtime, chip->current_line * chip->line_bytes);
+	return (snd_pcm_uframes_t)bytes_to_frames(runtime,
+					(ssize_t)chip->current_line * chip->line_bytes);
 }
 
 static const struct snd_pcm_ops snd_bt87x_pcm_ops = {

@@ -82,7 +82,7 @@ static int acp_clk_enable(struct acp_card_drvdata *drvdata,
 			  unsigned int srate, unsigned int bclk_ratio)
 {
 	clk_set_rate(drvdata->wclk, srate);
-	clk_set_rate(drvdata->bclk, srate * bclk_ratio);
+	clk_set_rate(drvdata->bclk, (unsigned long)srate * bclk_ratio);
 
 	return clk_prepare_enable(drvdata->wclk);
 }
@@ -523,7 +523,7 @@ static int acp_card_rt5682s_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	clk_set_rate(drvdata->wclk, srate);
-	clk_set_rate(drvdata->bclk, srate * ch * format);
+	clk_set_rate(drvdata->bclk, (unsigned long)srate * ch * format);
 	if (!drvdata->soc_mclk) {
 		ret = acp_clk_enable(drvdata, srate, ch * format);
 		if (ret < 0) {

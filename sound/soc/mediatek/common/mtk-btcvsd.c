@@ -702,9 +702,9 @@ static ssize_t mtk_btcvsd_snd_read(struct mtk_btcvsd_snd *bt,
 	while (count) {
 		scoped_guard(spinlock_irqsave, &bt->rx_lock) {
 			/* available data in RX packet buffer */
-			avail = (bt->rx->packet_w - bt->rx->packet_r) * packet_size;
+			avail = (unsigned long)(bt->rx->packet_w - bt->rx->packet_r) * packet_size;
 
-			cur_read_idx = (bt->rx->packet_r & SCO_RX_PACKET_MASK) *
+			cur_read_idx = (ssize_t)(bt->rx->packet_r & SCO_RX_PACKET_MASK) *
 				       packet_size;
 		}
 

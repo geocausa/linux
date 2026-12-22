@@ -72,7 +72,7 @@ static int snow_card_hw_params(struct snd_pcm_substream *substream,
 		return -EINVAL;
 	}
 
-	rclk = params_rate(params) * rfs;
+	rclk = (unsigned long)params_rate(params) * rfs;
 
 	for (psr = 8; psr > 0; psr /= 2) {
 		for (i = 0; i < ARRAY_SIZE(pll_rate); i++) {

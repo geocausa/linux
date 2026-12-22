@@ -250,7 +250,7 @@ static int axg_pdm_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 	}
 
-	ret = clk_set_rate(priv->dclk, rate * os);
+	ret = clk_set_rate(priv->dclk, (unsigned long)rate * os);
 	if (ret) {
 		dev_err(dai->dev, "failed to set dclk\n");
 		return ret;

@@ -173,7 +173,8 @@ static int ams_delta_get_audio_mode(struct snd_kcontrol *kcontrol,
 {
 	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
 	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(card);
-	unsigned short pins, mode;
+	unsigned short pins;
+	unsigned int mode;
 
 	pins = ((snd_soc_dapm_get_pin_status(dapm, "Mouthpiece") <<
 							AMS_DELTA_MOUTHPIECE) |

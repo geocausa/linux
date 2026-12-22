@@ -262,7 +262,7 @@ static int mmp_sspa_hw_params(struct snd_pcm_substream *substream,
 	sspa->sp |= SSPA_TXSP_FPER(bits * 2 - 1);
 
 	if (dev->of_node) {
-		clk_set_rate(sspa->clk, params_rate(params) *
+		clk_set_rate(sspa->clk, (unsigned long)params_rate(params) *
 					params_channels(params) * bits);
 	}
 
