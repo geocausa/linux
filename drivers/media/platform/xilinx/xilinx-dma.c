@@ -348,7 +348,7 @@ static void xvip_dma_buffer_queue(struct vb2_buffer *vb)
 	}
 
 	dma->xt.frame_size = 1;
-	dma->sgl.size = dma->format.width * dma->fmtinfo->bpp;
+	dma->sgl.size = (size_t)dma->format.width * dma->fmtinfo->bpp;
 	dma->sgl.icg = dma->format.bytesperline - dma->sgl.size;
 	dma->xt.numf = dma->format.height;
 

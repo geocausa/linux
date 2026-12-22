@@ -438,7 +438,7 @@ static void planar422p_to_yuv_packed(const unsigned char *in,
 	unsigned char *p_y;
 	unsigned char *p_cb;
 	unsigned char *p_cr;
-	unsigned long size = height * width;
+	unsigned long size = (unsigned long)height * width;
 	unsigned int i;
 
 	p_y = (unsigned char *)in;
@@ -673,7 +673,7 @@ static int buffer_prepare(struct vb2_buffer *vb)
 		dprintk(vc->dev, 4, "invalid buffer prepare\n");
 		return -EINVAL;
 	}
-	size = w * h * (vc->fmt->depth >> 3);
+	size = (unsigned long)w * h * (vc->fmt->depth >> 3);
 	if (vb2_plane_size(vb, 0) < size) {
 		dprintk(vc->dev, 4, "invalid buffer prepare\n");
 		return -EINVAL;

@@ -747,7 +747,7 @@ static int em28xx_audio_urb_init(struct em28xx *dev)
 		 num_urb, npackets, urb_size);
 
 	/* Estimate the bytes per period */
-	dev->adev.period = urb_size * npackets;
+	dev->adev.period = (size_t)urb_size * npackets;
 
 	/* Allocate space to store the number of URBs to be used */
 

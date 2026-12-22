@@ -23,7 +23,7 @@ static int vbi_queue_setup(struct vb2_queue *vq,
 			   unsigned int sizes[], struct device *alloc_devs[])
 {
 	struct au0828_dev *dev = vb2_get_drv_priv(vq);
-	unsigned long size = dev->vbi_width * dev->vbi_height * 2;
+	unsigned long size = (unsigned long)dev->vbi_width * dev->vbi_height * 2;
 
 	if (*nplanes)
 		return sizes[0] < size ? -EINVAL : 0;
@@ -37,7 +37,7 @@ static int vbi_buffer_prepare(struct vb2_buffer *vb)
 	struct au0828_dev *dev = vb2_get_drv_priv(vb->vb2_queue);
 	unsigned long size;
 
-	size = dev->vbi_width * dev->vbi_height * 2;
+	size = (unsigned long)dev->vbi_width * dev->vbi_height * 2;
 
 	if (vb2_plane_size(vb, 0) < size) {
 		pr_err("%s data will not fit into plane (%lu < %lu)\n",

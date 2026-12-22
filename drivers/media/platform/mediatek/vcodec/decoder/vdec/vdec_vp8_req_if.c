@@ -343,7 +343,7 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	y_fb_dma = fb->base_y.dma_addr;
 	if (inst->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 1)
 		c_fb_dma = y_fb_dma +
-			inst->ctx->picinfo.buf_w * inst->ctx->picinfo.buf_h;
+			(unsigned long)inst->ctx->picinfo.buf_w * inst->ctx->picinfo.buf_h;
 	else
 		c_fb_dma = fb->base_c.dma_addr;
 

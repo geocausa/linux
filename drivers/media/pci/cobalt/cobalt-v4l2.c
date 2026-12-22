@@ -98,7 +98,7 @@ static int cobalt_buf_prepare(struct vb2_buffer *vb)
 	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
 	struct cobalt_stream *s = vb->vb2_queue->drv_priv;
 
-	vb2_set_plane_payload(vb, 0, s->stride * s->height);
+	vb2_set_plane_payload(vb, 0, (unsigned long)s->stride * s->height);
 	vbuf->field = V4L2_FIELD_NONE;
 	return 0;
 }
@@ -306,7 +306,7 @@ static int cobalt_start_streaming(struct vb2_queue *q, unsigned int count)
 	iowrite32(M00460_CONTROL_BITMAP_ENABLE_MSK, &evcnt->control);
 	iowrite32(bt->width, &cvi->frame_width);
 	iowrite32(bt->height, &cvi->frame_height);
-	tot_size = V4L2_DV_BT_FRAME_WIDTH(bt) * V4L2_DV_BT_FRAME_HEIGHT(bt);
+	tot_size = (u64)V4L2_DV_BT_FRAME_WIDTH(bt) * V4L2_DV_BT_FRAME_HEIGHT(bt);
 	iowrite32(div_u64((u64)V4L2_DV_BT_FRAME_WIDTH(bt) * COBALT_CLK * 4,
 			  bt->pixelclock), &vmr->hsync_timeout_val);
 	iowrite32(M00233_CONTROL_BITMAP_ENABLE_MEASURE_MSK, &vmr->control);

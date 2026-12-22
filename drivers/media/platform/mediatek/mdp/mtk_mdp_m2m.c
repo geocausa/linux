@@ -1032,7 +1032,7 @@ static void mtk_mdp_set_default_params(struct mtk_mdp_ctx *ctx)
 					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	frame->width = mdp->variant->pix_min->org_w;
 	frame->height = mdp->variant->pix_min->org_h;
-	frame->payload[0] = frame->width * frame->height;
+	frame->payload[0] = (unsigned long)frame->width * frame->height;
 	frame->payload[1] = frame->payload[0] / 2;
 
 	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
@@ -1040,7 +1040,7 @@ static void mtk_mdp_set_default_params(struct mtk_mdp_ctx *ctx)
 					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	frame->width = mdp->variant->pix_min->target_rot_dis_w;
 	frame->height = mdp->variant->pix_min->target_rot_dis_h;
-	frame->payload[0] = frame->width * frame->height;
+	frame->payload[0] = (unsigned long)frame->width * frame->height;
 	frame->payload[1] = frame->payload[0] / 2;
 
 }

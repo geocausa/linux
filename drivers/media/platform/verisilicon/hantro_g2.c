@@ -97,7 +97,7 @@ irqreturn_t hantro_g2_irq(int irq, void *dev_id)
 
 size_t hantro_g2_chroma_offset(struct hantro_ctx *ctx)
 {
-	return ctx->ref_fmt.plane_fmt[0].bytesperline *	ctx->ref_fmt.height;
+	return (size_t)ctx->ref_fmt.plane_fmt[0].bytesperline *	ctx->ref_fmt.height;
 }
 
 size_t hantro_g2_motion_vectors_offset(struct hantro_ctx *ctx)
@@ -121,7 +121,8 @@ static size_t hantro_g2_mv_size(struct hantro_ctx *ctx)
 	pic_height_in_ctbs = (sps->pic_height_in_luma_samples + (1 << max_log2_ctb_size) - 1)
 			     >> max_log2_ctb_size;
 
-	return pic_width_in_ctbs * pic_height_in_ctbs * (1 << (2 * (max_log2_ctb_size - 4))) * 16;
+	return (size_t)pic_width_in_ctbs * pic_height_in_ctbs *
+		(1 << (2 * (max_log2_ctb_size - 4))) * 16;
 }
 
 size_t hantro_g2_luma_compress_offset(struct hantro_ctx *ctx)

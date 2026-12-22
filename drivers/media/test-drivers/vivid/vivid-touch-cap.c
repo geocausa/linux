@@ -190,7 +190,7 @@ int vivid_set_touch(struct vivid_dev *dev, unsigned int i)
 	f->field = V4L2_FIELD_NONE;
 	f->colorspace = V4L2_COLORSPACE_RAW;
 	f->bytesperline = f->width * sizeof(s16);
-	f->sizeimage = f->width * f->height * sizeof(s16);
+	f->sizeimage = (unsigned long)f->width * f->height * sizeof(s16);
 	return 0;
 }
 

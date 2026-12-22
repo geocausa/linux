@@ -654,7 +654,7 @@ static u64 imx283_iclk_to_pix(unsigned int pixel_rate, unsigned int cycles)
 	 */
 	const u32 iclk_pre = 72;
 	const u32 pclk_pre = pixel_rate / HZ_PER_MHZ;
-	u64 numerator = cycles * pclk_pre;
+	u64 numerator = (u64)cycles * pclk_pre;
 
 	do_div(numerator, iclk_pre);
 

@@ -139,7 +139,7 @@ static int dt3155_buf_prepare(struct vb2_buffer *vb)
 {
 	struct dt3155_priv *pd = vb2_get_drv_priv(vb->vb2_queue);
 
-	vb2_set_plane_payload(vb, 0, pd->width * pd->height);
+	vb2_set_plane_payload(vb, 0, (unsigned long)pd->width * pd->height);
 	return 0;
 }
 

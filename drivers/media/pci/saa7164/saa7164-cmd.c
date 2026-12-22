@@ -174,7 +174,8 @@ static int saa7164_cmd_set(struct saa7164_dev *dev, struct tmComResInfo *msg,
 {
 	struct tmComResBusInfo *bus = &dev->bus;
 	u8 cmd_sent;
-	u16 size, idx;
+	u16 size;
+	unsigned int idx;
 	u32 cmds;
 	void *tmp;
 	int ret = -1;

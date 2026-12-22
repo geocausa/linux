@@ -114,7 +114,8 @@ static int tda18218_set_params(struct dvb_frontend *fe)
 	struct dtv_frontend_properties *c = &fe->dtv_property_cache;
 	u32 bw = c->bandwidth_hz;
 	int ret;
-	u8 buf[3], i, BP_Filter, LP_Fc;
+	u8 buf[3], BP_Filter, LP_Fc;
+	unsigned int i;
 	u32 LO_Frac;
 	/* TODO: find out correct AGC algorithm */
 	u8 agc[][2] = {

@@ -174,7 +174,7 @@ static int secocec_adap_transmit(struct cec_adapter *adap, u8 attempts,
 	u16 payload_len, payload_id_len, destination, val = 0;
 	u8 *payload_msg;
 	int status;
-	u8 i;
+	int i;
 
 	/* Device msg len already accounts for header */
 	payload_id_len = msg->len - 1;

@@ -681,7 +681,7 @@ static int queue_setup(struct vb2_queue *vq,
 		       unsigned int sizes[], struct device *alloc_devs[])
 {
 	struct au0828_dev *dev = vb2_get_drv_priv(vq);
-	unsigned long size = dev->height * dev->bytesperline;
+	unsigned long size = (unsigned long)dev->height * dev->bytesperline;
 
 	if (*nplanes)
 		return sizes[0] < size ? -EINVAL : 0;
@@ -698,7 +698,7 @@ buffer_prepare(struct vb2_buffer *vb)
 				struct au0828_buffer, vb);
 	struct au0828_dev    *dev = vb2_get_drv_priv(vb->vb2_queue);
 
-	buf->length = dev->height * dev->bytesperline;
+	buf->length = (unsigned long)dev->height * dev->bytesperline;
 
 	if (vb2_plane_size(vb, 0) < buf->length) {
 		pr_err("%s data will not fit into plane (%lu < %lu)\n",

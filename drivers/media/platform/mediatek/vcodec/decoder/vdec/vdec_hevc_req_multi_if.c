@@ -813,7 +813,8 @@ static int vdec_hevc_slice_setup_core_buffer(struct vdec_hevc_slice_inst *inst,
 	y_fb_dma = (u64)fb->base_y.dma_addr;
 	if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 1)
 		c_fb_dma =
-			y_fb_dma + inst->ctx->picinfo.buf_w * inst->ctx->picinfo.buf_h;
+			y_fb_dma + (unsigned long)inst->ctx->picinfo.buf_w *
+				inst->ctx->picinfo.buf_h;
 	else
 		c_fb_dma = (u64)fb->base_c.dma_addr;
 

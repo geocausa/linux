@@ -85,7 +85,7 @@ static int solo_v4l2_ch_ext_4up(struct solo_dev *solo_dev, u8 idx, int on)
 		return -EINVAL;
 
 	if (!on) {
-		u8 i;
+		int i;
 
 		for (i = ch; i < ch + 4; i++)
 			solo_win_setup(solo_dev, i, solo_dev->video_hsize,
@@ -214,7 +214,7 @@ static void solo_fillbuf(struct solo_dev *solo_dev,
 finish_buf:
 	if (!error) {
 		vb2_set_plane_payload(vb, 0,
-			solo_vlines(solo_dev) * solo_bytesperline(solo_dev));
+			(unsigned long)solo_vlines(solo_dev) * solo_bytesperline(solo_dev));
 		vbuf->sequence = solo_dev->sequence++;
 		vb->timestamp = ktime_get_ns();
 	}

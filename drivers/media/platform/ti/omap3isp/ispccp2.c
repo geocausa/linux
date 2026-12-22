@@ -409,7 +409,7 @@ static int ccp2_adjust_bandwidth(struct isp_ccp2_device *ccp2)
 	timeperframe = &pipe->max_timeperframe;
 
 	if (timeperframe->numerator) {
-		area = ofmt->width * ofmt->height;
+		area = (u64)ofmt->width * ofmt->height;
 		bound = div_u64(area * timeperframe->denominator,
 				timeperframe->numerator);
 		value = min_t(u64, bound, l3_ick);

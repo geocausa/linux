@@ -763,7 +763,7 @@ static int set_pll(struct cx88_core *core, int prescale, u32 ofreq)
 	if (prescale > 5)
 		prescale = 5;
 
-	pll = ofreq * 8 * prescale * (u64)(1 << 20);
+	pll = (unsigned long)ofreq * 8 * prescale * (u64)(1 << 20);
 	do_div(pll, xtal);
 	reg = (pll & 0x3ffffff) | (pre[prescale] << 26);
 	if (((reg >> 20) & 0x3f) < 14) {

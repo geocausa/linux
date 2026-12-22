@@ -742,7 +742,7 @@ static int tw686x_s_fmt_vid_cap(struct file *file, void *priv,
 	if (vb2_is_busy(&vc->vidq))
 		return -EBUSY;
 
-	area = vc->width * vc->height;
+	area = (unsigned long)vc->width * vc->height;
 	err = tw686x_try_fmt_vid_cap(file, priv, f);
 	if (err)
 		return err;

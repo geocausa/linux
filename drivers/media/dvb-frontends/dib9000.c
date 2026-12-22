@@ -1079,7 +1079,7 @@ static int dib9000_fw_init(struct dib9000_state *state)
 {
 	struct dibGPIOFunction *f;
 	u16 b[40] = { 0 };
-	u8 i;
+	unsigned int i;
 	u8 size;
 
 	if (dib9000_fw_boot(state, NULL, 0, state->chip.d9.cfg.microcode_B_fe_buffer, state->chip.d9.cfg.microcode_B_fe_size) != 0)
@@ -1585,7 +1585,8 @@ static int dib9000_fw_set_output_mode(struct dvb_frontend *fe, int mode)
 static int dib9000_tuner_xfer(struct i2c_adapter *i2c_adap, struct i2c_msg msg[], int num)
 {
 	struct dib9000_state *state = i2c_get_adapdata(i2c_adap);
-	u16 i, len, t, index_msg;
+	u16 i, len, t;
+	int index_msg;
 
 	for (index_msg = 0; index_msg < num; index_msg++) {
 		if (msg[index_msg].flags & I2C_M_RD) {	/* read */

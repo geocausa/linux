@@ -442,7 +442,7 @@ static int isp_set_preset(struct apple_isp *isp, struct isp_format *fmt,
 	fmt->strides[0] = ALIGN(preset->output_dim.x, ISP_STRIDE_ALIGNMENT);
 	/* UV subsampled interleaved */
 	fmt->strides[1] = ALIGN(preset->output_dim.x, ISP_STRIDE_ALIGNMENT);
-	fmt->plane_size[0] = fmt->strides[0] * preset->output_dim.y;
+	fmt->plane_size[0] = (size_t)fmt->strides[0] * preset->output_dim.y;
 	fmt->plane_size[1] = fmt->strides[1] * preset->output_dim.y / 2;
 
 	total_size = 0;

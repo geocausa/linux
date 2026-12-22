@@ -24,7 +24,7 @@ static int vbi_queue_setup(struct vb2_queue *vq,
 {
 	struct em28xx *dev = vb2_get_drv_priv(vq);
 	struct em28xx_v4l2 *v4l2 = dev->v4l2;
-	unsigned long size = v4l2->vbi_width * v4l2->vbi_height * 2;
+	unsigned long size = (unsigned long)v4l2->vbi_width * v4l2->vbi_height * 2;
 
 	if (*nbuffers < 2)
 		*nbuffers = 2;
@@ -47,7 +47,7 @@ static int vbi_buffer_prepare(struct vb2_buffer *vb)
 	struct em28xx_v4l2   *v4l2 = dev->v4l2;
 	unsigned long        size;
 
-	size = v4l2->vbi_width * v4l2->vbi_height * 2;
+	size = (unsigned long)v4l2->vbi_width * v4l2->vbi_height * 2;
 
 	if (vb2_plane_size(vb, 0) < size) {
 		dev_info(&dev->intf->dev,

@@ -403,7 +403,8 @@ static int nxt2002_load_firmware (struct dvb_frontend* fe, const struct firmware
 
 	struct nxt200x_state* state = fe->demodulator_priv;
 	u8 buf[3], written = 0, chunkpos = 0;
-	u16 rambase, position, crc = 0;
+	u16 rambase, crc = 0;
+	size_t position;
 
 	dprintk("%s\n", __func__);
 	dprintk("Firmware is %zu bytes\n", fw->size);
@@ -417,6 +418,9 @@ static int nxt2002_load_firmware (struct dvb_frontend* fe, const struct firmware
 		rambase = 0x0000;
 
 	dprintk("rambase on this nxt2002 is %04X\n", rambase);
+
+	if (fw->size > U16_MAX + 1U - rambase)
+		return -EFBIG;
 
 	/* Hold the micro in reset while loading firmware */
 	buf[0] = 0x80;
@@ -470,13 +474,17 @@ static int nxt2004_load_firmware (struct dvb_frontend* fe, const struct firmware
 
 	struct nxt200x_state* state = fe->demodulator_priv;
 	u8 buf[3];
-	u16 rambase, position, crc=0;
+	u16 rambase, crc = 0;
+	size_t position;
 
 	dprintk("%s\n", __func__);
 	dprintk("Firmware is %zu bytes\n", fw->size);
 
 	/* set rambase */
 	rambase = 0x1000;
+
+	if (fw->size > U16_MAX + 1U - rambase)
+		return -EFBIG;
 
 	/* hold the micro in reset while loading firmware */
 	buf[0] = 0x80;

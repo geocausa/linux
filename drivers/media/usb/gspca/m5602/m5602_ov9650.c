@@ -294,7 +294,8 @@ static const struct v4l2_ctrl_ops ov9650_ctrl_ops = {
 int ov9650_probe(struct sd *sd)
 {
 	int err = 0;
-	u8 prod_id = 0, ver_id = 0, i;
+	u8 prod_id = 0, ver_id = 0;
+	unsigned int i;
 	struct gspca_dev *gspca_dev = (struct gspca_dev *)sd;
 
 	if (force_sensor) {

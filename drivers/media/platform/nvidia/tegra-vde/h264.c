@@ -701,8 +701,8 @@ static int tegra_vde_h264_setup_frame(struct tegra_ctx *ctx,
 	size_t lsize, csize;
 	int err, frame_num;
 
-	lsize = h264->pic_width_in_mbs * 16 * h264->pic_height_in_mbs * 16;
-	csize = h264->pic_width_in_mbs *  8 * h264->pic_height_in_mbs *  8;
+	lsize = (size_t)h264->pic_width_in_mbs * 16 * h264->pic_height_in_mbs * 16;
+	csize = (size_t)h264->pic_width_in_mbs *  8 * h264->pic_height_in_mbs *  8;
 	lstride = pixfmt->plane_fmt[0].bytesperline;
 	cstride = pixfmt->plane_fmt[1].bytesperline;
 

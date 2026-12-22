@@ -972,14 +972,14 @@ static int vdec_av1_slice_alloc_working_buffer(struct vdec_av1_slice_instance *i
 	for (i = 0; i < AV1_MAX_FRAME_BUF_COUNT; i++) {
 		if (instance->mv[i].va)
 			mtk_vcodec_mem_free(ctx, &instance->mv[i]);
-		instance->mv[i].size = max_sb_w * max_sb_h * SZ_1K;
+		instance->mv[i].size = (size_t)max_sb_w * max_sb_h * SZ_1K;
 		ret = mtk_vcodec_mem_alloc(ctx, &instance->mv[i]);
 		if (ret)
 			goto err;
 
 		if (instance->seg[i].va)
 			mtk_vcodec_mem_free(ctx, &instance->seg[i]);
-		instance->seg[i].size = max_sb_w * max_sb_h * 512;
+		instance->seg[i].size = (size_t)max_sb_w * max_sb_h * 512;
 		ret = mtk_vcodec_mem_alloc(ctx, &instance->seg[i]);
 		if (ret)
 			goto err;

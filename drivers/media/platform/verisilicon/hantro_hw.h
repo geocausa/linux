@@ -553,7 +553,7 @@ static inline unsigned short hantro_av1_num_sbs(unsigned short dimension)
 static inline size_t
 hantro_av1_mv_size(unsigned int width, unsigned int height)
 {
-	size_t num_sbs = hantro_av1_num_sbs(width) * hantro_av1_num_sbs(height);
+	size_t num_sbs = (size_t)hantro_av1_num_sbs(width) * hantro_av1_num_sbs(height);
 
 	return ALIGN(num_sbs * 384, 16) * 2 + 512;
 }

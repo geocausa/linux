@@ -654,7 +654,7 @@ static int queue_setup(struct vb2_queue *vq,
 	struct stk1160 *dev = vb2_get_drv_priv(vq);
 	unsigned long size;
 
-	size = dev->width * dev->height * 2;
+	size = (unsigned long)dev->width * dev->height * 2;
 
 	/*
 	 * Here we can change the number of buffers being requested.

@@ -116,7 +116,7 @@ static struct {
 
 static void itd1000_set_lpf_bw(struct itd1000_state *state, u32 symbol_rate)
 {
-	u8 i;
+	unsigned int i;
 	u8 con1    = itd1000_read_reg(state, CON1)    & 0xfd;
 	u8 pllfh   = itd1000_read_reg(state, PLLFH)   & 0x0f;
 	u8 bbgvmin = itd1000_read_reg(state, BBGVMIN) & 0xf0;
@@ -162,7 +162,7 @@ static struct {
 
 static void itd1000_set_vco(struct itd1000_state *state, u32 freq_khz)
 {
-	u8 i;
+	unsigned int i;
 	u8 gvbb_i2c     = itd1000_read_reg(state, GVBB_I2C) & 0xbf;
 	u8 vco_chp1_i2c = itd1000_read_reg(state, VCO_CHP1_I2C) & 0x0f;
 	u8 adcout;

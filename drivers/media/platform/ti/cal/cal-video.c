@@ -978,7 +978,7 @@ int cal_ctx_v4l2_register(struct cal_ctx *ctx)
 	}
 
 	if (cal_mc_api) {
-		u16 phy_idx;
+		unsigned int phy_idx;
 		u16 pad_idx;
 
 		/* Create links from all video nodes to all PHYs */

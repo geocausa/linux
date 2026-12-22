@@ -197,7 +197,7 @@ static int max96717_apply_patgen_timing(struct max96717_priv *priv,
 	cci_write(priv->regmap, MAX96717_VTX_VS_DLY, 0, &ret);
 	cci_write(priv->regmap, MAX96717_VTX_VS_HIGH, v_sw * h_tot, &ret);
 	cci_write(priv->regmap, MAX96717_VTX_VS_LOW,
-		  (v_active + v_fp + v_bp) * h_tot, &ret);
+		  (u64)(v_active + v_fp + v_bp) * h_tot, &ret);
 	cci_write(priv->regmap, MAX96717_VTX_HS_HIGH, h_sw, &ret);
 	cci_write(priv->regmap, MAX96717_VTX_HS_LOW, h_active + h_fp + h_bp,
 		  &ret);

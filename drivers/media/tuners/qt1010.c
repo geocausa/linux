@@ -47,7 +47,8 @@ static int qt1010_set_params(struct dvb_frontend *fe)
 	struct qt1010_priv *priv;
 	int err;
 	u32 freq, div, mod1, mod2;
-	u8 i, tmpval, reg05;
+	unsigned int i;
+	u8 tmpval, reg05;
 	qt1010_i2c_oper_t rd[48] = {
 		{ QT1010_WR, 0x01, 0x80 },
 		{ QT1010_WR, 0x02, 0x3f },
@@ -215,7 +216,8 @@ static int qt1010_set_params(struct dvb_frontend *fe)
 static int qt1010_init_meas1(struct qt1010_priv *priv,
 			     u8 oper, u8 reg, u8 reg_init_val, u8 *retval)
 {
-	u8 i, val1, val2;
+	unsigned int i;
+	u8 val1, val2;
 	int err;
 
 	qt1010_i2c_oper_t i2c_data[] = {
@@ -251,7 +253,8 @@ static int qt1010_init_meas1(struct qt1010_priv *priv,
 static int qt1010_init_meas2(struct qt1010_priv *priv,
 			    u8 reg_init_val, u8 *retval)
 {
-	u8 i, val = 0xff;
+	unsigned int i;
+	u8 val = 0xff;
 	int err;
 	qt1010_i2c_oper_t i2c_data[] = {
 		{ QT1010_WR, 0x07, reg_init_val },
@@ -282,7 +285,8 @@ static int qt1010_init(struct dvb_frontend *fe)
 	struct qt1010_priv *priv = fe->tuner_priv;
 	struct dtv_frontend_properties *c = &fe->dtv_property_cache;
 	int err = 0;
-	u8 i, tmpval, *valptr = NULL;
+	unsigned int i;
+	u8 tmpval, *valptr = NULL;
 
 	static const qt1010_i2c_oper_t i2c_data[] = {
 		{ QT1010_WR, 0x01, 0x80 },

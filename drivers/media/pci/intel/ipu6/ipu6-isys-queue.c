@@ -91,7 +91,7 @@ static int ipu6_isys_buf_prepare(struct vb2_buffer *vb)
 	if (size > vb2_plane_size(vb, 0))
 		return -EINVAL;
 
-	vb2_set_plane_payload(vb, 0, bytesperline * height);
+	vb2_set_plane_payload(vb, 0, (unsigned long)bytesperline * height);
 
 	return 0;
 }

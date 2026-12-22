@@ -354,9 +354,9 @@ static int buffer_prepare(struct vb2_buffer *vb)
 
 	buf->bpl = (dev->width * dev->fmt->depth) >> 3;
 
-	if (vb2_plane_size(vb, 0) < dev->height * buf->bpl)
+	if (vb2_plane_size(vb, 0) < (unsigned long)dev->height * buf->bpl)
 		return -EINVAL;
-	vb2_set_plane_payload(vb, 0, dev->height * buf->bpl);
+	vb2_set_plane_payload(vb, 0, (unsigned long)dev->height * buf->bpl);
 
 	switch (dev->field) {
 	case V4L2_FIELD_TOP:

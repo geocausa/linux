@@ -1410,7 +1410,7 @@ static int pvr2_upload_firmware1(struct pvr2_hdw *hdw)
 	unsigned int pipe;
 	unsigned int fwsize;
 	int ret;
-	u16 address;
+	unsigned int address;
 
 	if (!hdw->hdw_desc->fx2_firmware.cnt) {
 		hdw->fw1_state = FW1_STATE_OK;
@@ -3396,7 +3396,7 @@ void pvr2_hdw_cpufw_set_enabled(struct pvr2_hdw *hdw,
 				int enable_flag)
 {
 	int ret;
-	u16 address;
+	unsigned int address;
 	unsigned int pipe;
 	LOCK_TAKE(hdw->big_lock);
 	do {

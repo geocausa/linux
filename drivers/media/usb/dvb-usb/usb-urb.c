@@ -170,7 +170,8 @@ static int usb_isoc_urb_init(struct usb_data_stream *stream)
 	int i,j;
 
 	if ((i = usb_allocate_stream_buffers(stream,stream->props.count,
-					stream->props.u.isoc.framesize*stream->props.u.isoc.framesperurb)) < 0)
+					(unsigned long)stream->props.u.isoc.framesize *
+						stream->props.u.isoc.framesperurb)) < 0)
 		return i;
 
 	/* allocate the URBs */

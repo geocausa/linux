@@ -1374,7 +1374,7 @@ static void jpu_device_run(void *priv)
 			src_2_addr = vb2_dma_contig_plane_dma_addr(
 					&src_buf->vb2_buf, 1);
 		else
-			src_2_addr = src_1_addr + w * h;
+			src_2_addr = src_1_addr + (unsigned long)w * h;
 
 		jpu_buf->compr_quality = ctx->compr_quality;
 
@@ -1440,7 +1440,7 @@ static void jpu_device_run(void *priv)
 			dst_2_addr = vb2_dma_contig_plane_dma_addr(
 					&dst_buf->vb2_buf, 1);
 		else
-			dst_2_addr = dst_1_addr + w * h;
+			dst_2_addr = dst_1_addr + (unsigned long)w * h;
 
 		/* ...set up decoder operation */
 		jpu_write(jpu, JCMOD_DSP_DEC | JCMOD_PCTR, JCMOD);

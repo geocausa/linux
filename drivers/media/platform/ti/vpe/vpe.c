@@ -891,7 +891,7 @@ static int set_srcdst_params(struct vpe_ctx *ctx)
 		 */
 		bytes_per_line = ALIGN((spix->width * mv->depth) >> 3,
 				       VPDMA_STRIDE_ALIGN);
-		mv_buf_size = bytes_per_line * spix->height;
+		mv_buf_size = (size_t)bytes_per_line * spix->height;
 
 		ctx->deinterlacing = true;
 		src_h <<= 1;

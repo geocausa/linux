@@ -345,7 +345,8 @@ static int s5k5baf_fw_parse(struct device *dev, struct s5k5baf_fw **fw,
 			    size_t count, const __le16 *data)
 {
 	struct s5k5baf_fw *f;
-	u16 *d, i, *end;
+	u16 *d, *end;
+	size_t i;
 	int ret;
 
 	if (count < S5K5BAG_FW_TAG_LEN + 1) {
@@ -381,7 +382,7 @@ static int s5k5baf_fw_parse(struct device *dev, struct s5k5baf_fw **fw,
 	for (i = 0; i < f->count; ++i) {
 		if (f->seq[i].offset + d <= end)
 			continue;
-		dev_err(dev, "invalid firmware header (seq=%d)\n", i);
+		dev_err(dev, "invalid firmware header (seq=%zu)\n", i);
 		return -EINVAL;
 	}
 

@@ -258,7 +258,7 @@ int omap_vout_prepare_vrfb(struct omap_vout_device *vout,
 
 	xt->numf = vout->pix.height;
 	xt->frame_size = 1;
-	xt->sgl[0].size = vout->pix.width * vout->bpp;
+	xt->sgl[0].size = (size_t)vout->pix.width * vout->bpp;
 	xt->sgl[0].icg = dst_icg;
 
 	xt->dir = DMA_MEM_TO_MEM;

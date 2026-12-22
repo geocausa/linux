@@ -380,7 +380,7 @@ static int tc358743_get_detected_timings(struct v4l2_subdev *sd,
 	bt->height = height;
 	bt->vsync = frame_height - height;
 	bt->hsync = frame_width - width;
-	bt->pixelclock = frame_width * frame_height * fps;
+	bt->pixelclock = (__u64)frame_width * frame_height * fps;
 	if (bt->interlaced == V4L2_DV_INTERLACED) {
 		bt->height *= 2;
 		bt->il_vsync = bt->vsync + 1;

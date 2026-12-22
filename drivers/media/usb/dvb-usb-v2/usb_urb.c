@@ -330,7 +330,7 @@ int usb_urb_initv2(struct usb_data_stream *stream,
 		return usb_urb_alloc_bulk_urbs(stream);
 	case USB_ISOC:
 		ret = usb_alloc_stream_buffers(stream, stream->props.count,
-				stream->props.u.isoc.framesize *
+				(unsigned long)stream->props.u.isoc.framesize *
 				stream->props.u.isoc.framesperurb);
 		if (ret < 0)
 			return ret;

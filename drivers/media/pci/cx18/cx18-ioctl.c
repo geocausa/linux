@@ -815,7 +815,7 @@ static int cx18_g_enc_index(struct file *file, void *fh,
 			  s->bufs_per_mdl * CX18_ENC_STREAM_TYPE_IDX_FW_MDL_MIN;
 	if (tmp <= 0)
 		tmp = 1;
-	tmp = tmp * s->buf_size / sizeof(struct cx18_enc_idx_entry);
+	tmp = (unsigned long)tmp * s->buf_size / sizeof(struct cx18_enc_idx_entry);
 
 	/* Fill out the header of the return structure */
 	idx->entries = 0;

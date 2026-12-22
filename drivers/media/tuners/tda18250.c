@@ -444,7 +444,7 @@ static int tda18250_pll_calc(struct dvb_frontend *fe, u8 *rdiv,
 		exp = 1;
 	lopd = 1 << (exp - 1);
 	scale = uval & 0x0f;
-	fvco = lopd * scale * ((c->frequency / 1000) + dev->if_frequency);
+	fvco = (unsigned long)lopd * scale * ((c->frequency / 1000) + dev->if_frequency);
 
 	switch (dev->xtal_freq) {
 	case TDA18250_XTAL_FREQ_16MHZ:

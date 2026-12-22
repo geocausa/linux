@@ -156,9 +156,9 @@ static int cx25821_buffer_prepare(struct vb2_buffer *vb)
 	else
 		buf->bpl = (chan->fmt->depth >> 3) * chan->width;
 
-	if (vb2_plane_size(vb, 0) < chan->height * buf->bpl)
+	if (vb2_plane_size(vb, 0) < (unsigned long)chan->height * buf->bpl)
 		return -EINVAL;
-	vb2_set_plane_payload(vb, 0, chan->height * buf->bpl);
+	vb2_set_plane_payload(vb, 0, (unsigned long)chan->height * buf->bpl);
 	buf->vb.field = chan->field;
 
 	if (chan->pixel_formats == PIXEL_FRMT_411) {

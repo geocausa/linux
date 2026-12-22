@@ -154,7 +154,8 @@ static const struct v4l2_ctrl_config po1030_greenbal_cfg = {
 
 int po1030_probe(struct sd *sd)
 {
-	u8 dev_id_h = 0, i;
+	u8 dev_id_h = 0;
+	unsigned int i;
 	int err;
 	struct gspca_dev *gspca_dev = (struct gspca_dev *)sd;
 

@@ -353,7 +353,7 @@ static int queue_setup(struct vb2_queue *vq,
 	struct fimc_lite *fimc = vq->drv_priv;
 	struct flite_frame *frame = &fimc->out_frame;
 	const struct fimc_fmt *fmt = frame->fmt;
-	unsigned long wh = frame->f_width * frame->f_height;
+	unsigned long wh = (unsigned long)frame->f_width * frame->f_height;
 	int i;
 
 	if (fmt == NULL)

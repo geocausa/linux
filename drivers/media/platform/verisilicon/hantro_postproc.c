@@ -128,7 +128,7 @@ static void hantro_postproc_g2_enable(struct hantro_ctx *ctx)
 
 	dst_buf = hantro_get_dst_buf(ctx);
 	dst_dma = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
-	chroma_offset = ctx->dst_fmt.plane_fmt[0].bytesperline *
+	chroma_offset = (size_t)ctx->dst_fmt.plane_fmt[0].bytesperline *
 			ctx->dst_fmt.height;
 
 	if (down_scale) {
