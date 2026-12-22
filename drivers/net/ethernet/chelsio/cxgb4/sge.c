@@ -4536,7 +4536,7 @@ fl_nomem:
 	ret = -ENOMEM;
 err:
 	if (iq->desc) {
-		dma_free_coherent(adap->pdev_dev, iq->size * iq->iqe_len,
+		dma_free_coherent(adap->pdev_dev, (size_t)iq->size * iq->iqe_len,
 				  iq->desc, iq->phys_addr);
 		iq->desc = NULL;
 	}
@@ -4857,7 +4857,7 @@ void free_rspq_fl(struct adapter *adap, struct sge_rspq *rq,
 	adap->sge.ingr_map[rq->cntxt_id - adap->sge.ingr_start] = NULL;
 	t4_iq_free(adap, adap->mbox, adap->pf, 0, FW_IQ_TYPE_FL_INT_CAP,
 		   rq->cntxt_id, fl_id, 0xffff);
-	dma_free_coherent(adap->pdev_dev, (rq->size + 1) * rq->iqe_len,
+	dma_free_coherent(adap->pdev_dev, (size_t)(rq->size + 1) * rq->iqe_len,
 			  rq->desc, rq->phys_addr);
 	netif_napi_del(&rq->napi);
 	rq->netdev = NULL;

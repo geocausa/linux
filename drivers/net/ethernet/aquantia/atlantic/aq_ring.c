@@ -146,7 +146,7 @@ static int aq_ring_alloc(struct aq_ring_s *self,
 	}
 
 	self->dx_ring = dma_alloc_coherent(aq_nic_get_dev(aq_nic),
-					   self->size * self->dx_size,
+					   (size_t)self->size * self->dx_size,
 					   &self->dx_ring_pa, GFP_KERNEL);
 	if (!self->dx_ring) {
 		err = -ENOMEM;
@@ -985,7 +985,7 @@ void aq_ring_free(struct aq_ring_s *self)
 
 	if (self->dx_ring) {
 		dma_free_coherent(aq_nic_get_dev(self->aq_nic),
-				  self->size * self->dx_size, self->dx_ring,
+				  (size_t)self->size * self->dx_size, self->dx_ring,
 				  self->dx_ring_pa);
 		self->dx_ring = NULL;
 	}

@@ -162,7 +162,8 @@ static int qed_init_rt(struct qed_hwfn	*p_hwfn,
 {
 	u32 *p_init_val = &p_hwfn->rt_data.init_val[rt_offset];
 	bool *p_valid = &p_hwfn->rt_data.b_valid[rt_offset];
-	u16 i, j, segment;
+	u16 i, segment;
+	int j;
 	int rc = 0;
 
 	/* Since not all RT entries are initialized, go over the RT and

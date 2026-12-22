@@ -4802,7 +4802,7 @@ ice_find_recp(struct ice_hw *hw, struct ice_prot_lkup_ext *lkup_exts,
  */
 void ice_change_proto_id_to_dvm(void)
 {
-	u8 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(ice_prot_id_tbl); i++)
 		if (ice_prot_id_tbl[i].type == ICE_VLAN_OFOS &&
@@ -4819,7 +4819,7 @@ void ice_change_proto_id_to_dvm(void)
  */
 static bool ice_prot_type_to_id(enum ice_protocol_type type, u8 *id)
 {
-	u8 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(ice_prot_id_tbl); i++)
 		if (ice_prot_id_tbl[i].type == type) {
@@ -4899,7 +4899,7 @@ ice_fill_fv_word_index(struct ice_hw *hw, struct ice_sw_recipe *rm)
 		struct ice_fv_word *fv_word = &rm->ext_words[i - 1];
 		u16 fv_mask = rm->word_masks[i - 1];
 		bool found = false;
-		u8 j;
+		int j;
 
 		for (j = 0; j < hw->blk[ICE_BLK_SW].es.fvw; j++) {
 			if (fv_ext[j].prot_id == fv_word->prot_id &&
@@ -5317,7 +5317,7 @@ ice_add_adv_recipe(struct ice_hw *hw, struct ice_adv_lkup_elem *lkups,
 	struct ice_sw_recipe *rm;
 	int status = 0;
 	u16 rid_tmp;
-	u8 i;
+	int i;
 
 	if (!lkups_cnt)
 		return -EINVAL;
@@ -6070,7 +6070,7 @@ ice_add_adv_rule(struct ice_hw *hw, struct ice_adv_lkup_elem *lkups,
 	/* get # of words we need to match */
 	word_cnt = 0;
 	for (i = 0; i < lkups_cnt; i++) {
-		u16 j;
+		unsigned int j;
 
 		for (j = 0; j < ARRAY_SIZE(lkups->m_raw); j++)
 			if (lkups[i].m_raw[j])

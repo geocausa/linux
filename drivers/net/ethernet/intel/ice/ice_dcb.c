@@ -450,7 +450,7 @@ ice_parse_cee_app_tlv(struct ice_cee_feat_tlv *tlv, struct ice_dcbx_cfg *dcbcfg)
 {
 	u16 len, typelen, offset = 0;
 	struct ice_cee_app_prio *app;
-	u8 i;
+	unsigned int i;
 
 	typelen = ntohs(tlv->hdr.typelen);
 	len = FIELD_GET(ICE_LLDP_TLV_LEN_M, typelen);
@@ -1227,7 +1227,8 @@ ice_add_ieee_app_pri_tlv(struct ice_lldp_org_tlv *tlv,
 			 struct ice_dcbx_cfg *dcbcfg)
 {
 	u16 typelen, len, offset = 0;
-	u8 priority, selector, i = 0;
+	u8 priority, selector;
+	unsigned int i = 0;
 	u8 *buf = tlv->tlvinfo;
 	u32 ouisubtype;
 

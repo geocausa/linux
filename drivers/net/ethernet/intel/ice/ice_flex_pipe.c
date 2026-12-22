@@ -1159,7 +1159,7 @@ ice_prof_has_mask_idx(struct ice_hw *hw, enum ice_block blk, u8 prof, u16 idx,
 	bool expect_no_mask = false;
 	bool found = false;
 	bool match = false;
-	u16 i;
+	int i;
 
 	/* If mask is 0x0000 or 0xffff, then there is no masking */
 	if (mask == 0 || mask == 0xffff)
@@ -1468,7 +1468,7 @@ ice_write_prof_mask_enable_res(struct ice_hw *hw, enum ice_block blk,
 static void ice_init_prof_masks(struct ice_hw *hw, enum ice_block blk)
 {
 	u16 per_pf;
-	u16 i;
+	int i;
 
 	mutex_init(&hw->blk[blk].masks.lock);
 
@@ -1509,7 +1509,7 @@ ice_alloc_prof_mask(struct ice_hw *hw, enum ice_block blk, u16 idx, u16 mask,
 	bool found_unused = false, found_copy = false;
 	u16 unused_idx = 0, copy_idx = 0;
 	int status = -ENOSPC;
-	u16 i;
+	int i;
 
 	if (blk != ICE_BLK_RSS && blk != ICE_BLK_FD)
 		return -EINVAL;
@@ -1638,7 +1638,7 @@ ice_free_prof_masks(struct ice_hw *hw, enum ice_block blk, u16 prof_id)
  */
 static void ice_shutdown_prof_masks(struct ice_hw *hw, enum ice_block blk)
 {
-	u16 i;
+	int i;
 
 	mutex_lock(&hw->blk[blk].masks.lock);
 
@@ -2785,7 +2785,8 @@ ice_update_fd_swap(struct ice_hw *hw, u16 prof_id, struct ice_fv_word *es)
 	u8 used[ICE_MAX_FV_WORDS] = { 0 };
 	s8 orig_free, si;
 	u32 mask_sel = 0;
-	u8 i, j, k;
+	unsigned int i, j;
+	u8 k;
 
 	bitmap_zero(pair_list, ICE_FD_SRC_DST_PAIR_COUNT);
 

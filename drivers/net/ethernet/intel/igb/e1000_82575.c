@@ -2361,7 +2361,8 @@ static s32 igb_validate_nvm_checksum_with_offset(struct e1000_hw *hw,
 {
 	s32 ret_val = 0;
 	u16 checksum = 0;
-	u16 i, nvm_data;
+	int i;
+	u16 nvm_data;
 
 	for (i = offset; i < ((NVM_CHECKSUM_REG + offset) + 1); i++) {
 		ret_val = hw->nvm.ops.read(hw, i, 1, &nvm_data);
@@ -2396,7 +2397,8 @@ static s32 igb_update_nvm_checksum_with_offset(struct e1000_hw *hw, u16 offset)
 {
 	s32 ret_val;
 	u16 checksum = 0;
-	u16 i, nvm_data;
+	int i;
+	u16 nvm_data;
 
 	for (i = offset; i < (NVM_CHECKSUM_REG + offset); i++) {
 		ret_val = hw->nvm.ops.read(hw, i, 1, &nvm_data);

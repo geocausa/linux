@@ -945,7 +945,8 @@ void ice_vsi_map_rings_to_vectors(struct ice_vsi *vsi)
 	for (v_id = 0; v_id < q_vectors; v_id++) {
 		struct ice_q_vector *q_vector = vsi->q_vectors[v_id];
 		u8 tx_rings_per_v, rx_rings_per_v;
-		u16 q_id, q_base;
+		int q_id;
+		u16 q_base;
 
 		/* Tx rings mapping to vector */
 		tx_rings_per_v = (u8)DIV_ROUND_UP(tx_rings_rem,

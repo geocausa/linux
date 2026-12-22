@@ -1541,7 +1541,7 @@ static void qed_init_qm_params(struct qed_hwfn *p_hwfn)
 static void qed_init_qm_vport_params(struct qed_hwfn *p_hwfn)
 {
 	struct qed_qm_info *qm_info = &p_hwfn->qm_info;
-	u8 i;
+	int i;
 
 	/* all vports participate in weighted fair queueing */
 	for (i = 0; i < qed_init_qm_get_num_vports(p_hwfn); i++)

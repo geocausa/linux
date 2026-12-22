@@ -610,7 +610,7 @@ ice_fdir_alloc_flow_prof(struct ice_hw *hw, enum ice_fltr_ptype flow)
 static u16
 ice_fdir_prof_vsi_idx(struct ice_fd_hw_prof *prof, int vsi_idx)
 {
-	u16 idx = 0;
+	int idx = 0;
 
 	for (idx = 0; idx < prof->cnt; idx++)
 		if (prof->vsi_h[idx] == vsi_idx)

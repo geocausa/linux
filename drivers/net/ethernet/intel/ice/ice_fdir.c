@@ -861,7 +861,7 @@ ice_fdir_get_gen_prgm_pkt(struct ice_hw *hw, struct ice_fdir_fltr *input,
 	enum ice_fltr_ptype flow;
 	u16 tnl_port;
 	u8 *loc;
-	u16 idx;
+	size_t idx;
 
 	if (input->flow_type == ICE_FLTR_PTYPE_NONF_IPV4_OTHER) {
 		switch (input->ip.v4.proto) {

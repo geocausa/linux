@@ -738,7 +738,7 @@ static int igb_get_eeprom(struct net_device *netdev,
 	u16 *eeprom_buff;
 	int first_word, last_word;
 	int ret_val = 0;
-	u16 i;
+	int i;
 
 	if (eeprom->len == 0)
 		return -EINVAL;
@@ -785,7 +785,7 @@ static int igb_set_eeprom(struct net_device *netdev,
 	u16 *eeprom_buff;
 	void *ptr;
 	int max_len, first_word, last_word, ret_val = 0;
-	u16 i;
+	int i;
 
 	if (eeprom->len == 0)
 		return -EOPNOTSUPP;

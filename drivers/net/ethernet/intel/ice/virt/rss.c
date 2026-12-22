@@ -1025,7 +1025,7 @@ static enum ice_hash_gtpu_ctx_type ice_calc_gtpu_ctx_idx(u32 hdrs)
  */
 static u8 ice_map_ip_ctx_idx(u32 hdrs)
 {
-	u8 i;
+	unsigned int i;
 
 	static struct {
 		u32 hdrs;

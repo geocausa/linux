@@ -410,7 +410,7 @@ static void qed_iov_setup_vfdb(struct qed_hwfn *p_hwfn)
 	dma_addr_t req_p, rply_p, bulletin_p;
 	union pfvf_tlvs *p_reply_virt_addr;
 	union vfpf_tlvs *p_req_virt_addr;
-	u8 idx = 0;
+	int idx = 0;
 
 	memset(p_iov_info->vfs_array, 0, sizeof(p_iov_info->vfs_array));
 
@@ -986,7 +986,7 @@ static int qed_iov_init_hw_for_vf(struct qed_hwfn *p_hwfn,
 	u16 qid, num_irqs;
 	int rc = 0;
 	u32 cids;
-	u8 i;
+	int i;
 
 	vf = qed_iov_get_vf_info(p_hwfn, p_params->rel_vf_id, false);
 	if (!vf) {
@@ -2649,7 +2649,7 @@ static void qed_iov_vf_mbx_update_rxqs(struct qed_hwfn *p_hwfn,
 	u8 complete_cqe_flg;
 	u8 qid_usage_idx;
 	int rc;
-	u8 i;
+	int i;
 
 	req = &mbx->req_virt->update_rxq;
 	complete_cqe_flg = !!(req->flags & VFPF_RXQ_UPD_COMPLETE_CQE_FLAG);

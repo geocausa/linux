@@ -102,7 +102,7 @@ ice_parser_create_table(struct ice_hw *hw, u32 sect_type,
 	if (!seg)
 		return ERR_PTR(-EINVAL);
 
-	table = kzalloc(item_size * length, GFP_KERNEL);
+	table = kcalloc(length, item_size, GFP_KERNEL);
 	if (!table)
 		return ERR_PTR(-ENOMEM);
 
@@ -117,7 +117,7 @@ ice_parser_create_table(struct ice_hw *hw, u32 sect_type,
 				idx = le16_to_cpu(hdr->offset) +
 					state.entry_idx;
 
-			item = (void *)((uintptr_t)table + idx * item_size);
+			item = (void *)((uintptr_t)table + (unsigned long)idx * item_size);
 			parse_item(hw, idx, item, data, item_size);
 
 			if (no_offset)
@@ -2366,7 +2366,7 @@ int ice_parser_profile_init(struct ice_parser_result *rslt,
 {
 	u8 proto_id = U8_MAX;
 	u16 proto_off = 0;
-	u16 off;
+	int off;
 
 	if (rslt->ptype >= ICE_FLOW_PTYPE_MAX)
 		return -EINVAL;
@@ -2416,7 +2416,7 @@ void ice_parser_profile_dump(struct ice_hw *hw,
 			     struct ice_parser_profile *prof)
 {
 	struct device *dev = ice_hw_to_dev(hw);
-	u16 i;
+	int i;
 
 	dev_info(dev, "ptypes:\n");
 	for (i = 0; i < ICE_FLOW_PTYPE_MAX; i++)

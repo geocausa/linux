@@ -170,7 +170,7 @@ static unsigned int vnic_dev_desc_ring_size(struct vnic_dev_ring *ring,
 	/* Descriptor size alignment in bytes */
 	ring->desc_size = ALIGN(desc_size, VNIC_DESC_SIZE_ALIGN);
 
-	ring->size = ring->desc_count * ring->desc_size;
+	ring->size = (size_t)ring->desc_count * ring->desc_size;
 	ring->size_unaligned = ring->size + ring->base_align;
 
 	return ring->size_unaligned;

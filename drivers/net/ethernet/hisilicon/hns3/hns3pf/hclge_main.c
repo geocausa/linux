@@ -856,7 +856,7 @@ static const struct hclge_speed_bit_map speed_bit_map[] = {
 
 static int hclge_get_speed_bit(u32 speed, u32 *speed_bit)
 {
-	u16 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(speed_bit_map); i++) {
 		if (speed == speed_bit_map[i].speed) {
@@ -2501,7 +2501,7 @@ static struct hclge_mac_speed_map hclge_mac_speed_map_to_fw[] = {
 
 static int hclge_convert_to_fw_speed(u32 speed_drv, u32 *speed_fw)
 {
-	u16 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(hclge_mac_speed_map_to_fw); i++) {
 		if (hclge_mac_speed_map_to_fw[i].speed_drv == speed_drv) {

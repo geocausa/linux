@@ -2314,7 +2314,7 @@ static u32 qed_grc_dump_registers(struct qed_hwfn *p_hwfn,
 		enum init_split_types split_type;
 		u16 split_count = 0;
 		u32 split_data_size;
-		u8 split_id;
+		int split_id;
 
 		split_hdr =
 		    (const struct dbg_dump_split_hdr *)
@@ -3312,7 +3312,7 @@ static u32 qed_grc_dump_phy(struct qed_hwfn *p_hwfn,
 {
 	u32 offset = 0, tbus_lo_offset, tbus_hi_offset;
 	char mem_name[32];
-	u8 phy_id;
+	unsigned int phy_id;
 
 	for (phy_id = 0; phy_id < ARRAY_SIZE(s_phy_defs); phy_id++) {
 		u32 addr_lo_addr, addr_hi_addr, data_lo_addr, data_hi_addr;
@@ -7093,7 +7093,8 @@ static enum dbg_status qed_parse_reg_fifo_dump(u32 *dump_buf,
 	const char *section_name, *param_name, *param_str_val;
 	u32 param_num_val, num_section_params, num_elements;
 	struct reg_fifo_element *elements;
-	u8 i, j, err_code, vf_val;
+	unsigned int i, j;
+	u8 err_code, vf_val;
 	u32 results_offset = 0;
 	char vf_str[4];
 
@@ -7180,7 +7181,8 @@ static enum dbg_status qed_parse_igu_fifo_element(struct igu_fifo_element
 						  u32 *results_offset)
 {
 	const struct igu_fifo_addr_data *found_addr = NULL;
-	u8 source, err_type, i, is_cleanup;
+	u8 source, err_type, is_cleanup;
+	unsigned int i;
 	char parsed_addr_data[32];
 	char parsed_wr_data[256];
 	u32 wr_data, prod_cons;
@@ -7320,7 +7322,7 @@ static enum dbg_status qed_parse_igu_fifo_dump(u32 *dump_buf,
 	struct igu_fifo_element *elements;
 	enum dbg_status status;
 	u32 results_offset = 0;
-	u8 i;
+	unsigned int i;
 
 	/* Read global_params section */
 	dump_buf += qed_read_section_hdr(dump_buf,
@@ -7375,7 +7377,7 @@ qed_parse_protection_override_dump(u32 *dump_buf,
 	u32 param_num_val, num_section_params, num_elements;
 	struct protection_override_element *elements;
 	u32 results_offset = 0;
-	u8 i;
+	unsigned int i;
 
 	/* Read global_params section */
 	dump_buf += qed_read_section_hdr(dump_buf,

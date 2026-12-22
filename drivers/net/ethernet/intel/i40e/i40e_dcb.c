@@ -342,7 +342,7 @@ static void i40e_parse_cee_app_tlv(struct i40e_cee_feat_tlv *tlv,
 {
 	u16 length, typelength, offset = 0;
 	struct i40e_cee_app_prio *app;
-	u8 i;
+	unsigned int i;
 
 	typelength = ntohs(tlv->hdr.typelen);
 	length = FIELD_GET(I40E_LLDP_TLV_LEN_MASK, typelength);
@@ -1126,7 +1126,8 @@ static void i40e_add_ieee_app_pri_tlv(struct i40e_lldp_org_tlv *tlv,
 				      struct i40e_dcbx_config *dcbcfg)
 {
 	u16 typelength, length, offset = 0;
-	u8 priority, selector, i = 0;
+	u8 priority, selector;
+	unsigned int i = 0;
 	u8 *buf = tlv->tlvinfo;
 	u32 ouisubtype;
 

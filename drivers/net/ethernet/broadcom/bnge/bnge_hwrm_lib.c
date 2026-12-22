@@ -249,7 +249,7 @@ static void bnge_init_ctx_initializer(struct bnge_ctx_mem_type *ctxm,
 static int bnge_alloc_all_ctx_pg_info(struct bnge_dev *bd, int ctx_max)
 {
 	struct bnge_ctx_mem_info *ctx = bd->ctx;
-	u16 type;
+	int type;
 
 	for (type = 0; type < ctx_max; type++) {
 		struct bnge_ctx_mem_type *ctxm = &ctx->ctx_arr[type];

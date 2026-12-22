@@ -93,16 +93,16 @@ static void ice_devlink_port_options_print(struct ice_pf *pf)
 		else
 			str = "";
 
-		cnt += snprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
+		cnt += scnprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
 				"%-8s", str);
 
-		cnt += snprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
+		cnt += scnprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
 				"%-6u", options[i].pmd);
 
 		for (j = 0; j < ICE_MAX_PORT_PER_PCI_DEV; ++j) {
 			speed = options[i + j * ICE_AQC_PORT_OPT_MAX].max_lane_speed;
 			str = ice_devlink_port_opt_speed_str(speed);
-			cnt += snprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
+			cnt += scnprintf(&desc[cnt], ICE_PORT_OPT_DESC_LEN - cnt,
 					"%3s ", str);
 		}
 

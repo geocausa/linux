@@ -422,7 +422,7 @@ static size_t efx_describe_per_queue_stats(struct efx_nic *efx, u8 **strings)
 		}
 	}
 	if (efx->xdp_tx_queue_count && efx->xdp_tx_queues) {
-		unsigned short xdp;
+		unsigned int xdp;
 
 		for (xdp = 0; xdp < efx->xdp_tx_queue_count; xdp++) {
 			n_stats++;

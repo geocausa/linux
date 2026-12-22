@@ -539,7 +539,7 @@ npc_program_single_kpm_profile(struct rvu *rvu, int blkaddr,
 	entry = start_entry;
 	/* Program CAM match entries for previous kpm extracted data */
 	num_entries = min_t(int, num_cam_entries, max_entries);
-	for (idx = 0; entry < num_entries + start_entry; entry++, idx++)
+	for (idx = 0; idx < num_entries; entry++, idx++)
 		npc_config_kpmcam(rvu, blkaddr,
 				  npc_get_kpu_cam_nth_entry(rvu, profile, idx),
 				  kpm, entry);
@@ -547,7 +547,7 @@ npc_program_single_kpm_profile(struct rvu *rvu, int blkaddr,
 	entry = start_entry;
 	/* Program this kpm's actions */
 	num_entries = min_t(int, num_action_entries, max_entries);
-	for (idx = 0; entry < num_entries + start_entry; entry++, idx++)
+	for (idx = 0; idx < num_entries; entry++, idx++)
 		npc_config_kpmaction(rvu, blkaddr,
 				     npc_get_kpu_action_nth_entry(rvu, profile, idx),
 				     kpm, entry, false);

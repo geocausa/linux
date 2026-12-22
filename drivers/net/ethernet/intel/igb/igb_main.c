@@ -328,7 +328,8 @@ static void igb_dump(struct igb_adapter *adapter)
 	struct igb_ring *rx_ring;
 	union e1000_adv_rx_desc *rx_desc;
 	u32 staterr;
-	u16 i, n;
+	u16 i;
+	int n;
 
 	if (!netif_msg_hw(adapter))
 		return;

@@ -2384,7 +2384,7 @@ err:
 	 * return the error.
 	 */
 	if (rspq->desc) {
-		dma_free_coherent(adapter->pdev_dev, rspq->size * rspq->iqe_len,
+		dma_free_coherent(adapter->pdev_dev, (size_t)rspq->size * rspq->iqe_len,
 				  rspq->desc, rspq->phys_addr);
 		rspq->desc = NULL;
 	}
@@ -2532,7 +2532,7 @@ static void free_rspq_fl(struct adapter *adapter, struct sge_rspq *rspq,
 
 	t4vf_iq_free(adapter, FW_IQ_TYPE_FL_INT_CAP,
 		     rspq->cntxt_id, flid, 0xffff);
-	dma_free_coherent(adapter->pdev_dev, (rspq->size + 1) * rspq->iqe_len,
+	dma_free_coherent(adapter->pdev_dev, (size_t)(rspq->size + 1) * rspq->iqe_len,
 			  rspq->desc, rspq->phys_addr);
 	netif_napi_del(&rspq->napi);
 	rspq->netdev = NULL;

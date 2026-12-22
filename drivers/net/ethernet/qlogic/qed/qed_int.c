@@ -1599,7 +1599,7 @@ void qed_int_sb_setup(struct qed_hwfn *p_hwfn,
 struct qed_igu_block *qed_get_igu_free_sb(struct qed_hwfn *p_hwfn, bool b_is_pf)
 {
 	struct qed_igu_block *p_block;
-	u16 igu_id;
+	unsigned int igu_id;
 
 	for (igu_id = 0; igu_id < QED_MAPPING_MEMORY_SIZE(p_hwfn->cdev);
 	     igu_id++) {
@@ -1619,7 +1619,7 @@ struct qed_igu_block *qed_get_igu_free_sb(struct qed_hwfn *p_hwfn, bool b_is_pf)
 static u16 qed_get_pf_igu_sb_id(struct qed_hwfn *p_hwfn, u16 vector_id)
 {
 	struct qed_igu_block *p_block;
-	u16 igu_id;
+	unsigned int igu_id;
 
 	for (igu_id = 0; igu_id < QED_MAPPING_MEMORY_SIZE(p_hwfn->cdev);
 	     igu_id++) {
@@ -1794,7 +1794,7 @@ int qed_int_register_cb(struct qed_hwfn *p_hwfn,
 {
 	struct qed_sb_sp_info *p_sp_sb = p_hwfn->p_sp_sb;
 	int rc = -ENOMEM;
-	u8 pi;
+	unsigned int pi;
 
 	/* Look for a free index */
 	for (pi = 0; pi < ARRAY_SIZE(p_sp_sb->pi_info_arr); pi++) {
@@ -2002,7 +2002,7 @@ void qed_int_igu_init_pure_rt(struct qed_hwfn *p_hwfn,
 {
 	struct qed_igu_info *p_info = p_hwfn->hw_info.p_igu_info;
 	struct qed_igu_block *p_block;
-	u16 igu_sb_id = 0;
+	unsigned int igu_sb_id = 0;
 	u32 val = 0;
 
 	val = qed_rd(p_hwfn, p_ptt, IGU_REG_BLOCK_CONFIGURATION);
@@ -2036,7 +2036,7 @@ int qed_int_igu_reset_cam(struct qed_hwfn *p_hwfn, struct qed_ptt *p_ptt)
 	struct qed_igu_info *p_info = p_hwfn->hw_info.p_igu_info;
 	struct qed_igu_block *p_block;
 	int pf_sbs, vf_sbs;
-	u16 igu_sb_id;
+	unsigned int igu_sb_id;
 	u32 val, rval;
 
 	if (!RESC_NUM(p_hwfn, QED_SB)) {
@@ -2186,7 +2186,7 @@ int qed_int_igu_read_cam(struct qed_hwfn *p_hwfn, struct qed_ptt *p_ptt)
 	struct qed_igu_info *p_igu_info;
 	struct qed_igu_block *p_block;
 	u32 min_vf = 0, max_vf = 0;
-	u16 igu_sb_id;
+	unsigned int igu_sb_id;
 
 	p_hwfn->hw_info.p_igu_info = kzalloc_obj(*p_igu_info);
 	if (!p_hwfn->hw_info.p_igu_info)

@@ -683,7 +683,7 @@ static int emac_tx_q_desc_alloc(struct emac_adapter *adpt,
 	if (!tx_q->tpd.tpbuff)
 		return -ENOMEM;
 
-	tx_q->tpd.size = tx_q->tpd.count * (adpt->tpd_size * 4);
+	tx_q->tpd.size = (size_t)tx_q->tpd.count * (adpt->tpd_size * sizeof(u32));
 	tx_q->tpd.dma_addr = ring_header->dma_addr + ring_header->used;
 	tx_q->tpd.v_addr = ring_header->v_addr + ring_header->used;
 	ring_header->used += ALIGN(tx_q->tpd.size, 8);
@@ -725,8 +725,8 @@ static int emac_rx_descs_alloc(struct emac_adapter *adpt)
 	if (!rx_q->rfd.rfbuff)
 		return -ENOMEM;
 
-	rx_q->rrd.size = rx_q->rrd.count * (adpt->rrd_size * 4);
-	rx_q->rfd.size = rx_q->rfd.count * (adpt->rfd_size * 4);
+	rx_q->rrd.size = (size_t)rx_q->rrd.count * (adpt->rrd_size * sizeof(u32));
+	rx_q->rfd.size = (size_t)rx_q->rfd.count * (adpt->rfd_size * sizeof(u32));
 
 	rx_q->rrd.dma_addr = ring_header->dma_addr + ring_header->used;
 	rx_q->rrd.v_addr   = ring_header->v_addr + ring_header->used;

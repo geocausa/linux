@@ -1661,7 +1661,7 @@ static void qed_tm_init_pf(struct qed_hwfn *p_hwfn)
 	u32 active_seg_mask = 0, tm_offset, rt_reg;
 	struct qed_tm_iids tm_iids;
 	u64 cfg_word;
-	u8 i;
+	unsigned int i;
 
 	memset(&tm_iids, 0, sizeof(tm_iids));
 	qed_cxt_tm_iids(p_hwfn, p_mngr, &tm_iids);
