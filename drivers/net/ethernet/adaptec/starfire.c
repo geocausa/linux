@@ -1579,7 +1579,7 @@ static void refill_rx_ring(struct net_device *dev)
 	int entry = -1;
 
 	/* Refill the Rx ring buffers. */
-	for (; np->cur_rx - np->dirty_rx > 0; np->dirty_rx++) {
+	for (; np->cur_rx != np->dirty_rx; np->dirty_rx++) {
 		entry = np->dirty_rx % RX_RING_SIZE;
 		if (np->rx_info[entry].skb == NULL) {
 			skb = netdev_alloc_skb(dev, np->rx_buf_sz);

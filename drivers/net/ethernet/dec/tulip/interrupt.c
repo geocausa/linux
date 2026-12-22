@@ -63,7 +63,7 @@ int tulip_refill_rx(struct net_device *dev)
 	int refilled = 0;
 
 	/* Refill the Rx ring buffers. */
-	for (; tp->cur_rx - tp->dirty_rx > 0; tp->dirty_rx++) {
+	for (; tp->cur_rx != tp->dirty_rx; tp->dirty_rx++) {
 		entry = tp->dirty_rx % RX_RING_SIZE;
 		if (tp->rx_buffers[entry].skb == NULL) {
 			struct sk_buff *skb;
@@ -592,7 +592,7 @@ irqreturn_t tulip_interrupt(int irq, void *dev_instance)
 
 			spin_lock(&tp->lock);
 
-			for (dirty_tx = tp->dirty_tx; tp->cur_tx - dirty_tx > 0;
+			for (dirty_tx = tp->dirty_tx; tp->cur_tx != dirty_tx;
 				 dirty_tx++) {
 				int entry = dirty_tx % TX_RING_SIZE;
 				int status = le32_to_cpu(tp->tx_ring[entry].status);

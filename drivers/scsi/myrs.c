@@ -2120,7 +2120,7 @@ static void myrs_monitor(struct work_struct *work)
 		status = myrs_get_ctlr_info(cs);
 		mutex_unlock(&cs->cinfo_mutex);
 	}
-	if (cs->fwstat_buf->next_evseq - cs->next_evseq > 0) {
+	if (cs->fwstat_buf->next_evseq != cs->next_evseq) {
 		status = myrs_get_event(cs, cs->next_evseq,
 					cs->event_buf);
 		if (status == MYRS_STATUS_SUCCESS) {

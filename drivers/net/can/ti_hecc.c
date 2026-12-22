@@ -736,7 +736,7 @@ static irqreturn_t ti_hecc_interrupt(int irq, void *dev_id)
 	}
 
 	if (int_status & HECC_CANGIF_GMIF) {
-		while (priv->tx_tail - priv->tx_head > 0) {
+		while (priv->tx_tail != priv->tx_head) {
 			mbxno = get_tx_tail_mb(priv);
 			mbx_mask = BIT(mbxno);
 			if (!(mbx_mask & hecc_read(priv, HECC_CANTA)))

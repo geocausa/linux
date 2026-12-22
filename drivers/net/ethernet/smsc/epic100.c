@@ -1023,7 +1023,7 @@ static void epic_tx(struct net_device *dev, struct epic_private *ep)
 	 * region at the cost of occasionally grabbing the lock more times.
 	 */
 	cur_tx = ep->cur_tx;
-	for (dirty_tx = ep->dirty_tx; cur_tx - dirty_tx > 0; dirty_tx++) {
+	for (dirty_tx = ep->dirty_tx; cur_tx != dirty_tx; dirty_tx++) {
 		struct sk_buff *skb;
 		int entry = dirty_tx % TX_RING_SIZE;
 		int txstatus = ep->tx_ring[entry].txstatus;
@@ -1211,7 +1211,7 @@ static int epic_rx(struct net_device *dev, int budget)
 	}
 
 	/* Refill the Rx ring buffers. */
-	for (; ep->cur_rx - ep->dirty_rx > 0; ep->dirty_rx++) {
+	for (; ep->cur_rx != ep->dirty_rx; ep->dirty_rx++) {
 		entry = ep->dirty_rx % RX_RING_SIZE;
 		if (ep->rx_skbuff[entry] == NULL) {
 			struct sk_buff *skb;

@@ -1927,7 +1927,7 @@ static void refill_rx(struct net_device *dev)
 	struct netdev_private *np = netdev_priv(dev);
 
 	/* Refill the Rx ring buffers. */
-	for (; np->cur_rx - np->dirty_rx > 0; np->dirty_rx++) {
+	for (; np->cur_rx != np->dirty_rx; np->dirty_rx++) {
 		struct sk_buff *skb;
 		int entry = np->dirty_rx % RX_RING_SIZE;
 		if (np->rx_skbuff[entry] == NULL) {
@@ -2140,7 +2140,7 @@ static void netdev_tx_done(struct net_device *dev)
 {
 	struct netdev_private *np = netdev_priv(dev);
 
-	for (; np->cur_tx - np->dirty_tx > 0; np->dirty_tx++) {
+	for (; np->cur_tx != np->dirty_tx; np->dirty_tx++) {
 		int entry = np->dirty_tx % TX_RING_SIZE;
 		if (np->tx_ring[entry].cmd_status & cpu_to_le32(DescOwn))
 			break;

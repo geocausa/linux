@@ -1052,7 +1052,7 @@ static netdev_tx_t start_tx(struct sk_buff *skb, struct net_device *dev)
 static void netdev_tx_done(struct net_device *dev)
 {
 	struct netdev_private *np = netdev_priv(dev);
-	for (; np->cur_tx - np->dirty_tx > 0; np->dirty_tx++) {
+	for (; np->cur_tx != np->dirty_tx; np->dirty_tx++) {
 		int entry = np->dirty_tx % TX_RING_SIZE;
 		int tx_status = np->tx_ring[entry].status;
 
@@ -1256,7 +1256,7 @@ static int netdev_rx(struct net_device *dev)
 	}
 
 	/* Refill the Rx ring buffers. */
-	for (; np->cur_rx - np->dirty_rx > 0; np->dirty_rx++) {
+	for (; np->cur_rx != np->dirty_rx; np->dirty_rx++) {
 		struct sk_buff *skb;
 		entry = np->dirty_rx % RX_RING_SIZE;
 		if (np->rx_skbuff[entry] == NULL) {

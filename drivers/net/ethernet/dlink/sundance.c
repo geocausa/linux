@@ -1067,7 +1067,7 @@ static void tx_poll(struct tasklet_struct *t)
 		&np->tx_ring[(np->cur_tx - 1) % TX_RING_SIZE];
 
 	/* Chain the next pointer */
-	for (; np->cur_tx - np->cur_task > 0; np->cur_task++) {
+	for (; np->cur_tx != np->cur_task; np->cur_task++) {
 		int entry = np->cur_task % TX_RING_SIZE;
 		txdesc = &np->tx_ring[entry];
 		if (np->last_tx) {
@@ -1258,7 +1258,7 @@ static irqreturn_t intr_handler(int irq, void *dev_instance)
 
 		if (np->pci_dev->revision >= 0x14) {
 			spin_lock(&np->lock);
-			for (; np->cur_tx - np->dirty_tx > 0; np->dirty_tx++) {
+			for (; np->cur_tx != np->dirty_tx; np->dirty_tx++) {
 				int entry = np->dirty_tx % TX_RING_SIZE;
 				struct sk_buff *skb;
 				int sw_frame_id;
@@ -1284,7 +1284,7 @@ static irqreturn_t intr_handler(int irq, void *dev_instance)
 			spin_unlock(&np->lock);
 		} else {
 			spin_lock(&np->lock);
-			for (; np->cur_tx - np->dirty_tx > 0; np->dirty_tx++) {
+			for (; np->cur_tx != np->dirty_tx; np->dirty_tx++) {
 				int entry = np->dirty_tx % TX_RING_SIZE;
 				struct sk_buff *skb;
 				if (!(le32_to_cpu(np->tx_ring[entry].status)

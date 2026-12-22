@@ -439,7 +439,7 @@ static irqreturn_t bxcan_tx_isr(int irq, void *dev_id)
 	if (!(tsr & (BXCAN_TSR_RQCP0 | BXCAN_TSR_RQCP1 | BXCAN_TSR_RQCP2)))
 		return IRQ_NONE;
 
-	while (priv->tx_head - priv->tx_tail > 0) {
+	while (priv->tx_head != priv->tx_tail) {
 		idx = bxcan_get_tx_tail(priv);
 		rqcp_bit = BXCAN_TSR_RQCP0 << (idx << 3);
 		if (!(tsr & rqcp_bit))

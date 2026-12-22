@@ -1911,7 +1911,7 @@ static void vortex_tx_timeout(struct net_device *dev, unsigned int txqueue)
 	dev->stats.tx_errors++;
 	if (vp->full_bus_master_tx) {
 		pr_debug("%s: Resetting the Tx ring pointer.\n", dev->name);
-		if (vp->cur_tx - vp->dirty_tx > 0  &&  ioread32(ioaddr + DownListPtr) == 0)
+		if (vp->cur_tx != vp->dirty_tx && ioread32(ioaddr + DownListPtr) == 0)
 			iowrite32(vp->tx_ring_dma + (vp->dirty_tx % TX_RING_SIZE) * sizeof(struct boom_tx_desc),
 				 ioaddr + DownListPtr);
 		if (vp->cur_tx - vp->dirty_tx < TX_RING_SIZE) {
@@ -2418,7 +2418,7 @@ _boomerang_interrupt(int irq, struct net_device *dev)
 			unsigned int dirty_tx = vp->dirty_tx;
 
 			iowrite16(AckIntr | DownComplete, ioaddr + EL3_CMD);
-			while (vp->cur_tx - dirty_tx > 0) {
+			while (vp->cur_tx != dirty_tx) {
 				int entry = dirty_tx % TX_RING_SIZE;
 #if 1	/* AKPM: the latter is faster, but cyclone-only */
 				if (ioread32(ioaddr + DownListPtr) ==

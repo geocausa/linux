@@ -407,7 +407,7 @@ static void _sc92031_tx_clear(struct net_device *dev)
 {
 	struct sc92031_priv *priv = netdev_priv(dev);
 
-	while (priv->tx_head - priv->tx_tail > 0) {
+	while (priv->tx_head != priv->tx_tail) {
 		priv->tx_tail++;
 		dev->stats.tx_dropped++;
 	}
@@ -654,7 +654,7 @@ static void _sc92031_tx_tasklet(struct net_device *dev)
 	u32 tx_status;
 
 	old_tx_tail = priv->tx_tail;
-	while (priv->tx_head - priv->tx_tail > 0) {
+	while (priv->tx_head != priv->tx_tail) {
 		entry = priv->tx_tail % NUM_TX_DESC;
 		tx_status = ioread32(port_base + TxStatus0 + entry * 4);
 

@@ -702,7 +702,7 @@ static void tulip_clean_tx_ring(struct tulip_private *tp)
 {
 	unsigned int dirty_tx;
 
-	for (dirty_tx = tp->dirty_tx ; tp->cur_tx - dirty_tx > 0;
+	for (dirty_tx = tp->dirty_tx; tp->cur_tx != dirty_tx;
 		dirty_tx++) {
 		int entry = dirty_tx % TX_RING_SIZE;
 		int status = le32_to_cpu(tp->tx_ring[entry].status);

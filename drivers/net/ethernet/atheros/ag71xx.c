@@ -1271,7 +1271,7 @@ static int ag71xx_ring_rx_refill(struct ag71xx *ag)
 	unsigned int count;
 
 	count = 0;
-	for (; ring->curr - ring->dirty > 0; ring->dirty++) {
+	for (; ring->curr != ring->dirty; ring->dirty++) {
 		struct ag71xx_desc *desc;
 		unsigned int i;
 

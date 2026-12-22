@@ -678,7 +678,7 @@ rio_timer (struct timer_list *t)
 	if (np->cur_rx - np->old_rx >= RX_RING_SIZE) {
 		printk(KERN_INFO "Try to recover rx ring exhausted...\n");
 		/* Re-allocate skbuffs to fill the descriptor ring */
-		for (; np->cur_rx - np->old_rx > 0; np->old_rx++) {
+		for (; np->cur_rx != np->old_rx; np->old_rx++) {
 			struct sk_buff *skb;
 			entry = np->old_rx % RX_RING_SIZE;
 			/* Dropped packets don't need to re-allocate */
