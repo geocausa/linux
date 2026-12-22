@@ -752,7 +752,7 @@ size_t syscall_arg__scnprintf_ptr(char *bf, size_t size, struct syscall_arg *arg
 
 size_t syscall_arg__scnprintf_int(char *bf, size_t size, struct syscall_arg *arg)
 {
-	return scnprintf(bf, size, "%d", arg->val);
+	return scnprintf(bf, size, "%d", (int)arg->val);
 }
 
 size_t syscall_arg__scnprintf_long(char *bf, size_t size, struct syscall_arg *arg)
@@ -765,7 +765,8 @@ static size_t syscall_arg__scnprintf_char_array(char *bf, size_t size, struct sy
 	// XXX Hey, maybe for sched:sched_switch prev/next comm fields we can
 	//     fill missing comms using thread__set_comm()...
 	//     here or in a special syscall_arg__scnprintf_pid_sched_tp...
-	return scnprintf(bf, size, "\"%-.*s\"", arg->fmt->nr_entries ?: arg->len, arg->val);
+	return scnprintf(bf, size, "\"%-.*s\"", arg->fmt->nr_entries ?: arg->len,
+			 (const char *)(uintptr_t)arg->val);
 }
 
 #define SCA_CHAR_ARRAY syscall_arg__scnprintf_char_array
@@ -1805,7 +1806,15 @@ static void thread__set_filename_pos(struct thread *thread, const char *bf,
 static size_t syscall_arg__scnprintf_augmented_string(struct syscall_arg *arg, char *bf, size_t size)
 {
 	struct augmented_arg *augmented_arg = arg->augmented.args;
-	size_t printed = scnprintf(bf, size, "\"%.*s\"", augmented_arg->size, augmented_arg->value);
+	size_t printed;
+
+	if (!augmented_arg || arg->augmented.size < (int)sizeof(*augmented_arg) ||
+	    augmented_arg->size < 0 ||
+	    augmented_arg->size > arg->augmented.size - (int)sizeof(*augmented_arg))
+		return 0;
+
+	printed = scnprintf(bf, size, "\"%.*s\"", augmented_arg->size,
+			    (const char *)augmented_arg->value);
 	/*
 	 * So that the next arg with a payload can consume its augmented arg, i.e. for rename* syscalls
 	 * we would have two strings, each prefixed by its size.
@@ -1827,7 +1836,7 @@ static size_t syscall_arg__scnprintf_filename(char *bf, size_t size,
 		return syscall_arg__scnprintf_augmented_string(arg, bf, size);
 
 	if (!arg->trace->vfs_getname)
-		return scnprintf(bf, size, "%#x", ptr);
+		return scnprintf(bf, size, "%#lx", ptr);
 
 	thread__set_filename_pos(arg->thread, bf, ptr);
 	return 0;

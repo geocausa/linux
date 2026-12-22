@@ -74,7 +74,8 @@ size_t open__scnprintf_flags(unsigned long flags, char *bf, size_t size, bool sh
 #undef P_FLAG
 
 	if (flags)
-		printed += scnprintf(bf + printed, size - printed, "%s%#x", printed ? "|" : "", flags);
+		printed += scnprintf(bf + printed, size - printed, "%s%#lx",
+					printed ? "|" : "", flags);
 
 	return printed;
 }

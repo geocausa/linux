@@ -705,7 +705,10 @@ static int hist_browser__handle_hotkey(struct hist_browser *browser, bool warn_l
 		static int seq;
 
 		ui_helpline__pop();
-		ui_helpline__fpush("%d: nr_ent=(%d,%d), etl: %d, rows=%d, idx=%d, fve: idx=%d, row_off=%d, nrows=%d",
+		ui_helpline__fpush("%d: nr_ent=(%u,%" PRIu64
+				   "), etl: %d, rows=%d, idx=%" PRIu64
+				   ", fve: idx=%" PRIu64
+				   ", row_off=%d, nrows=%d",
 				   seq++, browser->b.nr_entries, browser->hists->nr_entries,
 				   browser->b.extra_title_lines, browser->b.rows,
 				   browser->b.index, browser->b.top_idx, h->row_offset, h->nr_rows);

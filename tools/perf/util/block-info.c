@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 #include <linux/zalloc.h>
@@ -248,7 +249,7 @@ static void cycles_string(u64 cycles, char *buf, int size)
 	else if (cycles >= 1000)
 		scnprintf(buf, size, "%.1fK", (double)cycles / 1000.0);
 	else
-		scnprintf(buf, size, "%1d", cycles);
+		scnprintf(buf, size, "%" PRIu64, (uint64_t)cycles);
 }
 
 static int block_cycles_lbr_entry(struct perf_hpp_fmt *fmt,

@@ -542,14 +542,14 @@ static int _hist_entry__sym_snprintf(struct map_symbol *ms,
 					ip - map__unmap_ip(map, sym->start));
 		} else {
 			ret += repsep_snprintf(bf + ret, size - ret, "%.*s",
-					       width - ret,
+					       width > ret ? (int)(width - ret) : 0,
 					       sym->name);
 			if (symbol__inlined(sym))
 				ret += repsep_snprintf(bf + ret, size - ret,
 						       " (inlined)");
 		}
 	} else {
-		size_t len = BITS_PER_LONG / 4;
+		int len = BITS_PER_LONG / 4;
 		ret += repsep_snprintf(bf + ret, size - ret, "%-#.*llx",
 				       len, ip);
 	}
@@ -1489,14 +1489,14 @@ static int _hist_entry__addr_snprintf(struct map_symbol *ms,
 					ip - map__unmap_ip(map, sym->start));
 		} else {
 			ret += repsep_snprintf(bf + ret, size - ret, "%.*s",
-					       width - ret,
+					       width > ret ? (int)(width - ret) : 0,
 					       sym->name);
 			offs = ip - sym->start;
 			if (offs)
 				ret += repsep_snprintf(bf + ret, size - ret, "+0x%llx", offs);
 		}
 	} else {
-		size_t len = BITS_PER_LONG / 4;
+		int len = BITS_PER_LONG / 4;
 		ret += repsep_snprintf(bf + ret, size - ret, "%-#.*llx",
 				       len, ip);
 	}
@@ -1982,7 +1982,7 @@ sort__ins_lat_cmp(struct hist_entry *left, struct hist_entry *right)
 static int hist_entry__local_ins_lat_snprintf(struct hist_entry *he, char *bf,
 					      size_t size, unsigned int width)
 {
-	return repsep_snprintf(bf, size, "%-*u", width, he->ins_lat);
+	return repsep_snprintf(bf, size, "%-*" PRIu64, width, he->ins_lat);
 }
 
 static struct sort_entry sort_local_ins_lat = {
@@ -1995,7 +1995,7 @@ static struct sort_entry sort_local_ins_lat = {
 static int hist_entry__global_ins_lat_snprintf(struct hist_entry *he, char *bf,
 					       size_t size, unsigned int width)
 {
-	return repsep_snprintf(bf, size, "%-*u", width,
+	return repsep_snprintf(bf, size, "%-*" PRIu64, width,
 			       he->ins_lat * he->stat.nr_events);
 }
 
@@ -2015,14 +2015,14 @@ sort__p_stage_cyc_cmp(struct hist_entry *left, struct hist_entry *right)
 static int hist_entry__global_p_stage_cyc_snprintf(struct hist_entry *he, char *bf,
 					size_t size, unsigned int width)
 {
-	return repsep_snprintf(bf, size, "%-*u", width, he->weight3 * he->stat.nr_events);
+	return repsep_snprintf(bf, size, "%-*" PRIu64, width, he->weight3 * he->stat.nr_events);
 }
 
 
 static int hist_entry__p_stage_cyc_snprintf(struct hist_entry *he, char *bf,
 					size_t size, unsigned int width)
 {
-	return repsep_snprintf(bf, size, "%-*u", width, he->weight3);
+	return repsep_snprintf(bf, size, "%-*" PRIu64, width, he->weight3);
 }
 
 static struct sort_entry sort_local_p_stage_cyc = {
@@ -2148,7 +2148,7 @@ static int hist_entry__phys_daddr_snprintf(struct hist_entry *he, char *bf,
 {
 	uint64_t addr = 0;
 	size_t ret = 0;
-	size_t len = BITS_PER_LONG / 4;
+	int len = BITS_PER_LONG / 4;
 
 	addr = mem_info__daddr(he->mem_info)->phys_addr;
 
@@ -2156,7 +2156,8 @@ static int hist_entry__phys_daddr_snprintf(struct hist_entry *he, char *bf,
 
 	ret += repsep_snprintf(bf + ret, size - ret, "%-#.*llx", len, addr);
 
-	ret += repsep_snprintf(bf + ret, size - ret, "%-*s", width - ret, "");
+	ret += repsep_snprintf(bf + ret, size - ret, "%-*s",
+				width > ret ? (int)(width - ret) : 0, "");
 
 	if (ret > width)
 		bf[width] = '\0';
@@ -2382,7 +2383,7 @@ static int _hist_entry__sym_size_snprintf(struct symbol *sym, char *bf,
 					  size_t bf_size, unsigned int width)
 {
 	if (sym)
-		return repsep_snprintf(bf, bf_size, "%*d", width, symbol__size(sym));
+		return repsep_snprintf(bf, bf_size, "%*zu", width, symbol__size(sym));
 
 	return repsep_snprintf(bf, bf_size, "%*s", width, "unknown");
 }
@@ -2421,7 +2422,7 @@ static int _hist_entry__dso_size_snprintf(struct map *map, char *bf,
 					  size_t bf_size, unsigned int width)
 {
 	if (map && map__dso(map))
-		return repsep_snprintf(bf, bf_size, "%*d", width, map__size(map));
+		return repsep_snprintf(bf, bf_size, "%*zu", width, map__size(map));
 
 	return repsep_snprintf(bf, bf_size, "%*s", width, "unknown");
 }
@@ -2880,7 +2881,9 @@ static int __sort__hpp_header(struct perf_hpp_fmt *fmt, struct perf_hpp *hpp,
 	if (!len)
 		len = hists__col_len(hists, hse->se->se_width_idx);
 
-	return scnprintf(hpp->buf, hpp->size, "%-*.*s", len, len, hdr);
+	if (len > INT_MAX)
+		len = INT_MAX;
+	return scnprintf(hpp->buf, hpp->size, "%-*.*s", (int)len, (int)len, hdr);
 }
 
 static int __sort__hpp_width(struct perf_hpp_fmt *fmt,

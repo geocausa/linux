@@ -223,8 +223,10 @@ static void annotate_browser__draw_current_jump(struct ui_browser *browser)
 	 */
 	target = annotated_source__get_line(notes->src, cursor->ops.target.offset);
 	if (target == NULL) {
-		ui_helpline__printf("WARN: jump target inconsistency, press 'o', notes->offsets[%#x] = NULL\n",
-				    cursor->ops.target.offset);
+		ui_helpline__printf(
+			"WARN: jump target inconsistency, press 'o', notes->offsets[%#"
+			PRIx64 "] = NULL\n",
+				    (uint64_t)cursor->ops.target.offset);
 		return;
 	}
 
@@ -1050,7 +1052,9 @@ show_help:
 		case 'D': {
 			static int seq;
 			ui_helpline__pop();
-			ui_helpline__fpush("%d: nr_ent=%d, height=%d, idx=%d, top_idx=%d, nr_asm_entries=%d",
+			ui_helpline__fpush("%d: nr_ent=%d, height=%d, idx=%" PRIu64
+					   ", top_idx=%" PRIu64
+					   ", nr_asm_entries=%d",
 					   seq++, browser->b.nr_entries,
 					   browser->b.height,
 					   browser->b.index,

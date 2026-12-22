@@ -28,7 +28,8 @@ static size_t af_inet6__scnprintf(struct sockaddr *sa, char *bf, size_t size)
 	if (flowinfo != 0)
 		printed += scnprintf(bf + printed, size - printed, ", flowinfo: %lu", flowinfo);
 	if (sin6->sin6_scope_id != 0)
-		printed += scnprintf(bf + printed, size - printed, ", scope_id: %lu", sin6->sin6_scope_id);
+		printed += scnprintf(bf + printed, size - printed, ", scope_id: %u",
+					sin6->sin6_scope_id);
 
 	return printed;
 }

@@ -448,7 +448,7 @@ int jump__scnprintf(const struct ins *ins, char *bf, size_t size,
 	}
 
 	return scnprintf(bf, size, "%-*s %.*s%" PRIx64, max_ins_name,
-			 ins->name, c ? c - ops->raw : 0, ops->raw,
+			 ins->name, c ? (int)(c - ops->raw) : 0, ops->raw,
 			 ops->target.offset);
 }
 

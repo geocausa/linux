@@ -759,7 +759,8 @@ int perf_evlist__mmap(struct perf_evlist *evlist, int pages)
 		.mmap = perf_evlist__mmap_cb_mmap,
 	};
 
-	evlist->mmap_len = (pages + 1) * page_size;
+	if (pages < 0 || __builtin_mul_overflow((size_t)pages + 1, page_size, &evlist->mmap_len))
+		return -EINVAL;
 
 	return perf_evlist__mmap_ops(evlist, &ops, &mp);
 }

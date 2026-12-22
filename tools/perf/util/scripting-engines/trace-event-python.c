@@ -554,7 +554,7 @@ static int get_symoff(struct symbol *sym, struct addr_location *al,
 
 	offset = get_offset(sym, al);
 
-	return scnprintf(bf, size, "%s+0x%x", sym->name, offset);
+	return scnprintf(bf, size, "%s+0x%lx", sym->name, offset);
 }
 
 static int get_br_mspred(struct branch_flags *flags, char *bf, int size)

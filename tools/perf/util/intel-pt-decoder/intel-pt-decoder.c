@@ -912,7 +912,7 @@ static int intel_pt_calc_cyc_cb(struct intel_pt_pkt_info *pkt_info)
 
 		data->ctc_timestamp = data->tsc_timestamp - fc;
 		if (decoder->tsc_ctc_mult) {
-			data->ctc_timestamp -= ctc_rem * decoder->tsc_ctc_mult;
+			data->ctc_timestamp -= (unsigned long)ctc_rem * decoder->tsc_ctc_mult;
 		} else {
 			data->ctc_timestamp -=
 				multdiv(ctc_rem, decoder->tsc_ctc_ratio_n,
@@ -1922,7 +1922,7 @@ static void intel_pt_calc_tma(struct intel_pt_decoder *decoder)
 	decoder->last_ctc = ctc - ctc_rem;
 	decoder->ctc_timestamp = decoder->tsc_timestamp - fc;
 	if (decoder->tsc_ctc_mult) {
-		decoder->ctc_timestamp -= ctc_rem * decoder->tsc_ctc_mult;
+		decoder->ctc_timestamp -= (unsigned long)ctc_rem * decoder->tsc_ctc_mult;
 	} else {
 		decoder->ctc_timestamp -= multdiv(ctc_rem,
 						  decoder->tsc_ctc_ratio_n,

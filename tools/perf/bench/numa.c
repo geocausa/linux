@@ -468,7 +468,7 @@ static u8 *alloc_data(ssize_t bytes0, int map_flags,
 		/* Initialize random contents, different in each word: */
 		if (init_random) {
 			u64 *wbuf = (void *)buf;
-			long off = rand();
+			u64 off = rand();
 			long i;
 
 			for (i = 0; i < bytes/8; i++)

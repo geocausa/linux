@@ -502,7 +502,7 @@ static void annotation__count_and_fill(struct annotation *notes, u64 start, u64 
 		branch = annotation__get_branch(notes);
 		if (cover_insn && branch) {
 			branch->hit_cycles += ch->cycles;
-			branch->hit_insn += n_insn * ch->num;
+			branch->hit_insn += (unsigned long)n_insn * ch->num;
 			branch->cover_insn += cover_insn;
 		}
 	}

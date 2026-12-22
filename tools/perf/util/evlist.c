@@ -1827,7 +1827,7 @@ int evlist__strerror_mmap(struct evlist *evlist, int err, char *buf, size_t size
 		printed += scnprintf(buf + printed, size - printed,
 				     "Error:\t%m.\n"
 				     "Hint:\tCheck /proc/sys/kernel/perf_event_mlock_kb (%d kB) setting.\n"
-				     "Hint:\tTried using %zd kB.\n",
+				     "Hint:\tTried using %d kB.\n",
 				     pages_max_per_user, pages_attempted);
 
 		if (pages_attempted >= pages_max_per_user) {
