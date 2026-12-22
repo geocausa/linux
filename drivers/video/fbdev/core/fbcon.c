@@ -1903,7 +1903,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 					fbcon_bmove(vc, 0, 0, count, 0, t,
 						    vc->vc_cols);
 				ywrap_up(vc, count);
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_bmove(vc, b - count, 0, b, 0,
 						    vc->vc_rows - b,
 						    vc->vc_cols);
@@ -1925,7 +1925,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 				if (t > 0)
 					fbcon_redraw_move(vc, p, 0, t, count);
 				ypan_up_redraw(vc, t, count);
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_redraw_move(vc, p, b,
 							  vc->vc_rows - b, b);
 			} else
@@ -1944,7 +1944,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 					fbcon_bmove(vc, 0, 0, count, 0, t,
 						    vc->vc_cols);
 				ypan_up(vc, count);
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_bmove(vc, b - count, 0, b, 0,
 						    vc->vc_rows - b,
 						    vc->vc_cols);
@@ -1987,7 +1987,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 
 		case SCROLL_WRAP_MOVE:
 			if (b - t - count > 3 * vc->vc_rows >> 2) {
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_bmove(vc, b, 0, b - count, 0,
 						    vc->vc_rows - b,
 						    vc->vc_cols);
@@ -2009,7 +2009,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 				|| (scroll_partial
 				    && (b - t - count >
 					3 * vc->vc_rows >> 2)))) {
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_bmove(vc, b, 0, b - count, 0,
 						    vc->vc_rows - b,
 						    vc->vc_cols);
@@ -2031,7 +2031,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 				|| (scroll_partial
 				    && (b - t - count >
 					3 * vc->vc_rows >> 2)))) {
-				if (vc->vc_rows - b > 0)
+				if (b < vc->vc_rows)
 					fbcon_redraw_move(vc, p, b, vc->vc_rows - b,
 							  b - count);
 				ypan_down_redraw(vc, t, count);

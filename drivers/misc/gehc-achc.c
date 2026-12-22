@@ -309,7 +309,7 @@ static int ezport_firmware_compare_data(struct spi_device *spi,
 		return -EACCES;
 	}
 
-	while (size - address > 0) {
+	while (address < size) {
 		transfer_size = min((size_t) EZPORT_TRANSFER_SIZE, size - address);
 
 		ret = ezport_flash_compare(spi, address, data+address, transfer_size);
@@ -343,7 +343,7 @@ static int ezport_firmware_flash_data(struct spi_device *spi,
 			return -EINVAL;
 	}
 
-	while (size - address > 0) {
+	while (address < size) {
 		if (!(address & EZPORT_SECTOR_MASK)) {
 			ret = ezport_section_erase(spi, address);
 			if (ret < 0)

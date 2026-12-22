@@ -5926,12 +5926,12 @@ static void brcms_c_cck_plcp_set(struct brcms_c_info *wlc, int rate_500,
 		break;
 	case BRCM_RATE_5M5:
 		usec = (length << 4) / 11;
-		if ((length << 4) - (usec * 11) > 0)
+		if ((length << 4) % 11)
 			usec++;
 		break;
 	case BRCM_RATE_11M:
 		usec = (length << 3) / 11;
-		if ((length << 3) - (usec * 11) > 0) {
+		if ((length << 3) % 11) {
 			usec++;
 			if ((usec * 11) - (length << 3) >= 8)
 				le = D11B_PLCP_SIGNAL_LE;

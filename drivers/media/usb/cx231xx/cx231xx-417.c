@@ -1242,6 +1242,9 @@ static void buffer_copy(struct cx231xx *dev, char *data, int len, struct urb *ur
 	u32 tail_data = 0;
 	char *p_data;
 
+	if (len < 0)
+		return;
+
 	if (dma_q->mpeg_buffer_done == 0) {
 		if (list_empty(&dma_q->active))
 			return;
@@ -1283,7 +1286,7 @@ static void buffer_copy(struct cx231xx *dev, char *data, int len, struct urb *ur
 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 		dma_q->mpeg_buffer_completed = 0;
 
-		if (len - tail_data > 0) {
+		if ((u32)len > tail_data) {
 			p_data = data + tail_data;
 			dma_q->left_data_count = len - tail_data;
 			memcpy(dma_q->p_left_data,

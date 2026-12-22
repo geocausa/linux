@@ -302,7 +302,7 @@ err_status:
 	/* If some operations fail, we need to skip the remaining bytes
 	 * to put the status in the last byte
 	 */
-	if (to_push - pushed > 0)
+	if (pushed < to_push)
 		vringh_kiov_advance(&vq->in_iov, to_push - pushed);
 
 	/* Last byte is the status */
