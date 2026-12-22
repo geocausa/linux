@@ -12,7 +12,9 @@
 
 #define _GNU_SOURCE
 #include <test_progs.h>
+#include <errno.h>
 #include <fcntl.h>
+#include <sys/wait.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,6 +55,66 @@ static int run_cmd(const char *cmd, char *out, size_t out_sz)
 
 	ret = pclose(fp);
 	return WIFEXITED(ret) ? WEXITSTATUS(ret) : -1;
+}
+
+/* Keep values returned by losetup and veritysetup out of the shell. */
+static int run_tool(char *const argv[], char *hash, size_t hash_sz)
+{
+	int status, fds[2];
+	pid_t pid, waited;
+	char line[512];
+	FILE *fp;
+	bool ok;
+
+	if (pipe2(fds, O_CLOEXEC))
+		return -1;
+
+	pid = fork();
+	if (pid == 0) {
+		if (dup2(fds[1], STDOUT_FILENO) < 0)
+			_exit(127);
+		execvp(argv[0], argv);
+		_exit(127);
+	}
+
+	close(fds[1]);
+	if (pid < 0) {
+		close(fds[0]);
+		return -1;
+	}
+
+	fp = fdopen(fds[0], "r");
+	if (fp) {
+		if (hash && hash_sz)
+			hash[0] = '\0';
+		while (fgets(line, sizeof(line), fp)) {
+			char *p;
+			size_t len;
+
+			if (!hash || strncasecmp(line, "Root hash:", 10))
+				continue;
+			p = line + 10;
+			p += strspn(p, " \t");
+			len = strspn(p, "0123456789abcdefABCDEF");
+			if (!len || len >= hash_sz || p[len] != '\n')
+				continue;
+			memcpy(hash, p, len);
+			hash[len] = '\0';
+		}
+		ok = !ferror(fp) && (!hash || (hash_sz && hash[0]));
+		fclose(fp);
+	} else {
+		close(fds[0]);
+		ok = false;
+	}
+
+	do {
+		waited = waitpid(pid, &status, 0);
+	} while (waited < 0 && errno == EINTR);
+
+	if (!ok || waited < 0 || !WIFEXITED(status))
+		return -1;
+	return WEXITSTATUS(status);
 }
 
 static bool has_prerequisites(void)
@@ -142,11 +204,8 @@ void test_lsm_bdev(void)
 		goto teardown;
 
 	/* Format the dm-verity device and capture the root hash. */
-	snprintf(cmd, sizeof(cmd),
-		 "veritysetup format %s %s 2>/dev/null | "
-		 "grep -i 'root hash' | awk '{print $NF}'",
-		 data_loop, hash_loop);
-	if (!ASSERT_OK(run_cmd(cmd, roothash, sizeof(roothash)),
+	if (!ASSERT_OK(run_tool((char *[]){"veritysetup", "format", data_loop,
+					   hash_loop, NULL}, roothash, sizeof(roothash)),
 		       "veritysetup format"))
 		goto teardown;
 
@@ -163,10 +222,9 @@ void test_lsm_bdev(void)
 		goto teardown;
 
 	/* Activate dm-verity — triggers verity_preresume() hooks. */
-	snprintf(cmd, sizeof(cmd),
-		 "veritysetup open %s %s %s %s 2>/dev/null",
-		 data_loop, DM_NAME, hash_loop, roothash);
-	if (!ASSERT_OK(run_cmd(cmd, NULL, 0), "veritysetup open"))
+	if (!ASSERT_OK(run_tool((char *[]){"veritysetup", "open", data_loop,
+					   DM_NAME, hash_loop, roothash, NULL}, NULL, 0),
+		       "veritysetup open"))
 		goto teardown;
 
 	/* Get the dm device's dev_t. */
@@ -200,16 +258,10 @@ remove_dm:
 	run_cmd(cmd, NULL, 0);
 
 teardown:
-	if (data_loop[0]) {
-		snprintf(cmd, sizeof(cmd), "losetup -d %s 2>/dev/null",
-			 data_loop);
-		run_cmd(cmd, NULL, 0);
-	}
-	if (hash_loop[0]) {
-		snprintf(cmd, sizeof(cmd), "losetup -d %s 2>/dev/null",
-			 hash_loop);
-		run_cmd(cmd, NULL, 0);
-	}
+	if (data_loop[0])
+		run_tool((char *[]){"losetup", "-d", data_loop, NULL}, NULL, 0);
+	if (hash_loop[0])
+		run_tool((char *[]){"losetup", "-d", hash_loop, NULL}, NULL, 0);
 
 cleanup:
 	lsm_bdev__destroy(skel);

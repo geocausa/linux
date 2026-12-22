@@ -5,6 +5,8 @@
 #include <test_progs.h>
 #include <network_helpers.h>
 #include <ctype.h>
+#include <limits.h>
+#include <stdlib.h>
 
 #define CMD_OUT_BUF_SIZE 1023
 
@@ -58,7 +60,8 @@ static bool expect_str(char *buf, size_t size, const char *str, const char *name
 static void test_synproxy(bool xdp)
 {
 	int server_fd = -1, client_fd = -1, accept_fd = -1;
-	char *prog_id = NULL, *prog_id_end;
+	unsigned long prog_num = 0;
+	char *prog_id, *prog_id_end;
 	struct nstoken *ns = NULL;
 	FILE *ctrl_file = NULL;
 	char buf[CMD_OUT_BUF_SIZE];
@@ -123,6 +126,12 @@ static void test_synproxy(bool xdp)
 		if (!ASSERT_LT(prog_id_end, buf + size, "find prog id end"))
 			goto out;
 		*prog_id_end = '\0';
+		errno = 0;
+		prog_num = strtoul(prog_id, NULL, 10);
+		if (!ASSERT_OK(errno, "parse prog id") ||
+		    !ASSERT_GT(prog_num, 0UL, "nonzero prog id") ||
+		    !ASSERT_LE(prog_num, (unsigned long)UINT_MAX, "prog id range"))
+			goto out;
 	}
 
 	server_fd = start_server(AF_INET, SOCK_STREAM, "198.18.0.2", 8080, 0);
@@ -147,8 +156,8 @@ static void test_synproxy(bool xdp)
 	if (xdp)
 		ctrl_file = SYS_OUT("./xdp_synproxy --iface tmp1 --single");
 	else
-		ctrl_file = SYS_OUT("./xdp_synproxy --prog %s --single",
-				    prog_id);
+		ctrl_file = SYS_OUT("./xdp_synproxy --prog %lu --single",
+				    prog_num);
 	size = fread(buf, 1, sizeof(buf), ctrl_file);
 	pclose(ctrl_file);
 	if (!expect_str(buf, size, "Total SYNACKs generated: 1\n",

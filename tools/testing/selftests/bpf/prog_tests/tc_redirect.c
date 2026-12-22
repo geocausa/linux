@@ -230,6 +230,12 @@ static int netns_setup_links_and_routes(struct netns_setup_result *result)
 	if (get_ifaddr("src", src_addr))
 		goto fail;
 
+	/* Only use the known veth addresses in the neighbour commands. */
+	if (result->dev_mode == MODE_VETH &&
+	    (!ASSERT_STREQ(src_fwd_addr, MAC_SRC_FWD "\n", "src_fwd address") ||
+	     !ASSERT_STREQ(src_addr, MAC_SRC "\n", "src address")))
+		goto fail;
+
 	result->ifindex_src = if_nametoindex("src");
 	if (!ASSERT_GT(result->ifindex_src, 0, "ifindex_src"))
 		goto fail;
@@ -265,10 +271,8 @@ static int netns_setup_links_and_routes(struct netns_setup_result *result)
 	SYS(fail, "ip route add " IP6_DST "/128 dev src scope global");
 
 	if (result->dev_mode == MODE_VETH) {
-		SYS(fail, "ip neigh add " IP4_DST " dev src lladdr %s",
-		    src_fwd_addr);
-		SYS(fail, "ip neigh add " IP6_DST " dev src lladdr %s",
-		    src_fwd_addr);
+		SYS(fail, "ip neigh add " IP4_DST " dev src lladdr " MAC_SRC_FWD);
+		SYS(fail, "ip neigh add " IP6_DST " dev src lladdr " MAC_SRC_FWD);
 	}
 
 	close_netns(nstoken);
@@ -293,8 +297,8 @@ static int netns_setup_links_and_routes(struct netns_setup_result *result)
 	SYS(fail, "ip route add " IP6_DST "/128 dev dst_fwd scope global");
 
 	if (result->dev_mode == MODE_VETH) {
-		SYS(fail, "ip neigh add " IP4_SRC " dev src_fwd lladdr %s", src_addr);
-		SYS(fail, "ip neigh add " IP6_SRC " dev src_fwd lladdr %s", src_addr);
+		SYS(fail, "ip neigh add " IP4_SRC " dev src_fwd lladdr " MAC_SRC);
+		SYS(fail, "ip neigh add " IP6_SRC " dev src_fwd lladdr " MAC_SRC);
 		SYS(fail, "ip neigh add " IP4_DST " dev dst_fwd lladdr %s", MAC_DST);
 		SYS(fail, "ip neigh add " IP6_DST " dev dst_fwd lladdr %s", MAC_DST);
 	}
