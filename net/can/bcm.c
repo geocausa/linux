@@ -1104,7 +1104,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
 		 * bcm_can_tx() / bcm_tx_timeout_handler() never observe a
 		 * partially updated or unvalidated frame in op->frames
 		 */
-		new_frames = kmalloc(msg_head->nframes * op->cfsiz, GFP_KERNEL);
+		new_frames = kmalloc((size_t)msg_head->nframes * op->cfsiz, GFP_KERNEL);
 		if (!new_frames)
 			return -ENOMEM;
 
@@ -1260,7 +1260,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
 	if (op->flags & STARTTIMER)
 		bcm_tx_start_timer(op);
 
-	return msg_head->nframes * op->cfsiz + MHSIZ;
+	return (unsigned long)msg_head->nframes * op->cfsiz + MHSIZ;
 
 free_op:
 	if (op->frames != &op->sframe)
@@ -1351,7 +1351,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
 
 		if (msg_head->nframes) {
 			/* get new CAN frames content before locking */
-			new_frames = kmalloc(msg_head->nframes * op->cfsiz,
+			new_frames = kmalloc((size_t)msg_head->nframes * op->cfsiz,
 					     GFP_KERNEL);
 			if (!new_frames)
 				return -ENOMEM;
@@ -1580,7 +1580,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
 			list_add_rcu(&op->list, &bo->rx_ops);
 	}
 
-	return msg_head->nframes * op->cfsiz + MHSIZ;
+	return (unsigned long)msg_head->nframes * op->cfsiz + MHSIZ;
 
 free_op:
 	if (op->frames != &op->sframe)

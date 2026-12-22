@@ -426,7 +426,7 @@ static void
 iwl_mld_tpe_sta_cmd_data(struct iwl_txpower_constraints_cmd *cmd,
 			 const struct ieee80211_bss_conf *link)
 {
-	u8 i;
+	unsigned int i;
 
 	/* NOTE: the 0 here is IEEE80211_TPE_CAT_6GHZ_DEFAULT,
 	 * we fully ignore IEEE80211_TPE_CAT_6GHZ_SUBORDINATE

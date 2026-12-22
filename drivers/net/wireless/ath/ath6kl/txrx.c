@@ -1110,7 +1110,8 @@ static bool aggr_process_recv_frm(struct aggr_info_conn *agg_conn, u8 tid,
 	struct rxtid_stats *stats;
 	struct sk_buff *skb;
 	struct skb_hold_q *node;
-	u16 idx, st, cur, end;
+	u16 st, cur, end;
+	unsigned int idx;
 	bool is_queued = false;
 	u16 extended_end;
 
@@ -1623,7 +1624,8 @@ void ath6kl_rx(struct htc_target *target, struct htc_packet *packet)
 
 static void aggr_timeout(struct timer_list *t)
 {
-	u8 i, j;
+	u8 i;
+	unsigned int j;
 	struct aggr_info_conn *aggr_conn = timer_container_of(aggr_conn, t,
 						              timer);
 	struct rxtid *rxtid;

@@ -2152,7 +2152,7 @@ static int xdr_xcode_array2(const struct xdr_buf *buf, unsigned int base,
 	} else {
 		if (xdr_decode_word(buf, base, &desc->array_len) != 0 ||
 		    desc->array_len > desc->array_maxlen ||
-		    (unsigned long) base + 4 + desc->array_len *
+		    (unsigned long)base + 4 + (unsigned long)desc->array_len *
 				    desc->elem_size > buf->len)
 			return -EINVAL;
 	}
@@ -2344,7 +2344,7 @@ EXPORT_SYMBOL_GPL(xdr_decode_array2);
 int xdr_encode_array2(const struct xdr_buf *buf, unsigned int base,
 		      struct xdr_array2_desc *desc)
 {
-	if ((unsigned long) base + 4 + desc->array_len * desc->elem_size >
+	if ((unsigned long)base + 4 + (unsigned long)desc->array_len * desc->elem_size >
 	    buf->head->iov_len + buf->page_len + buf->tail->iov_len)
 		return -EINVAL;
 

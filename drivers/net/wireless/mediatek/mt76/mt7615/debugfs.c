@@ -461,7 +461,7 @@ mt7615_ext_mac_addr_read(struct file *file, char __user *userbuf,
 		put_unaligned_le32(mt76_rr(dev, MT_WF_RMAC_MAR0), addr);
 		put_unaligned_le16((mt76_rr(dev, MT_WF_RMAC_MAR1) &
 				    MT_WF_RMAC_MAR1_ADDR), addr + 4);
-		ofs += snprintf(buf + ofs, len - ofs, "%d=%pM\n", i, addr);
+		ofs += scnprintf(buf + ofs, len - ofs, "%d=%pM\n", i, addr);
 	}
 
 	ofs = simple_read_from_buffer(userbuf, count, ppos, buf, ofs);

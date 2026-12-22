@@ -342,7 +342,7 @@ ath5k_setup_channels(struct ath5k_hw *ah, struct ieee80211_channel *channels,
 static void
 ath5k_setup_rate_idx(struct ath5k_hw *ah, struct ieee80211_supported_band *b)
 {
-	u8 i;
+	int i;
 
 	for (i = 0; i < AR5K_MAX_RATES; i++)
 		ah->rate_idx[b->band][i] = -1;

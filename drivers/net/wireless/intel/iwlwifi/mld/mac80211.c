@@ -2553,7 +2553,7 @@ static void iwl_mld_sta_pre_rcu_remove(struct ieee80211_hw *hw,
 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 	struct iwl_mld_link_sta *mld_link_sta;
-	u8 link_id;
+	unsigned int link_id;
 
 	lockdep_assert_wiphy(mld->wiphy);
 

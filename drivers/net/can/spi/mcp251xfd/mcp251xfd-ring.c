@@ -473,7 +473,8 @@ int mcp251xfd_ring_alloc(struct mcp251xfd_priv *priv)
 	struct mcp251xfd_tx_ring *tx_ring = priv->tx;
 	struct mcp251xfd_rx_ring *rx_ring;
 	u8 tx_obj_size, rx_obj_size;
-	u8 rem, i;
+	u8 rem;
+	unsigned int i;
 
 	/* switching from CAN-2.0 to CAN-FD mode or vice versa */
 	if (fd_mode != test_bit(MCP251XFD_FLAGS_FD_MODE, priv->flags)) {

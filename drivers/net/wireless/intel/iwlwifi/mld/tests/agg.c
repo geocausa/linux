@@ -452,7 +452,7 @@ fake_iwl_mld_fw_sta_id_mask(struct iwl_mld *mld, struct ieee80211_sta *sta)
 {
 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
 	struct iwl_mld_link_sta *mld_link_sta;
-	u8 link_id;
+	unsigned int link_id;
 	u32 sta_mask = 0;
 
 	/* This is the expectation in the real function */

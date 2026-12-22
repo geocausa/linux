@@ -3318,7 +3318,8 @@ static void ath12k_mac_set_eht_ppe_threshold(const u8 *ppe_thres,
 					     struct ath12k_wmi_ppe_threshold_arg *ppet)
 {
 	u32 bit_pos = IEEE80211_EHT_PPE_THRES_INFO_HEADER_SIZE, val;
-	u8 nss, ru, i;
+	u8 nss, i;
+	int ru;
 	u8 ppet_bit_len_per_ru = IEEE80211_EHT_PPE_THRES_INFO_PPET_SIZE * 2;
 
 	ppet->numss_m1 = u8_get_bits(ppe_thres[0], IEEE80211_EHT_PPE_THRES_NSS_MASK);
@@ -8914,7 +8915,8 @@ static void ath12k_mac_copy_eht_ppe_thresh(struct ath12k_wmi_ppe_threshold_arg *
 					   struct ieee80211_sta_eht_cap *cap)
 {
 	u16 bit = IEEE80211_EHT_PPE_THRES_INFO_HEADER_SIZE;
-	u8 i, nss, ru, ppet_bit_len_per_ru = IEEE80211_EHT_PPE_THRES_INFO_PPET_SIZE * 2;
+	u8 i, nss, ppet_bit_len_per_ru = IEEE80211_EHT_PPE_THRES_INFO_PPET_SIZE * 2;
+	int ru;
 
 	u8p_replace_bits(&cap->eht_ppe_thres[0], fw_ppet->numss_m1,
 			 IEEE80211_EHT_PPE_THRES_NSS_MASK);

@@ -684,7 +684,7 @@ out_free:
 static ssize_t lt_calculate_size(unsigned int groups, unsigned int bb,
 				 unsigned int bsize)
 {
-	ssize_t ret = groups * NFT_PIPAPO_BUCKETS(bb) * sizeof(long);
+	ssize_t ret = (unsigned long)groups * NFT_PIPAPO_BUCKETS(bb) * sizeof(long);
 
 	if (check_mul_overflow(ret, bsize, &ret))
 		return -1;
@@ -878,7 +878,7 @@ static void pipapo_lt_8b_to_4b(int old_groups, int bsize,
 {
 	int g, b, bsrc, i;
 
-	memset(new_lt, 0, old_groups * 2 * NFT_PIPAPO_BUCKETS(4) * bsize *
+	memset(new_lt, 0, (unsigned long)old_groups * 2 * NFT_PIPAPO_BUCKETS(4) * bsize *
 			  sizeof(unsigned long));
 
 	for (g = 0; g < old_groups * 2; g += 2) {

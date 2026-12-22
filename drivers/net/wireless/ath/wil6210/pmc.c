@@ -328,7 +328,7 @@ ssize_t wil_pmc_read(struct file *filp, char __user *buf, size_t count,
 		return -EPERM;
 	}
 
-	pmc_size = pmc->descriptor_size * pmc->num_descriptors;
+	pmc_size = (size_t)pmc->descriptor_size * pmc->num_descriptors;
 
 	wil_dbg_misc(wil,
 		     "pmc_read: size %u, pos %lld\n",
@@ -381,7 +381,7 @@ loff_t wil_pmc_llseek(struct file *filp, loff_t off, int whence)
 		return -EPERM;
 	}
 
-	pmc_size = pmc->descriptor_size * pmc->num_descriptors;
+	pmc_size = (size_t)pmc->descriptor_size * pmc->num_descriptors;
 
 	switch (whence) {
 	case 0: /* SEEK_SET */

@@ -4112,7 +4112,7 @@ static void
 ath12k_fill_band_to_mac_param(struct ath12k_base  *soc,
 			      struct ath12k_wmi_pdev_band_arg *arg)
 {
-	u8 i;
+	int i;
 	struct ath12k_wmi_hal_reg_capabilities_ext_arg *hal_reg_cap;
 	struct ath12k_pdev *pdev;
 

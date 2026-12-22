@@ -4528,7 +4528,8 @@ static int nl80211_set_wiphy(struct sk_buff *skb, struct genl_info *info)
 	if (changed) {
 		u8 old_retry_short, old_retry_long;
 		u32 old_frag_threshold, old_rts_threshold;
-		u8 old_coverage_class, i;
+		u8 old_coverage_class;
+		int i;
 		u32 old_txq_limit, old_txq_memory_limit, old_txq_quantum;
 		u32 *old_radio_rts_threshold = NULL;
 

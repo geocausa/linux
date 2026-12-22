@@ -209,7 +209,7 @@ iwl_mld_reorder(struct iwl_mld *mld, struct napi_struct *napi,
 	u16 nssn, sn;
 	u32 sta_mask = 0;
 	int index;
-	u8 link_id;
+	unsigned int link_id;
 
 	baid = u32_get_bits(reorder, IWL_RX_MPDU_REORDER_BAID_MASK);
 

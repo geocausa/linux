@@ -167,7 +167,7 @@ static void iwl_mld_parse_ppe(struct iwl_mld *mld,
 		u8 ru_index_tmp = ru_index_bitmap << 1;
 		u8 low_th = IWL_HE_PKT_EXT_NONE, high_th = IWL_HE_PKT_EXT_NONE;
 
-		for (u8 bw = 0;
+		for (unsigned int bw = 0;
 		     bw < ARRAY_SIZE(pkt_ext->pkt_ext_qam_th[i]);
 		     bw++) {
 			ru_index_tmp >>= 1;
@@ -243,7 +243,7 @@ iwl_mld_set_pkt_ext_from_nominal_padding(struct iwl_he_pkt_ext_v2 *pkt_ext,
 
 	/* Set the PPE thresholds accordingly */
 	for (int i = 0; i < MAX_HE_SUPP_NSS; i++) {
-		for (u8 bw = 0;
+		for (unsigned int bw = 0;
 			bw < ARRAY_SIZE(pkt_ext->pkt_ext_qam_th[i]);
 			bw++) {
 			pkt_ext->pkt_ext_qam_th[i][bw][0] = low_th;
@@ -258,7 +258,7 @@ static void iwl_mld_get_optimal_ppe_info(struct iwl_he_pkt_ext_v2 *pkt_ext,
 					 u8 nominal_padding)
 {
 	for (int i = 0; i < MAX_HE_SUPP_NSS; i++) {
-		for (u8 bw = 0; bw < ARRAY_SIZE(pkt_ext->pkt_ext_qam_th[i]);
+		for (unsigned int bw = 0; bw < ARRAY_SIZE(pkt_ext->pkt_ext_qam_th[i]);
 		     bw++) {
 			u8 *qam_th = &pkt_ext->pkt_ext_qam_th[i][bw][0];
 
@@ -900,7 +900,7 @@ void iwl_mld_remove_sta(struct iwl_mld *mld, struct ieee80211_sta *sta)
 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
 	struct ieee80211_vif *vif = mld_sta->vif;
 	struct ieee80211_link_sta *link_sta;
-	u8 link_id;
+	unsigned int link_id;
 
 	lockdep_assert_wiphy(mld->wiphy);
 

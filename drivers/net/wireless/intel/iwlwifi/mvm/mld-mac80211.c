@@ -329,7 +329,7 @@ static void
 iwl_mvm_tpe_sta_cmd_data(struct iwl_txpower_constraints_cmd *cmd,
 			 const struct ieee80211_bss_conf *bss_info)
 {
-	u8 i;
+	unsigned int i;
 
 	/*
 	 * NOTE: the 0 here is IEEE80211_TPE_CAT_6GHZ_DEFAULT,

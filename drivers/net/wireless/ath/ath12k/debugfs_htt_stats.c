@@ -16,7 +16,7 @@ print_array_to_buf_index(u8 *buf, u32 offset, const char *header, u32 stats_inde
 			 const __le32 *array, u32 array_len, const char *footer)
 {
 	int index = 0;
-	u8 i;
+	unsigned int i;
 
 	if (header) {
 		index += scnprintf(buf + offset,
@@ -56,7 +56,7 @@ print_array_to_buf_s8(u8 *buf, u32 offset, const char *header, u32 stats_index,
 {
 	u32 buf_len = ATH12K_HTT_STATS_BUF_SIZE;
 	int index = 0;
-	u8 i;
+	unsigned int i;
 
 	if (header)
 		index += scnprintf(buf + offset, buf_len - offset, "%s = ", header);
@@ -2023,7 +2023,7 @@ ath12k_htt_print_stats_string_tlv(const void *tag_buf, u16 tag_len,
 	u8 *buf = stats_req->buf;
 	u32 len = stats_req->buf_len;
 	u32 buf_len = ATH12K_HTT_STATS_BUF_SIZE;
-	u8 i;
+	int i;
 	u16 index = 0;
 	u32 datum;
 	char data[ATH12K_HTT_MAX_STRING_LEN] = {};
@@ -3391,7 +3391,7 @@ ath12k_htt_print_txbf_ofdma_ax_ndpa_stats_tlv(const void *tag_buf, u16 tag_len,
 	u32 len = stats_req->buf_len;
 	u8 *buf = stats_req->buf;
 	u32 num_elements;
-	u8 i;
+	unsigned int i;
 
 	if (tag_len < sizeof(*stats_buf))
 		return;
@@ -3441,7 +3441,7 @@ ath12k_htt_print_txbf_ofdma_ax_ndp_stats_tlv(const void *tag_buf, u16 tag_len,
 	u32 len = stats_req->buf_len;
 	u8 *buf = stats_req->buf;
 	u32 num_elements;
-	u8 i;
+	unsigned int i;
 
 	if (tag_len < sizeof(*stats_buf))
 		return;
@@ -3491,7 +3491,7 @@ ath12k_htt_print_txbf_ofdma_ax_brp_stats_tlv(const void *tag_buf, u16 tag_len,
 	u32 len = stats_req->buf_len;
 	u8 *buf = stats_req->buf;
 	u32 num_elements;
-	u8 i;
+	unsigned int i;
 
 	if (tag_len < sizeof(*stats_buf))
 		return;
@@ -3548,7 +3548,7 @@ ath12k_htt_print_txbf_ofdma_ax_steer_stats_tlv(const void *tag_buf, u16 tag_len,
 	u32 len = stats_req->buf_len;
 	u8 *buf = stats_req->buf;
 	u32 num_elements;
-	u8 i;
+	unsigned int i;
 
 	if (tag_len < sizeof(*stats_buf))
 		return;
@@ -4302,7 +4302,7 @@ ath12k_htt_print_puncture_stats_tlv(const void *tag_buf, u16 tag_len,
 	const char *preamble;
 	u32 mac_id__word;
 	u32 subband_limit;
-	u8 i;
+	unsigned int i;
 
 	if (tag_len < sizeof(*stats_buf))
 		return;
@@ -5489,7 +5489,8 @@ ath12k_htt_print_pdev_rtt_tbr_cmd_res_stats_tlv(const void *tag_buf, u16 tag_len
 	const struct ath12k_htt_stats_pdev_rtt_tbr_cmd_result_stats_tlv *sbuf = tag_buf;
 	u32 buf_len = ATH12K_HTT_STATS_BUF_SIZE;
 	u32 len = stats_req->buf_len;
-	u8 *buf = stats_req->buf, i;
+	u8 *buf = stats_req->buf;
+	unsigned int i;
 
 	if (tag_len < sizeof(*sbuf))
 		return;

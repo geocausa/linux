@@ -412,7 +412,8 @@ void ath12k_dp_mon_update_radiotap(struct ath12k_pdev_dp *dp_pdev,
 		struct ieee80211_radiotap_tlv *tlv;
 		struct ieee80211_radiotap_eht *eht;
 		struct ieee80211_radiotap_eht_usig *usig;
-		u16 len = 0, i, eht_len, usig_len;
+		u16 len = 0, eht_len, usig_len;
+		unsigned int i;
 		u8 user;
 
 		if (ppduinfo->is_eht) {

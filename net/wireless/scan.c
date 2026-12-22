@@ -844,7 +844,7 @@ static bool cfg80211_find_ssid_match(struct cfg80211_colocated_ap *ap,
 static int cfg80211_scan_6ghz(struct cfg80211_registered_device *rdev,
 			      bool first_part)
 {
-	u8 i;
+	unsigned int i;
 	struct cfg80211_colocated_ap *ap;
 	int n_channels, count = 0, err;
 	struct cfg80211_scan_request_int *request, *rdev_req = rdev->scan_req;
@@ -3030,7 +3030,7 @@ cfg80211_parse_ml_elem_sta_data(struct wiphy *wiphy,
 	struct cfg80211_bss *bss;
 	u8 mld_id, reporter_link_id, bss_change_count;
 	u16 seen_links = 0;
-	u8 i;
+	unsigned int i;
 
 	if (!ieee80211_mle_type_ok(elem->data + 1,
 				   IEEE80211_ML_CONTROL_TYPE_BASIC,

@@ -828,7 +828,7 @@ static int ioctl_standard_iw_point(struct iw_point *iwp, unsigned int cmd,
 	/* If it is a SET, get all the extra data in here */
 	if (IW_IS_SET(cmd) && (iwp->length != 0)) {
 		if (copy_from_user(extra, iwp->pointer,
-				   iwp->length *
+				   (unsigned long)iwp->length *
 				   descr->token_size)) {
 			err = -EFAULT;
 			goto out;
@@ -873,7 +873,7 @@ static int ioctl_standard_iw_point(struct iw_point *iwp, unsigned int cmd,
 		}
 
 		if (copy_to_user(iwp->pointer, extra,
-				 iwp->length *
+				 (unsigned long)iwp->length *
 				 descr->token_size)) {
 			err = -EFAULT;
 			goto out;

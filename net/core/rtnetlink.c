@@ -1200,7 +1200,7 @@ static inline int rtnl_vfinfo_size(const struct net_device *dev,
 		int num_vfs = rtnl_vfinfo_cap(dev_num_vf(dev->dev.parent),
 					      ext_filter_mask);
 		size_t size = nla_total_size(0);
-		size += num_vfs *
+		size += (unsigned long)num_vfs *
 			(nla_total_size(0) +
 			 nla_total_size(sizeof(struct ifla_vf_mac)) +
 			 nla_total_size(sizeof(struct ifla_vf_broadcast)) +
@@ -1215,7 +1215,7 @@ static inline int rtnl_vfinfo_size(const struct net_device *dev,
 			 nla_total_size(sizeof(struct ifla_vf_rss_query_en)) +
 			 nla_total_size(sizeof(struct ifla_vf_trust)));
 		if (~ext_filter_mask & RTEXT_FILTER_SKIP_STATS) {
-			size += num_vfs *
+			size += (size_t)num_vfs *
 				(nla_total_size(0) + /* nest IFLA_VF_STATS */
 				 /* IFLA_VF_STATS_RX_PACKETS */
 				 nla_total_size_64bit(sizeof(__u64)) +
@@ -1235,7 +1235,7 @@ static inline int rtnl_vfinfo_size(const struct net_device *dev,
 				 nla_total_size_64bit(sizeof(__u64)));
 		}
 		if (dev->netdev_ops->ndo_get_vf_guid)
-			size += num_vfs * 2 *
+			size += (size_t)num_vfs * 2 *
 				nla_total_size(sizeof(struct ifla_vf_guid));
 		return size;
 	} else

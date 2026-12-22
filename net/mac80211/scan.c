@@ -1366,7 +1366,7 @@ int __ieee80211_request_sched_scan_start(struct ieee80211_sub_if_data *sdata,
 
 	ieee80211_prepare_scan_chandef(&chandef);
 
-	ret = ieee80211_build_preq_ies(sdata, ie, num_bands * iebufsz,
+	ret = ieee80211_build_preq_ies(sdata, ie, (size_t)num_bands * iebufsz,
 				       &sched_scan_ies, req->ie,
 				       req->ie_len, bands_used, rate_masks,
 				       &chandef, flags);

@@ -967,7 +967,8 @@ int t7xx_dpmaif_bat_alloc(const struct dpmaif_ctrl *dpmaif_ctrl, struct dpmaif_b
 		return -ENOMEM;
 
 	/* For AP SW to record skb information */
-	bat_req->bat_skb = devm_kzalloc(dpmaif_ctrl->dev, bat_req->bat_size_cnt * sw_buf_size,
+	bat_req->bat_skb = devm_kzalloc(dpmaif_ctrl->dev,
+					(size_t)bat_req->bat_size_cnt * sw_buf_size,
 					GFP_KERNEL);
 	if (!bat_req->bat_skb)
 		goto err_free_dma_mem;

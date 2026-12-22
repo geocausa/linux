@@ -321,7 +321,7 @@ static int proc_tcp_fastopen_key(const struct ctl_table *table, int write,
 		user_key[i] = le32_to_cpu(key[i]);
 
 	for (i = 0; i < n_keys; i++) {
-		off += snprintf(tbl.data + off, tbl.maxlen - off,
+		off += scnprintf(tbl.data + off, tbl.maxlen - off,
 				"%08x-%08x-%08x-%08x",
 				user_key[i * 4],
 				user_key[i * 4 + 1],
@@ -332,7 +332,7 @@ static int proc_tcp_fastopen_key(const struct ctl_table *table, int write,
 			break;
 
 		if (i + 1 < n_keys)
-			off += snprintf(tbl.data + off, tbl.maxlen - off, ",");
+			off += scnprintf(tbl.data + off, tbl.maxlen - off, ",");
 	}
 
 	ret = proc_dostring(&tbl, write, buffer, lenp, ppos);
