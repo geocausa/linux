@@ -172,7 +172,7 @@ static void setup_memslot(void)
 
 static void configure_lpis(void)
 {
-	size_t nr_lpis = test_data.nr_devices * test_data.nr_event_ids;
+	size_t nr_lpis = (size_t)test_data.nr_devices * test_data.nr_event_ids;
 	u8 *tbl = addr_gpa2hva(vm, test_data.lpi_prop_table);
 	size_t i;
 
@@ -289,7 +289,7 @@ static void report_stats(struct timespec delta)
 	double nr_lpis;
 	double time;
 
-	nr_lpis = test_data.nr_devices * test_data.nr_event_ids * nr_iterations;
+	nr_lpis = (size_t)test_data.nr_devices * test_data.nr_event_ids * nr_iterations;
 
 	time = delta.tv_sec;
 	time += ((double)delta.tv_nsec) / NSEC_PER_SEC;

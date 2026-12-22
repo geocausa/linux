@@ -105,9 +105,18 @@ static void ublk_print_cpu_set(const cpu_set_t *set, char *buf, unsigned len)
 	unsigned done = 0;
 	int i;
 
+	if (!len)
+		return;
+	buf[0] = '\0';
 	for (i = 0; i < CPU_SETSIZE; i++) {
-		if (CPU_ISSET(i, set))
-			done += snprintf(&buf[done], len - done, "%d ", i);
+		int ret;
+
+		if (!CPU_ISSET(i, set))
+			continue;
+		ret = snprintf(buf + done, len - done, "%d ", i);
+		if (ret < 0 || (unsigned int)ret >= len - done)
+			break;
+		done += ret;
 	}
 }
 

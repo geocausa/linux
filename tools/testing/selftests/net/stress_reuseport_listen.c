@@ -35,7 +35,7 @@ static int *bind_reuseport_sock6(void)
 	if (err != 1)
 		error(1, err, "inet_pton(%s)", IP6_LADDR_START);
 
-	lfds = malloc(nr_vips * nr_socks_per_vip * sizeof(lfds[0]));
+	lfds = malloc((size_t)nr_vips * nr_socks_per_vip * sizeof(lfds[0]));
 	if (!lfds)
 		error(1, errno, "cannot alloc array of lfds");
 

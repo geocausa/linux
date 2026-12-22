@@ -336,7 +336,7 @@ static char *page_flag_name(uint64_t flags)
 		present = (flags >> i) & 1;
 		if (!page_flag_names[i]) {
 			if (present)
-				fatal("unknown flag bit %d\n", i);
+				fatal("unknown flag bit %zu\n", i);
 			continue;
 		}
 		buf[j++] = present ? page_flag_names[i][0] : '_';
@@ -351,11 +351,14 @@ static char *page_flag_longname(uint64_t flags)
 	size_t i, n;
 
 	for (i = 0, n = 0; i < ARRAY_SIZE(page_flag_names); i++) {
-		if (!page_flag_names[i])
+		int ret;
+
+		if (!page_flag_names[i] || !((flags >> i) & 1))
 			continue;
-		if ((flags >> i) & 1)
-			n += snprintf(buf + n, sizeof(buf) - n, "%s,",
-					page_flag_names[i] + 2);
+		ret = snprintf(buf + n, sizeof(buf) - n, "%s,", page_flag_names[i] + 2);
+		if (ret < 0 || (size_t)ret >= sizeof(buf) - n)
+			break;
+		n += ret;
 	}
 	if (n)
 		n--;

@@ -301,10 +301,17 @@ static int ne_load_enclave_image(int enclave_fd, struct ne_user_mem_region ne_us
 	for (i = 0; i < NE_DEFAULT_NR_MEM_REGIONS; i++)
 		enclave_memory_size += ne_user_mem_regions[i].memory_size;
 
-	rc = stat(enclave_image_path, &image_stat_buf);
+	enclave_image_fd = open(enclave_image_path, O_RDONLY);
+	if (enclave_image_fd < 0) {
+		printf("Error in open enclave image file [%m]\n");
+
+		return enclave_image_fd;
+	}
+
+	rc = fstat(enclave_image_fd, &image_stat_buf);
 	if (rc < 0) {
 		printf("Error in get image stat info [%m]\n");
-
+		close(enclave_image_fd);
 		return rc;
 	}
 
@@ -312,7 +319,7 @@ static int ne_load_enclave_image(int enclave_fd, struct ne_user_mem_region ne_us
 
 	if (enclave_memory_size < enclave_image_size) {
 		printf("The enclave memory is smaller than the enclave image size\n");
-
+		close(enclave_image_fd);
 		return -ENOMEM;
 	}
 
@@ -334,24 +341,18 @@ static int ne_load_enclave_image(int enclave_fd, struct ne_user_mem_region ne_us
 		default:
 			printf("Error in get image load info [%m]\n");
 		}
-
+		close(enclave_image_fd);
 		return rc;
 	}
 
 	printf("Enclave image offset in enclave memory is %lld\n",
 	       image_load_info.memory_offset);
 
-	enclave_image_fd = open(enclave_image_path, O_RDONLY);
-	if (enclave_image_fd < 0) {
-		printf("Error in open enclave image file [%m]\n");
-
-		return enclave_image_fd;
-	}
-
 	enclave_image = mmap(NULL, enclave_image_size, PROT_READ,
 			     MAP_PRIVATE, enclave_image_fd, 0);
 	if (enclave_image == MAP_FAILED) {
 		printf("Error in mmap enclave image [%m]\n");
+		close(enclave_image_fd);
 
 		return -1;
 	}

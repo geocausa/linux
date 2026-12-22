@@ -365,12 +365,12 @@ static void transfer_file(int fd, char *filename)
 	uint8_t *tx;
 	uint8_t *rx;
 
-	if (stat(filename, &sb) == -1)
-		pabort("can't stat input file");
-
 	tx_fd = open(filename, O_RDONLY);
 	if (tx_fd < 0)
 		pabort("can't open input file");
+
+	if (fstat(tx_fd, &sb) == -1)
+		pabort("can't stat input file");
 
 	tx = malloc(sb.st_size);
 	if (!tx)

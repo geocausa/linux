@@ -405,7 +405,7 @@ int main(int argc, char *argv[])
 			       "greater than maximums:\tFAIL\n");
 		set(def_msgs, --cur_def_msgs);
 		set(def_msgsize, --cur_def_msgsize);
-		cur_limits.rlim_cur = cur_limits.rlim_max = cur_def_msgs *
+		cur_limits.rlim_cur = cur_limits.rlim_max = (rlim_t)cur_def_msgs *
 			cur_def_msgsize;
 		setr(RLIMIT_MSGQUEUE, &cur_limits);
 		if (test_queue_fail(NULL, &result))

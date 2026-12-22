@@ -242,7 +242,7 @@ TEST_F(pcmtest, ni_capture) {
 	struct pcmtest_test_params params = self->params;
 	char **chan_samples;
 	snd_pcm_sframes_t read_res;
-	size_t i, j;
+	size_t frames, i, j;
 
 	chan_samples = calloc(CH_NUM, sizeof(*chan_samples));
 	ASSERT_NE(chan_samples, NULL);
@@ -255,17 +255,18 @@ TEST_F(pcmtest, ni_capture) {
 	ASSERT_EQ(setup_handle(&handle, self->swparams, self->hwparams,
 			       &params, self->card, SND_PCM_STREAM_CAPTURE), 0);
 
+	frames = (size_t)params.rate * params.time;
 	for (i = 0; i < CH_NUM; i++)
 		chan_samples[i] = calloc(params.sec_buf_len * params.time, 1);
 
 	for (i = 0; i < 1; i++) {
-		read_res = snd_pcm_readn(handle, (void **)chan_samples, params.rate * params.time);
-		ASSERT_EQ(read_res, params.rate * params.time);
+		read_res = snd_pcm_readn(handle, (void **)chan_samples, frames);
+		ASSERT_EQ(read_res, frames);
 	}
 	snd_pcm_close(handle);
 
 	for (i = 0; i < CH_NUM; i++) {
-		for (j = 0; j < params.rate * params.time * params.sample_size; j++)
+		for (j = 0; j < frames * params.sample_size; j++)
 			ASSERT_EQ(chan_samples[i][j], patterns[i].buf[j % patterns[i].len]);
 		free(chan_samples[i]);
 	}

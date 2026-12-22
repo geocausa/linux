@@ -637,7 +637,7 @@ static void __v1_v2_fill(struct ring *ring, unsigned int blocks)
 				ring->req.tp_frame_size *
 				ring->req.tp_block_nr;
 
-	ring->mm_len = ring->req.tp_block_size * ring->req.tp_block_nr;
+	ring->mm_len = (size_t)ring->req.tp_block_size * ring->req.tp_block_nr;
 	ring->walk = walk_v1_v2;
 	ring->rd_num = ring->req.tp_frame_nr;
 	ring->flen = ring->req.tp_frame_size;
@@ -658,7 +658,7 @@ static void __v3_fill(struct ring *ring, unsigned int blocks, int type)
 				 ring->req3.tp_frame_size *
 				 ring->req3.tp_block_nr;
 
-	ring->mm_len = ring->req3.tp_block_size * ring->req3.tp_block_nr;
+	ring->mm_len = (size_t)ring->req3.tp_block_size * ring->req3.tp_block_nr;
 	ring->walk = walk_v3;
 	ring->rd_num = ring->req3.tp_block_nr;
 	ring->flen = ring->req3.tp_block_size;

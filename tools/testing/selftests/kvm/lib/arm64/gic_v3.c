@@ -188,7 +188,7 @@ static void gicv3_access_reg(u32 intid, u64 offset,
 	mask = ((1U << bits_per_field) - 1) << shift;
 
 	/* Set offset to the actual register holding intid's config. */
-	offset += (intid / fields_per_reg) * (reg_bits / 8);
+	offset += (unsigned long)(intid / fields_per_reg) * (reg_bits / 8);
 
 	cpu_or_dist = (intid_range == SPI_RANGE) ? DIST_BIT : cpu;
 

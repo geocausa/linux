@@ -1779,7 +1779,8 @@ entsize:
 		entry_size = sec->sh.sh_entsize;
 		if (!entry_size) {
 			entry_size = arch_reloc_size(sec->rsec->relocs);
-			if (sec_size(sec) != entry_size * sec_num_entries(sec->rsec)) {
+			if (sec_size(sec) != (unsigned long)entry_size *
+				sec_num_entries(sec->rsec)) {
 				ERROR("%s: missing special section entsize or annotations", sec->name);
 				return -1;
 			}

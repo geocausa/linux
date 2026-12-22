@@ -426,8 +426,8 @@ static void process_one_client(int fd, int unixfd)
 		get_tcp_inq(&msg, &tcp_inq);
 
 		if (tcp_inq > expect_len - tot)
-			xerror("inq %d, remaining %d total_len %d\n",
-			       tcp_inq, expect_len - tot, (int)expect_len);
+			xerror("inq %d, remaining %zu total_len %zu\n",
+			       tcp_inq, expect_len - tot, expect_len);
 
 		assert(tcp_inq <= expect_len - tot);
 	} while ((size_t)tot < expect_len);

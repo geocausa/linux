@@ -180,9 +180,11 @@ void copy_tag_check(void)
 		}
 	}
 	if (cur & 4) {
-		item_insert(&tree, start-1);
+		unsigned long prev = start ? start - 1 : ULONG_MAX;
+
+		item_insert(&tree, prev);
 		if (cur & 8)
-			item_tag_set(&tree, start-1, 0);
+			item_tag_set(&tree, prev, 0);
 	}
 	if (cur & 16) {
 		item_insert(&tree, end);

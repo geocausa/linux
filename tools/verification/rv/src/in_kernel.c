@@ -362,7 +362,7 @@ int ikm_list_monitors(char *container)
 
 		retval = ikm_fill_monitor_definition(curr, &ikm, container);
 		if (retval < 0)
-			err_msg("ikm: error reading %d in kernel monitor, skipping\n", curr);
+			err_msg("ikm: error reading %s in kernel monitor, skipping\n", curr);
 
 		if (!retval) {
 			int indent = ikm.nested && !container;

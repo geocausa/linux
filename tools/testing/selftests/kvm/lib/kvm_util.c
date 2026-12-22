@@ -1512,7 +1512,7 @@ gva_t vm_alloc(struct kvm_vm *vm, size_t sz, gva_t min_gva)
 
 gva_t vm_alloc_pages(struct kvm_vm *vm, int nr_pages)
 {
-	return vm_alloc(vm, nr_pages * getpagesize(), KVM_UTIL_MIN_VADDR);
+	return vm_alloc(vm, (size_t)nr_pages * getpagesize(), KVM_UTIL_MIN_VADDR);
 }
 
 gva_t __vm_alloc_page(struct kvm_vm *vm, enum kvm_mem_region_type type)

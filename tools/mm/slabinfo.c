@@ -1310,7 +1310,7 @@ static void read_slab_dir(void)
 			slab++;
 			break;
 		   default :
-			fatal("Unknown file type %lx\n", de->d_type);
+			fatal("Unknown file type %x\n", de->d_type);
 		}
 	}
 	closedir(dir);

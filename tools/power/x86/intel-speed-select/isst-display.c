@@ -81,12 +81,22 @@ static void printcpumask(int str_len, char *str, int mask_size,
 	free(mask);
 }
 
+static void set_indent(char *buf, size_t size, int level)
+{
+	size_t pairs = level > 0 ? level : 0;
+
+	if (!size)
+		return;
+	if (pairs > (size - 1) / 2)
+		pairs = (size - 1) / 2;
+	memset(buf, ' ', pairs * 2);
+	buf[pairs * 2] = '\0';
+}
+
 static void format_and_print_txt(FILE *outf, int level, char *header,
 				 char *value)
 {
-	char *spaces = "  ";
 	static char delimiters[256];
-	int i, j = 0;
 
 	if (!level)
 		return;
@@ -94,9 +104,7 @@ static void format_and_print_txt(FILE *outf, int level, char *header,
 	if (level == 1) {
 		strcpy(delimiters, " ");
 	} else {
-		for (i = 0; i < level - 1; ++i)
-			j += snprintf(&delimiters[j], sizeof(delimiters) - j,
-				      "%s", spaces);
+		set_indent(delimiters, sizeof(delimiters), level > 1 ? level - 1 : 0);
 	}
 
 	if (header && value) {
@@ -111,7 +119,6 @@ static void format_and_print_txt(FILE *outf, int level, char *header,
 static int last_level;
 static void format_and_print(FILE *outf, int level, char *header, char *value)
 {
-	char *spaces = "  ";
 	static char delimiters[256];
 	int i;
 
@@ -127,11 +134,7 @@ static void format_and_print(FILE *outf, int level, char *header, char *value)
 			fprintf(outf, "\n}\n");
 
 	} else {
-		int j = 0;
-
-		for (i = 0; i < level; ++i)
-			j += snprintf(&delimiters[j], sizeof(delimiters) - j,
-				      "%s", spaces);
+		set_indent(delimiters, sizeof(delimiters), level);
 
 		if (last_level == level)
 			fprintf(outf, ",\n");
@@ -144,12 +147,7 @@ static void format_and_print(FILE *outf, int level, char *header, char *value)
 			fprintf(outf, "\"%s\"", value);
 		} else {
 			for (i = last_level - 1; i >= level; --i) {
-				int k = 0;
-
-				for (j = i; j > 0; --j)
-					k += snprintf(&delimiters[k],
-						      sizeof(delimiters) - k,
-						      "%s", spaces);
+				set_indent(delimiters, sizeof(delimiters), i);
 				if (i == level && header)
 					fprintf(outf, "\n%s},", delimiters);
 				else

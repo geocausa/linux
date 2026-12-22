@@ -1848,25 +1848,20 @@ out:
 
 static char *random_msg(int len)
 {
-	int i, n = 0, olen = len + 1;
+	static const char alphabet[] = "abcdefghijklmnopqrstuvwxyz";
 	char *m;
+	int i;
 
 	if (len <= 0)
 		return NULL;
 
-	m = malloc(olen);
+	m = malloc((size_t)len + 1);
 	if (!m)
 		return NULL;
 
-	while (len > 26) {
-		i = snprintf(m + n, olen - n, "%.26s",
-			     "abcdefghijklmnopqrstuvwxyz");
-		n += i;
-		len -= i;
-	}
-
-	snprintf(m + n, olen - n, "%.*s", len,
-	     "abcdefghijklmnopqrstuvwxyz");
+	for (i = 0; i < len; i++)
+		m[i] = alphabet[i % (sizeof(alphabet) - 1)];
+	m[len] = '\0';
 	return m;
 }
 

@@ -111,7 +111,7 @@ static int setup_tx(char **ring)
 		       (void *)&req, sizeof(req)))
 		error(1, errno, "setsockopt ring");
 
-	*ring = mmap(0, req.tp_block_size * req.tp_block_nr,
+	*ring = mmap(0, (size_t)req.tp_block_size * req.tp_block_nr,
 		     PROT_READ | PROT_WRITE, MAP_SHARED, fdt, 0);
 	if (*ring == MAP_FAILED)
 		error(1, errno, "mmap");

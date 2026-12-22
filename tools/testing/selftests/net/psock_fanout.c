@@ -237,7 +237,7 @@ static char *sock_fanout_open_ring(int fd)
 		exit(1);
 	}
 
-	ring = mmap(0, req.tp_block_size * req.tp_block_nr,
+	ring = mmap(0, (size_t)req.tp_block_size * req.tp_block_nr,
 		    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 	if (ring == MAP_FAILED) {
 		perror("packetsock ring mmap");

@@ -218,7 +218,7 @@ TEST_F(map, data_mmap)
 	void *data;
 
 	meta_len = desc->meta->meta_page_size;
-	data_len = desc->meta->subbuf_size * desc->meta->nr_subbufs;
+	data_len = (unsigned long)desc->meta->subbuf_size * desc->meta->nr_subbufs;
 
 	/* Map all the available subbufs */
 	data = mmap(NULL, data_len, PROT_READ, MAP_SHARED,
@@ -240,7 +240,7 @@ TEST_F(map, data_mmap)
 	ASSERT_EQ(data, MAP_FAILED);
 
 	/* Offset outside ring-buffer bounds */
-	data_len = desc->meta->subbuf_size * desc->meta->nr_subbufs;
+	data_len = (unsigned long)desc->meta->subbuf_size * desc->meta->nr_subbufs;
 	data = mmap(NULL, data_len, PROT_READ, MAP_SHARED,
 		    desc->cpu_fd, data_len + (desc->meta->subbuf_size * 2));
 	ASSERT_EQ(data, MAP_FAILED);

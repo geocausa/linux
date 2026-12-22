@@ -321,7 +321,7 @@ static void setup_za(struct syscall_cfg *cfg, int sve_vl, int sme_vl,
 static int check_za(struct syscall_cfg *cfg, int sve_vl, int sme_vl,
 		    uint64_t svcr)
 {
-	size_t reg_size = sme_vl * sme_vl;
+	size_t reg_size = (size_t)sme_vl * sme_vl;
 	int errors = 0;
 
 	if (!(svcr & SVCR_ZA_MASK))

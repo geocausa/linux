@@ -351,13 +351,6 @@ static int show_xbc(const char *path, bool list, bool render_cmdline)
 	char *buf = NULL;
 	struct stat st;
 
-	ret = stat(path, &st);
-	if (ret < 0) {
-		ret = -errno;
-		pr_err("Failed to stat %s: %d\n", path, ret);
-		return ret;
-	}
-
 	fd = open(path, O_RDONLY);
 	if (fd < 0) {
 		ret = -errno;
@@ -365,15 +358,25 @@ static int show_xbc(const char *path, bool list, bool render_cmdline)
 		return ret;
 	}
 
+	ret = fstat(fd, &st);
+	if (ret < 0) {
+		ret = -errno;
+		pr_err("Failed to stat %s: %d\n", path, ret);
+		goto out;
+	}
+
 	ret = load_xbc_from_initrd(fd, &buf);
-	close(fd);
 	if (ret < 0) {
 		pr_err("Failed to load a boot config from initrd: %d\n", ret);
 		goto out;
 	}
 	/* Assume a bootconfig file if it is enough small */
 	if (ret == 0 && st.st_size <= XBC_DATA_MAX) {
-		ret = load_xbc_file(path, &buf);
+		if (lseek(fd, 0, SEEK_SET) < 0) {
+			ret = -errno;
+			goto out;
+		}
+		ret = load_xbc_fd(fd, &buf, st.st_size);
 		if (ret < 0) {
 			pr_err("Failed to load a boot config: %d\n", ret);
 			goto out;
@@ -390,6 +393,7 @@ static int show_xbc(const char *path, bool list, bool render_cmdline)
 	if (ret > 0)
 		ret = 0;
 out:
+	close(fd);
 	free(buf);
 
 	return ret;

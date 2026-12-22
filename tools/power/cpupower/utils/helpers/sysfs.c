@@ -64,12 +64,9 @@ int sysfs_is_cpu_online(unsigned int cpu)
 	 * -> cpuX directory exists, but not cpuX/online file
 	 */
 	snprintf(path, sizeof(path), PATH_TO_CPU "cpu%u/online", cpu);
-	if (stat(path, &statbuf) != 0)
-		return 1;
-
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
-		return -errno;
+		return errno == ENOENT ? 1 : -errno;
 
 	numread = read(fd, linebuf, MAX_LINE_LEN - 1);
 	if (numread < 1) {

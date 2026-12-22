@@ -305,7 +305,7 @@ static char *setup_ring(int fd)
 	ring_block_sz = req3.tp_block_size;
 	ring_block_nr = req3.tp_block_nr;
 
-	ring = mmap(0, req3.tp_block_size * req3.tp_block_nr,
+	ring = mmap(0, (size_t)req3.tp_block_size * req3.tp_block_nr,
 		    PROT_READ | PROT_WRITE,
 		    MAP_SHARED | MAP_LOCKED | MAP_POPULATE, fd, 0);
 	if (ring == MAP_FAILED)
@@ -445,7 +445,7 @@ static void cleanup_rings(void)
 	int i;
 
 	for (i = 0; i < num_cpus; i++) {
-		if (munmap(rings[i].mmap, ring_block_nr * ring_block_sz))
+		if (munmap(rings[i].mmap, (size_t)ring_block_nr * ring_block_sz))
 			error(1, errno, "munmap");
 		if (close(rings[i].fd))
 			error(1, errno, "close");
