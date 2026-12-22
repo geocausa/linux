@@ -745,7 +745,8 @@ megasas_alloc_reply_fusion(struct megasas_instance *instance)
 			dma_pool_create("mr_reply_align",
 					&instance->pdev->dev,
 					fusion->reply_alloc_sz * count,
-					roundup_pow_of_two(fusion->reply_alloc_sz * count),
+					roundup_pow_of_two((unsigned long)fusion->reply_alloc_sz *
+						count),
 					0);
 
 		if (!fusion->reply_frames_desc_pool) {

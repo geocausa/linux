@@ -767,7 +767,8 @@ static unsigned char mvumi_flush_cache(struct mvumi_hba *mhba)
 {
 	struct mvumi_cmd *cmd;
 	struct mvumi_msg_frame *frame;
-	unsigned char device_id, retry = 0;
+	int device_id;
+	unsigned char retry = 0;
 	unsigned char bitcount = sizeof(unsigned char) * 8;
 
 	for (device_id = 0; device_id < mhba->max_target_id; device_id++) {
@@ -816,7 +817,8 @@ mvumi_calculate_checksum(struct mvumi_hs_header *p_header,
 							unsigned short len)
 {
 	unsigned char *ptr;
-	unsigned char ret = 0, i;
+	unsigned char ret = 0;
+	int i;
 
 	ptr = (unsigned char *) p_header->frame_content;
 	for (i = 0; i < len; i++) {

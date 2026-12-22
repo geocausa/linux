@@ -725,8 +725,8 @@ static void fas216_cleanuptransfer(FAS216_Info *info)
 
 	fifo = fas216_readb(info, REG_CFIS) & CFIS_CF;
 
-	fas216_log(info, LOG_BUFFER, "cleaning up from previous "
-		   "transfer: length 0x%06x, residual 0x%x, fifo %d",
+	fas216_log(info, LOG_BUFFER,
+		   "cleaning up from previous transfer: length 0x%06lx, residual 0x%lx, fifo %lu",
 		   total, residual, fifo);
 
 	/*
@@ -1592,7 +1592,7 @@ static void fas216_funcdone_intr(FAS216_Info *info, unsigned int stat, unsigned 
 	default:
 		fas216_log(info, 0, "internal phase %s for function done?"
 			"  What do I do with this?",
-			fas216_target(info), fas216_drv_phase(info));
+			fas216_drv_phase(info));
 	}
 }
 

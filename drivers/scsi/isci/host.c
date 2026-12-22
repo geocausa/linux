@@ -987,7 +987,7 @@ static enum sci_status sci_controller_start(struct isci_host *ihost,
 					     u32 timeout)
 {
 	enum sci_status result;
-	u16 index;
+	unsigned int index;
 
 	if (ihost->sm.current_state_id != SCIC_INITIALIZED) {
 		dev_warn(&ihost->pdev->dev, "%s invalid state: %d\n",

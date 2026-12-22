@@ -2380,7 +2380,7 @@ static void beiscsi_find_mem_req(struct beiscsi_hba *phba)
 	    * phba->params.cxns_per_ctrl;
 	wrb_sz_per_cxn =  sizeof(struct wrb_handle) *
 				 (phba->params.wrbs_per_cxn);
-	phba->mem_req[HWI_MEM_WRBH] = roundup_pow_of_two((wrb_sz_per_cxn) *
+	phba->mem_req[HWI_MEM_WRBH] = roundup_pow_of_two((unsigned long)(wrb_sz_per_cxn) *
 				phba->params.cxns_per_ctrl);
 
 	phba->mem_req[HWI_MEM_SGLH] = sizeof(struct sgl_handle) *

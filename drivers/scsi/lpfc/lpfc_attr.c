@@ -2363,7 +2363,7 @@ lpfc_used_rpi_show(struct device *dev, struct device_attribute *attr,
 				 max_cfg_param->rpi_used);
 	} else {
 		if (lpfc_get_hba_info(phba, NULL, NULL, &cnt, &acnt, NULL, NULL))
-			return scnprintf(buf, PAGE_SIZE, "%d\n", (cnt - acnt));
+			return scnprintf(buf, PAGE_SIZE, "%u\n", (cnt - acnt));
 	}
 	return scnprintf(buf, PAGE_SIZE, "Unknown\n");
 }
@@ -2428,7 +2428,7 @@ lpfc_used_xri_show(struct device *dev, struct device_attribute *attr,
 				 max_cfg_param->xri_used);
 	} else {
 		if (lpfc_get_hba_info(phba, &cnt, &acnt, NULL, NULL, NULL, NULL))
-			return scnprintf(buf, PAGE_SIZE, "%d\n", (cnt - acnt));
+			return scnprintf(buf, PAGE_SIZE, "%u\n", (cnt - acnt));
 	}
 	return scnprintf(buf, PAGE_SIZE, "Unknown\n");
 }
@@ -2493,7 +2493,7 @@ lpfc_used_vpi_show(struct device *dev, struct device_attribute *attr,
 				 max_cfg_param->vpi_used);
 	} else {
 		if (lpfc_get_hba_info(phba, NULL, NULL, NULL, NULL, &cnt, &acnt))
-			return scnprintf(buf, PAGE_SIZE, "%d\n", (cnt - acnt));
+			return scnprintf(buf, PAGE_SIZE, "%u\n", (cnt - acnt));
 	}
 	return scnprintf(buf, PAGE_SIZE, "Unknown\n");
 }

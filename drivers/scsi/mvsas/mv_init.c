@@ -460,7 +460,7 @@ static void  mvs_post_sas_ha_init(struct Scsi_Host *shost,
 
 static void mvs_init_sas_add(struct mvs_info *mvi)
 {
-	u8 i;
+	unsigned int i;
 	for (i = 0; i < mvi->chip->n_phy; i++) {
 		mvi->phy[i].dev_sas_addr = 0x5005043011ab0000ULL;
 		mvi->phy[i].dev_sas_addr =

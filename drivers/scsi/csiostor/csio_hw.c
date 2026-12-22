@@ -922,6 +922,9 @@ csio_do_hello(struct csio_hw *hw, enum csio_dev_state *state)
 	char state_str[16];
 	int retries = FW_CMD_HELLO_RETRIES;
 
+	if (!state)
+		return -EINVAL;
+
 	memset(state_str, 0, sizeof(state_str));
 
 	mbp = mempool_alloc(hw->mb_mempool, GFP_ATOMIC);
@@ -1004,12 +1007,11 @@ retry:
 			 * We either have an Error or Initialized condition
 			 * report errors preferentially.
 			 */
-			if (state) {
-				if (pcie_fw & PCIE_FW_ERR_F) {
-					*state = CSIO_DEV_STATE_ERR;
-					rv = -ETIMEDOUT;
-				} else if (pcie_fw & PCIE_FW_INIT_F)
-					*state = CSIO_DEV_STATE_INIT;
+			if (pcie_fw & PCIE_FW_ERR_F) {
+				*state = CSIO_DEV_STATE_ERR;
+				rv = -ETIMEDOUT;
+			} else if (pcie_fw & PCIE_FW_INIT_F) {
+				*state = CSIO_DEV_STATE_INIT;
 			}
 
 			/*

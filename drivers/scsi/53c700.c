@@ -1256,7 +1256,7 @@ process_script_interrupt(__u32 dsps, __u32 dsp, struct scsi_cmnd *SCp,
 		resume_offset = process_message(host, hostdata, SCp,
 						dsp, dsps);
 	} else if((dsps &  0xfffff000) == 0) {
-		__u8 i = (dsps & 0xf0) >> 4, j = (dsps & 0xf00) >> 8;
+		int i = (dsps & 0xf0) >> 4, j = (dsps & 0xf00) >> 8;
 		printk(KERN_ERR "scsi%d: (%d:%d), unhandled script condition %s %s at %04x\n",
 		       host->host_no, pun, lun, NCR_700_condition[i],
 		       NCR_700_phase[j], dsp - hostdata->pScript);

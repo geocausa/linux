@@ -204,7 +204,7 @@ static void init_default_iscsi_task(struct iscsi_task_params *task_params,
 {
 	struct iscsi_task_context *context;
 	u32 val;
-	u16 index;
+	unsigned int index;
 	u8 val_byte;
 
 	context = task_params->context;

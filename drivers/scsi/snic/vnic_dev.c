@@ -192,7 +192,7 @@ unsigned int svnic_dev_desc_ring_size(struct vnic_dev_ring *ring,
 
 	ring->desc_size = ALIGN(desc_size, desc_align);
 
-	ring->size = ring->desc_count * ring->desc_size;
+	ring->size = (size_t)ring->desc_count * ring->desc_size;
 	ring->size_unaligned = ring->size + ring->base_align;
 
 	return ring->size_unaligned;

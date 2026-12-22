@@ -1440,7 +1440,7 @@ static int pm80xx_encrypt_update(struct pm8001_hba_info *pm8001_ha)
 static int pm80xx_chip_init(struct pm8001_hba_info *pm8001_ha)
 {
 	int ret;
-	u8 i = 0;
+	unsigned int i = 0;
 
 	/* check the firmware status */
 	if (-1 == check_fw_ready(pm8001_ha)) {

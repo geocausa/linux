@@ -2686,7 +2686,7 @@ bfa_ioim_attach(struct bfa_fcpim_s *fcpim)
 	struct bfa_ioim_s		*ioim;
 	struct bfa_fcp_mod_s	*fcp = fcpim->fcp;
 	struct bfa_ioim_sp_s	*iosp;
-	u16		i;
+	int i;
 
 	/*
 	 * claim memory first
@@ -3442,7 +3442,7 @@ bfa_tskim_attach(struct bfa_fcpim_s *fcpim)
 {
 	struct bfa_tskim_s *tskim;
 	struct bfa_fcp_mod_s	*fcp = fcpim->fcp;
-	u16	i;
+	int i;
 
 	INIT_LIST_HEAD(&fcpim->tskim_free_q);
 	INIT_LIST_HEAD(&fcpim->tskim_unused_q);

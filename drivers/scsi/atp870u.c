@@ -881,8 +881,10 @@ static void send_s870(struct atp_unit *dev, unsigned char c)
 
 	if (l) {
 		struct scatterlist *sgpnt;
+		unsigned long sg_idx;
+
 		i = 0;
-		scsi_for_each_sg(workreq, sgpnt, sg_count, j) {
+		scsi_for_each_sg(workreq, sgpnt, sg_count, sg_idx) {
 			bttl = sg_dma_address(sgpnt);
 			l=sg_dma_len(sgpnt);
 #ifdef ED_DBGP
@@ -1642,7 +1644,8 @@ fail:
 
 static int atp870u_abort(struct scsi_cmnd * SCpnt)
 {
-	unsigned char  j, k, c;
+	unsigned char j, c;
+	int k;
 	struct scsi_cmnd *workrequ;
 	struct atp_unit *dev;
 	struct Scsi_Host *host;

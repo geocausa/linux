@@ -682,7 +682,8 @@ static int pm8001_init_sas_add(struct pm8001_hba_info *pm8001_ha)
 	u8 sas_add[8];
 	u16 deviceid;
 	int rc;
-	u8 i, j;
+	unsigned int i;
+	u8 j;
 
 	if (!pm8001_read_wwn) {
 		__be64 dev_sas_addr = cpu_to_be64(0x50010c600047f9d0ULL);
@@ -1117,7 +1118,7 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
 {
 	unsigned int rc;
 	u32	pci_reg;
-	u8	i = 0;
+	int i = 0;
 	struct pm8001_hba_info *pm8001_ha;
 	struct Scsi_Host *shost = NULL;
 	const struct pm8001_chip_info *chip;
@@ -1372,7 +1373,7 @@ static int __maybe_unused pm8001_pci_resume(struct device *dev)
 	struct sas_ha_struct *sha = pci_get_drvdata(pdev);
 	struct pm8001_hba_info *pm8001_ha;
 	int rc;
-	u8 i = 0;
+	unsigned int i = 0;
 	DECLARE_COMPLETION_ONSTACK(completion);
 
 	pm8001_ha = sha->lldd_ha;
