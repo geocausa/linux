@@ -1238,10 +1238,11 @@ static int parse_reg_state(const char *s, struct reg_state *reg)
 		}
 
 		p = strpbrk(p, ",)");
+		if (!p)
+			return -EINVAL;
 		if (*p == ')')
 			break;
-		if (p)
-			p++;
+		p++;
 	}
 
 	reg->valid = true;

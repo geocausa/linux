@@ -21,15 +21,15 @@ static void test_btf_mmap_sysfs(const char *path, struct btf *base)
 	if (!ASSERT_GE(page_size, 0, "get_page_size"))
 		goto cleanup;
 
-	if (!ASSERT_OK(stat(path, &st), "stat_btf"))
+	fd = open(path, O_RDONLY);
+	if (!ASSERT_GE(fd, 0, "open_btf"))
+		goto cleanup;
+
+	if (!ASSERT_OK(fstat(fd, &st), "fstat_btf"))
 		goto cleanup;
 
 	btf_size = st.st_size;
 	end = (btf_size + page_size - 1) / page_size * page_size;
-
-	fd = open(path, O_RDONLY);
-	if (!ASSERT_GE(fd, 0, "open_btf"))
-		goto cleanup;
 
 	raw_data = mmap(NULL, btf_size, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
 	if (!ASSERT_EQ(raw_data, MAP_FAILED, "mmap_btf_writable"))

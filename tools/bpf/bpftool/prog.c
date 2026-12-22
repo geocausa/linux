@@ -110,15 +110,15 @@ static int prep_prog_info(struct bpf_prog_info *const info, enum dump_mode mode,
 
 	holder.nr_func_info = info->nr_func_info;
 	holder.func_info_rec_size = info->func_info_rec_size;
-	needed += info->nr_func_info * info->func_info_rec_size;
+	needed += (unsigned long)info->nr_func_info * info->func_info_rec_size;
 
 	holder.nr_line_info = info->nr_line_info;
 	holder.line_info_rec_size = info->line_info_rec_size;
-	needed += info->nr_line_info * info->line_info_rec_size;
+	needed += (unsigned long)info->nr_line_info * info->line_info_rec_size;
 
 	holder.nr_jited_line_info = info->nr_jited_line_info;
 	holder.jited_line_info_rec_size = info->jited_line_info_rec_size;
-	needed += info->nr_jited_line_info * info->jited_line_info_rec_size;
+	needed += (unsigned long)info->nr_jited_line_info * info->jited_line_info_rec_size;
 
 	if (needed > *info_data_sz) {
 		ptr = realloc(*info_data, needed);

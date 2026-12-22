@@ -4993,7 +4993,7 @@ static void do_test_file(unsigned int test_num)
 		goto done;
 	}
 
-	func_info = malloc(info.nr_func_info * rec_size);
+	func_info = malloc((size_t)info.nr_func_info * rec_size);
 	if (CHECK(!func_info, "out of memory")) {
 		err = -1;
 		goto done;
@@ -6645,7 +6645,7 @@ static int test_get_finfo(const struct prog_info_raw_test *test,
 	if (!info.nr_func_info)
 		return 0;
 
-	func_info = malloc(info.nr_func_info * rec_size);
+	func_info = malloc((size_t)info.nr_func_info * rec_size);
 	if (CHECK(!func_info, "out of memory"))
 		return -1;
 

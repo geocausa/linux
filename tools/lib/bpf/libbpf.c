@@ -2853,8 +2853,8 @@ static size_t adjust_ringbuf_sz(size_t sz)
 	 * requirements and substitute correct max_entries for map creation.
 	 */
 	for (mul = 1; mul <= UINT_MAX / page_sz; mul <<= 1) {
-		if (mul * page_sz > sz)
-			return mul * page_sz;
+		if ((unsigned long)mul * page_sz > sz)
+			return (size_t)mul * page_sz;
 	}
 
 	/* if it's impossible to satisfy the conditions (i.e., user size is

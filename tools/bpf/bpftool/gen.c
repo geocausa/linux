@@ -1283,17 +1283,20 @@ static int do_skeleton(int argc, char **argv)
 		return -1;
 	}
 
-	if (stat(file, &st)) {
-		p_err("failed to stat() %s: %s", file, strerror(errno));
-		return -1;
-	}
-	file_sz = st.st_size;
-	mmap_sz = roundup(file_sz, sysconf(_SC_PAGE_SIZE));
 	fd = open(file, O_RDONLY);
 	if (fd < 0) {
 		p_err("failed to open() %s: %s", file, strerror(errno));
 		return -1;
 	}
+
+	if (fstat(fd, &st)) {
+		p_err("failed to fstat() %s: %s", file, strerror(errno));
+		close(fd);
+		return -1;
+	}
+	file_sz = st.st_size;
+	mmap_sz = roundup(file_sz, sysconf(_SC_PAGE_SIZE));
+
 	obj_data = mmap(NULL, mmap_sz, PROT_READ, MAP_PRIVATE, fd, 0);
 	if (obj_data == MAP_FAILED) {
 		obj_data = NULL;
@@ -1703,17 +1706,20 @@ static int do_subskeleton(int argc, char **argv)
 		return -1;
 	}
 
-	if (stat(file, &st)) {
-		p_err("failed to stat() %s: %s", file, strerror(errno));
-		return -1;
-	}
-	file_sz = st.st_size;
-	mmap_sz = roundup(file_sz, sysconf(_SC_PAGE_SIZE));
 	fd = open(file, O_RDONLY);
 	if (fd < 0) {
 		p_err("failed to open() %s: %s", file, strerror(errno));
 		return -1;
 	}
+
+	if (fstat(fd, &st)) {
+		p_err("failed to fstat() %s: %s", file, strerror(errno));
+		close(fd);
+		return -1;
+	}
+	file_sz = st.st_size;
+	mmap_sz = roundup(file_sz, sysconf(_SC_PAGE_SIZE));
+
 	obj_data = mmap(NULL, mmap_sz, PROT_READ, MAP_PRIVATE, fd, 0);
 	if (obj_data == MAP_FAILED) {
 		obj_data = NULL;

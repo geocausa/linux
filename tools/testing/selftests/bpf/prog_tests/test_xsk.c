@@ -71,7 +71,7 @@ static u32 mode_to_xdp_flags(enum test_mode mode)
 
 static u64 umem_size(struct xsk_umem_info *umem)
 {
-	return umem->num_frames * umem->frame_size;
+	return (u64)umem->num_frames * umem->frame_size;
 }
 
 int xsk_configure_umem(struct ifobject *ifobj, struct xsk_umem_info *umem, void *buffer,
@@ -1172,7 +1172,8 @@ static int __send_pkts(struct ifobject *ifobject, struct xsk_socket_info *xsk,
 
 	buffer_len = pkt_get_buffer_len(umem, pkt_stream->max_pkt_len);
 	/* pkts_in_flight might be negative if many invalid packets are sent */
-	if (pkts_in_flight >= (int)((umem_size(umem) - xsk->batch_size * buffer_len) /
+	if (pkts_in_flight >= (int)((umem_size(umem) -
+		(unsigned long)xsk->batch_size * buffer_len) /
 	    buffer_len) && !test_timeout) {
 		ret = kick_tx(xsk);
 		if (ret)

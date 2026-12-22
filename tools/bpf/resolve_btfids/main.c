@@ -1697,20 +1697,22 @@ static int patch_btfids(const char *btfids_path, const char *elf_path)
 		goto out;
 	}
 
-	if (stat(btfids_path, &st) < 0) {
+	btfids_file = fopen(btfids_path, "rb");
+	if (!btfids_file) {
+		pr_err("FAILED to open %s: %s\n", btfids_path, strerror(errno));
+		goto out;
+	}
+
+	if (fstat(fileno(btfids_file), &st) < 0) {
 		pr_err("FAILED to stat %s: %s\n", btfids_path, strerror(errno));
+		fclose(btfids_file);
 		goto out;
 	}
 
 	if ((size_t)st.st_size != data->d_size) {
 		pr_err("FAILED: size mismatch - %s section in %s is %zu bytes, %s is %zu bytes\n",
 		       BTF_IDS_SECTION, elf_path, data->d_size, btfids_path, (size_t)st.st_size);
-		goto out;
-	}
-
-	btfids_file = fopen(btfids_path, "rb");
-	if (!btfids_file) {
-		pr_err("FAILED to open %s: %s\n", btfids_path, strerror(errno));
+		fclose(btfids_file);
 		goto out;
 	}
 

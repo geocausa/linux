@@ -113,6 +113,7 @@ static void read_route(struct nlmsghdr *nh, int nll)
 		__be64 mac;
 	} direct_entry;
 
+	prefix_key = alloca(sizeof(*prefix_key) + 4);
 	memset(&route, 0, sizeof(route));
 	for (; NLMSG_OK(nh, nll); nh = NLMSG_NEXT(nh, nll)) {
 		rt_msg = (struct rtmsg *)NLMSG_DATA(nh);
@@ -160,10 +161,7 @@ static void read_route(struct nlmsghdr *nh, int nll)
 				int ifindex;
 				int metric;
 				__be32 gw;
-			} *prefix_value;
-
-			prefix_key = alloca(sizeof(*prefix_key) + 4);
-			prefix_value = alloca(sizeof(*prefix_value));
+			} value = {}, *prefix_value = &value;
 
 			prefix_key->prefixlen = 32;
 			prefix_key->prefixlen = route.dst_len;

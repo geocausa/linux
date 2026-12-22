@@ -407,8 +407,8 @@ static void test_sk_storage_map_stress_free(void)
 		alarm(runtime_s);
 	}
 
-	if (rlim_old.rlim_cur < nr_sk_threads * nr_sk_per_thread) {
-		rlim_new.rlim_cur = nr_sk_threads * nr_sk_per_thread + 128;
+	if (rlim_old.rlim_cur < (rlim_t)nr_sk_threads * nr_sk_per_thread) {
+		rlim_new.rlim_cur = (rlim_t)nr_sk_threads * nr_sk_per_thread + 128;
 		rlim_new.rlim_max = rlim_new.rlim_cur + 128;
 		err = setrlimit(RLIMIT_NOFILE, &rlim_new);
 		CHECK(err, "setrlimit(RLIMIT_NOFILE)", "rlim_new:%lu errno:%d",

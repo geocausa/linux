@@ -1212,7 +1212,10 @@ int sample_setup_maps(struct bpf_map **maps)
 		case MAP_EXCEPTION:
 			sample_map_count[i] = XDP_ACTION_MAX * sample_n_cpus;
 		case MAP_CPUMAP_ENQUEUE:
-			sample_map_count[i] = sample_n_cpus * sample_n_cpus;
+			if (__builtin_mul_overflow(sample_n_cpus, sample_n_cpus,
+						   &sample_map_count[i]) ||
+			    sample_map_count[i] > UINT32_MAX)
+				return -EOVERFLOW;
 			break;
 		default:
 			return -EINVAL;

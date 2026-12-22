@@ -42,7 +42,7 @@ static struct bpf_sock_tuple *get_tuple(void *data, __u64 nh_off,
 			return NULL;
 		ihl_len = sizeof(*ip6h);
 		proto = ip6h->nexthdr;
-		*ipv4 = true;
+		*ipv4 = false;
 		result = (struct bpf_sock_tuple *)&ip6h->saddr;
 	}
 
@@ -67,10 +67,12 @@ int sk_lookup_success(struct __sk_buff *skb)
 		return TC_ACT_SHOT;
 
 	tuple = get_tuple(data, sizeof(*eth), data_end, eth->h_proto, &ipv4);
-	if (!tuple || tuple + sizeof *tuple > data_end)
+	if (!tuple)
 		return TC_ACT_SHOT;
 
 	tuple_len = ipv4 ? sizeof(tuple->ipv4) : sizeof(tuple->ipv6);
+	if ((void *)tuple + tuple_len > data_end)
+		return TC_ACT_SHOT;
 	sk = bpf_sk_lookup_tcp(skb, tuple, tuple_len, BPF_F_CURRENT_NETNS, 0);
 	bpf_printk("sk=%d\n", sk ? 1 : 0);
 	if (sk)

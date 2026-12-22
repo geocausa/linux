@@ -122,24 +122,26 @@ static int populate_data_item_str(const char *tmp_dir, struct data *data_item)
 
 	snprintf(path, sizeof(path), "%s.p7s", data_template);
 
-	ret = stat(path, &st);
-	if (ret == -1) {
-		ret = -errno;
-		goto out;
-	}
-
-	if (st.st_size > sizeof(data_item->sig)) {
-		ret = -EINVAL;
-		goto out_sig;
-	}
-
-	data_item->sig_len = st.st_size;
-
 	fd = open(path, O_RDONLY);
 	if (fd == -1) {
 		ret = -errno;
 		goto out_sig;
 	}
+
+	ret = fstat(fd, &st);
+	if (ret == -1) {
+		ret = -errno;
+		close(fd);
+		goto out_sig;
+	}
+
+	if (st.st_size > sizeof(data_item->sig)) {
+		ret = -EINVAL;
+		close(fd);
+		goto out_sig;
+	}
+
+	data_item->sig_len = st.st_size;
 
 	ret = read(fd, data_item->sig, data_item->sig_len);
 
@@ -189,15 +191,17 @@ static int populate_data_item_mod(struct data *data_item)
 
 	*mod_path_ptr = '\0';
 
-	if (stat(mod_path, &st) == -1)
+	fd = open(mod_path, O_RDONLY);
+	if (fd == -1)
+		return errno == ENOENT ? 0 : -errno;
+
+	if (fstat(fd, &st) == -1) {
+		close(fd);
 		return 0;
+	}
 
 	modlen = st.st_size;
 	marker_len = sizeof(MODULE_SIGNATURE_MARKER) - 1;
-
-	fd = open(mod_path, O_RDONLY);
-	if (fd == -1)
-		return -errno;
 
 	mod = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
 

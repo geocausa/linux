@@ -272,7 +272,7 @@ static void do_test_lru_dist(int task, void *data)
 
 	unsigned int lru_map_fd = ((unsigned int *)data)[0];
 	unsigned int lru_size = ((unsigned int *)data)[1];
-	unsigned long long key_offset = task * dist_key_counts;
+	unsigned long long key_offset = (unsigned long long)task * dist_key_counts;
 
 	pfect_lru_init(&pfect_lru, lru_size, dist_key_counts);
 

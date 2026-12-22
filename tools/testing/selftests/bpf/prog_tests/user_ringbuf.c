@@ -45,7 +45,7 @@ static int write_samples(struct user_ring_buffer *ringbuf, uint32_t num_samples)
 
 		entry->pid = getpid();
 		entry->seq = i;
-		entry->value = i * i;
+		entry->value = (long)i * i;
 
 		read = snprintf(entry->comm, sizeof(entry->comm), "%u", i);
 		if (read <= 0) {
