@@ -348,7 +348,7 @@ static int vt8500lcd_probe(struct platform_device *pdev)
 		goto failed_free_io;
 
 	/* try allocating the framebuffer */
-	fb_mem_len = of_mode.xres * of_mode.yres * 2 * (bpp / 8);
+	fb_mem_len = (unsigned long)of_mode.xres * of_mode.yres * 2 * (bpp / 8);
 	fb_mem_virt = dma_alloc_coherent(&pdev->dev, fb_mem_len, &fb_mem_phys,
 				GFP_KERNEL);
 	if (!fb_mem_virt) {

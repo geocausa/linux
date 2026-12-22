@@ -499,7 +499,7 @@ static int au1100fb_setmode(struct au1100fb_device *fbdev)
 		info->fix.line_length = info->var.xres_virtual / 8;
 	}
 
-	info->screen_size = info->fix.line_length * info->var.yres_virtual;
+	info->screen_size = (unsigned long)info->fix.line_length * info->var.yres_virtual;
 	info->var.rotate = ((fbdev->panel->control_base&LCD_CONTROL_SM_MASK) \
 				>> LCD_CONTROL_SM_BIT) * 90;
 
@@ -781,7 +781,7 @@ static int au1100fb_drv_probe(struct platform_device *dev)
 	}
 
 	/* Allocate the framebuffer to the maximum screen size * nbr of video buffers */
-	fbdev->fb_len = fbdev->panel->xres * fbdev->panel->yres *
+	fbdev->fb_len = (size_t)fbdev->panel->xres * fbdev->panel->yres *
 		  	(fbdev->panel->bpp >> 3) * AU1100FB_NBR_VIDEO_BUFFERS;
 
 	fbdev->fb_mem = dmam_alloc_coherent(&dev->dev,

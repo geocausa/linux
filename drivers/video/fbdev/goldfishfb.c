@@ -135,7 +135,7 @@ static int goldfish_fb_pan_display(struct fb_var_screeninfo *var,
 
 	spin_lock_irqsave(&fb->lock, irq_flags);
 	base_update_count = fb->base_update_count;
-	writel(fb->fb.fix.smem_start + fb->fb.var.xres * 2 * var->yoffset,
+	writel(fb->fb.fix.smem_start + (unsigned long)fb->fb.var.xres * 2 * var->yoffset,
 						fb->reg_base + FB_SET_BASE);
 	spin_unlock_irqrestore(&fb->lock, irq_flags);
 	if (!wait_event_timeout(fb->wait,
@@ -230,7 +230,7 @@ static int goldfish_fb_probe(struct platform_device *pdev)
 	fb->fb.var.blue.offset = 0;
 	fb->fb.var.blue.length = 5;
 
-	framesize = width * height * 2 * 2;
+	framesize = (size_t)width * height * 2 * 2;
 	fb->fb.screen_base = (char __force __iomem *)dma_alloc_coherent(
 						&pdev->dev, framesize,
 						&fbpaddr, GFP_KERNEL);
@@ -283,7 +283,7 @@ static void goldfish_fb_remove(struct platform_device *pdev)
 	size_t framesize;
 	struct goldfish_fb *fb = platform_get_drvdata(pdev);
 
-	framesize = fb->fb.var.xres_virtual * fb->fb.var.yres_virtual * 2;
+	framesize = (size_t)fb->fb.var.xres_virtual * fb->fb.var.yres_virtual * 2;
 	unregister_framebuffer(&fb->fb);
 	free_irq(fb->irq, fb);
 

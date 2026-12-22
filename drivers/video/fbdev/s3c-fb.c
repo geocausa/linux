@@ -540,7 +540,7 @@ static int s3c_fb_set_par(struct fb_info *info)
 
 	writel(info->fix.smem_start, buf + sfb->variant.buf_start);
 
-	data = info->fix.smem_start + info->fix.line_length * var->yres;
+	data = info->fix.smem_start + (unsigned long)info->fix.line_length * var->yres;
 	writel(data, buf + sfb->variant.buf_end);
 
 	pagewidth = (var->xres * var->bits_per_pixel) >> 3;

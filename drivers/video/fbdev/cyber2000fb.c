@@ -209,8 +209,8 @@ cyber2000fb_copyarea(struct fb_info *info, const struct fb_copyarea *region)
 	}
 
 	if (region->sy < region->dy) {
-		src += (region->height - 1) * cfb->fb.var.xres_virtual;
-		dst += (region->height - 1) * cfb->fb.var.xres_virtual;
+		src += (unsigned long)(region->height - 1) * cfb->fb.var.xres_virtual;
+		dst += (unsigned long)(region->height - 1) * cfb->fb.var.xres_virtual;
 		cmd |= CO_CMD_L_INC_UP;
 	}
 

@@ -419,7 +419,8 @@ static void SavageCalcClock(long freq, int min_m, int min_n1, int max_n1,
 {
 	long diff, best_diff;
 	unsigned int m;
-	unsigned char n1, n2, best_n1=16+2, best_n2=2, best_m=125+2;
+	int n1, n2;
+	unsigned char best_n1 = 16 + 2, best_n2 = 2, best_m = 125 + 2;
 
 	if (freq < freq_min / (1 << max_n2)) {
 		printk(KERN_ERR "invalid frequency %ld Khz\n", freq);
@@ -466,7 +467,7 @@ static int common_calc_clock(long freq, int min_m, int min_n1, int max_n1,
 {
 	long diff, best_diff;
 	unsigned int m;
-	unsigned char n1, n2;
+	int n1, n2;
 	unsigned char best_n1 = 16+2, best_n2 = 2, best_m = 125+2;
 
 	best_diff = freq;

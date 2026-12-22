@@ -439,7 +439,7 @@ static void via_pitch_alignment_patch_lcd(int iga_path, int hres, int bpp)
 	unsigned long dwScreenPitch = 0;
 	unsigned long dwPitch;
 
-	dwPitch = hres * (bpp >> 3);
+	dwPitch = (unsigned long)hres * (bpp >> 3);
 	if (dwPitch & 0x1F) {
 		dwScreenPitch = ((dwPitch + 31) & ~31) >> 3;
 		if (iga_path == IGA2) {

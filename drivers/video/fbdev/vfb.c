@@ -108,7 +108,7 @@ static u_long get_line_length(int xres_virtual, int bpp)
 {
 	u_long length;
 
-	length = xres_virtual * bpp;
+	length = (unsigned long)xres_virtual * bpp;
 	length = (length + 31) & ~31;
 	length >>= 3;
 	return (length);

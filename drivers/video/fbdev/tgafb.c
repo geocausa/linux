@@ -955,7 +955,7 @@ tgafb_fillrect(struct fb_info *info, const struct fb_fillrect *rect)
 	if (dy + height > vyres)
 		height = vyres - dy;
 
-	pos = dy * line_length + dx * (is8bpp ? 1 : 4);
+	pos = dy * line_length + (unsigned long)dx * (is8bpp ? 1 : 4);
 
 	/* ??? We could implement ROP_XOR with opaque fill mode
 	   and a RasterOp setting of GXxor, but as far as I can
@@ -1075,8 +1075,8 @@ copyarea_line_8bpp(struct fb_info *info, u32 dy, u32 sy,
 	n64 = (height * width) / 64;
 
 	if (sy < dy) {
-		spos = (sy + height) * width;
-		dpos = (dy + height) * width;
+		spos = (unsigned long)(sy + height) * width;
+		dpos = (unsigned long)(dy + height) * width;
 
 		for (i = 0; i < n64; ++i) {
 			spos -= 64;
@@ -1087,8 +1087,8 @@ copyarea_line_8bpp(struct fb_info *info, u32 dy, u32 sy,
 			wmb();
 		}
 	} else {
-		spos = sy * width;
-		dpos = dy * width;
+		spos = (unsigned long)sy * width;
+		dpos = (unsigned long)dy * width;
 
 		for (i = 0; i < n64; ++i) {
 			__raw_writel(spos, tga_regs+TGA_COPY64_SRC);

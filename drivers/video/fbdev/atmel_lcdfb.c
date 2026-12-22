@@ -295,7 +295,7 @@ static void atmel_lcdfb_update_dma(struct fb_info *info,
 	struct fb_fix_screeninfo *fix = &info->fix;
 	unsigned long dma_addr;
 
-	dma_addr = (fix->smem_start + var->yoffset * fix->line_length
+	dma_addr = (fix->smem_start + (unsigned long)var->yoffset * fix->line_length
 		    + var->xoffset * info->var.bits_per_pixel / 8);
 
 	dma_addr &= ~3UL;
@@ -560,7 +560,7 @@ static int atmel_lcdfb_set_par(struct fb_info *info)
 	else
 		info->fix.visual = FB_VISUAL_TRUECOLOR;
 
-	bits_per_line = info->var.xres_virtual * info->var.bits_per_pixel;
+	bits_per_line = (unsigned long)info->var.xres_virtual * info->var.bits_per_pixel;
 	info->fix.line_length = DIV_ROUND_UP(bits_per_line, 8);
 
 	/* Re-initialize the DMA engine... */

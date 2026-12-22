@@ -592,7 +592,7 @@ static int sm501fb_pan_crt(struct fb_var_screeninfo *var,
 	unsigned long reg;
 	unsigned long xoffs;
 
-	xoffs = var->xoffset * bytes_pixel;
+	xoffs = (unsigned long)var->xoffset * bytes_pixel;
 
 	reg = smc501_readl(fbi->regs + SM501_DC_CRT_CONTROL);
 
@@ -601,7 +601,7 @@ static int sm501fb_pan_crt(struct fb_var_screeninfo *var,
 	smc501_writel(reg, fbi->regs + SM501_DC_CRT_CONTROL);
 
 	reg = (par->screen.sm_addr + xoffs +
-	       var->yoffset * info->fix.line_length);
+	       (unsigned long)var->yoffset * info->fix.line_length);
 	smc501_writel(reg | SM501_ADDR_FLIP, fbi->regs + SM501_DC_CRT_FB_ADDR);
 
 	sm501fb_sync_regs(fbi);

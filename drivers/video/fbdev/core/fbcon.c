@@ -1670,7 +1670,7 @@ static void fbcon_redraw_move(struct vc_data *vc, struct fbcon_display *p,
 			      int line, int count, int dy)
 {
 	unsigned short *s = (unsigned short *)
-		(vc->vc_origin + vc->vc_size_row * line);
+		(vc->vc_origin + (unsigned long)vc->vc_size_row * line);
 
 	while (count--) {
 		unsigned short *start = s;
@@ -1703,7 +1703,7 @@ static void fbcon_redraw_blit(struct vc_data *vc, struct fb_info *info,
 {
 	int offset = ycount * vc->vc_cols;
 	unsigned short *d = (unsigned short *)
-	    (vc->vc_origin + vc->vc_size_row * line);
+	    (vc->vc_origin + (unsigned long)vc->vc_size_row * line);
 	unsigned short *s = d + offset;
 	struct fbcon_par *par = info->fbcon_par;
 
@@ -1749,7 +1749,7 @@ static void fbcon_redraw_blit(struct vc_data *vc, struct fb_info *info,
 static void fbcon_redraw(struct vc_data *vc, int line, int count, int offset)
 {
 	unsigned short *d = (unsigned short *)
-	    (vc->vc_origin + vc->vc_size_row * line);
+	    (vc->vc_origin + (unsigned long)vc->vc_size_row * line);
 	unsigned short *s = d + offset;
 
 	while (count--) {
@@ -1962,7 +1962,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 				     count * vc->vc_cols);
 			__fbcon_clear(vc, b - count, 0, count, vc->vc_cols);
 			scr_memsetw((unsigned short *) (vc->vc_origin +
-							vc->vc_size_row *
+							(unsigned long)vc->vc_size_row *
 							(b - count)),
 				    vc->vc_video_erase_char,
 				    vc->vc_size_row * count);
@@ -2048,7 +2048,7 @@ static bool fbcon_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
 				     -count * vc->vc_cols);
 			__fbcon_clear(vc, t, 0, count, vc->vc_cols);
 			scr_memsetw((unsigned short *) (vc->vc_origin +
-							vc->vc_size_row *
+							(unsigned long)vc->vc_size_row *
 							t),
 				    vc->vc_video_erase_char,
 				    vc->vc_size_row * count);
@@ -2294,7 +2294,7 @@ static bool fbcon_switch(struct vc_data *vc)
 		logo_shown = fg_console;
 		fb_show_logo(info, par->rotate);
 		update_region(vc,
-			      vc->vc_origin + vc->vc_size_row * vc->vc_top,
+			      vc->vc_origin + (unsigned long)vc->vc_size_row * vc->vc_top,
 			      vc->vc_size_row * (vc->vc_bottom -
 						 vc->vc_top) / 2);
 		return false;
