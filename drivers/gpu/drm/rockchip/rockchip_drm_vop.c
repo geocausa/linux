@@ -967,7 +967,7 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 	else
 		offset = (src->x1 >> 16) * fb->format->cpp[0];
 
-	offset += (src->y1 >> 16) * fb->pitches[0];
+	offset += (unsigned long)(src->y1 >> 16) * fb->pitches[0];
 	dma_addr = rk_obj->dma_addr + offset + fb->offsets[0];
 
 	/*

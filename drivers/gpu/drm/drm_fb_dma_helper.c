@@ -144,7 +144,7 @@ void drm_fb_dma_sync_non_coherent(struct drm_device *drm,
 			/* Ignore x1/x2 values, invalidate complete lines */
 			offset = clip.y1 * state->fb->pitches[i];
 
-			nb_bytes = (clip.y2 - clip.y1) * state->fb->pitches[i];
+			nb_bytes = (size_t)(clip.y2 - clip.y1) * state->fb->pitches[i];
 			dma_sync_single_for_device(drm->dev, daddr + offset,
 						   nb_bytes, DMA_TO_DEVICE);
 		}

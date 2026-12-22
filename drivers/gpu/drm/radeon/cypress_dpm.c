@@ -1528,7 +1528,7 @@ int cypress_populate_smc_voltage_tables(struct radeon_device *rdev,
 {
 	struct rv7xx_power_info *pi = rv770_get_pi(rdev);
 	struct evergreen_power_info *eg_pi = evergreen_get_pi(rdev);
-	unsigned char i;
+	unsigned int i;
 
 	if (eg_pi->vddc_voltage_table.count) {
 		cypress_populate_smc_voltage_table(rdev,

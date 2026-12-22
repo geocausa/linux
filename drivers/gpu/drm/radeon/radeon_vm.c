@@ -675,7 +675,7 @@ int radeon_vm_update_page_directory(struct radeon_device *rdev,
 
 		pde = pd_addr + pt_idx * 8;
 		if (((last_pde + 8 * count) != pde) ||
-		    ((last_pt + incr * count) != pt)) {
+		    ((last_pt + (unsigned long)incr * count) != pt)) {
 
 			if (count) {
 				radeon_vm_set_pages(rdev, &ib, last_pde,

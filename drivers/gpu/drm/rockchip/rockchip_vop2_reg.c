@@ -2137,7 +2137,7 @@ static void rk3568_vop2_setup_layer_mixer(struct vop2_video_port *vp)
 	u32 port_sel;
 	u32 atv_layer_sel;
 	u8 layer_id;
-	u8 old_layer_id;
+	unsigned int old_layer_id;
 	u8 layer_sel_id;
 	unsigned int ofs;
 	u32 ovl_ctrl;

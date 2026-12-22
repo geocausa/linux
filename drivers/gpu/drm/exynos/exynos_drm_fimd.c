@@ -846,7 +846,7 @@ static void fimd_update_plane(struct exynos_drm_crtc *crtc,
 		return;
 
 	offset = state->src.x * cpp;
-	offset += state->src.y * pitch;
+	offset += (unsigned long)state->src.y * pitch;
 
 	/* buffer start address */
 	dma_addr = exynos_drm_fb_dma_addr(fb, 0) + offset;
@@ -854,7 +854,7 @@ static void fimd_update_plane(struct exynos_drm_crtc *crtc,
 	writel(val, ctx->regs + VIDWx_BUF_START(win, 0));
 
 	/* buffer end address */
-	size = pitch * state->crtc.h;
+	size = (unsigned long)pitch * state->crtc.h;
 	val = (unsigned long)(dma_addr + size);
 	writel(val, ctx->regs + VIDWx_BUF_END(win, 0));
 
@@ -901,7 +901,7 @@ static void fimd_update_plane(struct exynos_drm_crtc *crtc,
 		u32 offset = VIDOSD_D(win);
 		if (win == 0)
 			offset = VIDOSD_C(win);
-		val = state->crtc.w * state->crtc.h;
+		val = (unsigned long)state->crtc.w * state->crtc.h;
 		writel(val, ctx->regs + offset);
 
 		DRM_DEV_DEBUG_KMS(ctx->dev, "osd size = 0x%x\n",

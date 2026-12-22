@@ -918,7 +918,7 @@ void cik_sdma_vm_set_pages(struct radeon_device *rdev,
 		ib->ptr[ib->length_dw++] = ndw; /* number of entries */
 
 		pe += ndw * 8;
-		addr += ndw * incr;
+		addr += (unsigned long)ndw * incr;
 		count -= ndw;
 	}
 }

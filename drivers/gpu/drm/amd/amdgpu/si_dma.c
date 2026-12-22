@@ -400,7 +400,7 @@ static void si_dma_vm_set_pte_pde(struct amdgpu_ib *ib,
 		ib->ptr[ib->length_dw++] = incr; /* increment size */
 		ib->ptr[ib->length_dw++] = 0;
 		pe += ndw * 4;
-		addr += (ndw / 2) * incr;
+		addr += (unsigned long)(ndw / 2) * incr;
 		count -= ndw / 2;
 	}
 }

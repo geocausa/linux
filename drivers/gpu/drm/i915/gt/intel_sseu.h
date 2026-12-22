@@ -143,7 +143,7 @@ intel_sseu_find_first_xehp_dss(const struct sseu_dev_info *sseu, int groupsize,
 {
 	return find_next_bit(sseu->subslice_mask.xehp,
 			     XEHP_BITMAP_BITS(sseu->subslice_mask),
-			     groupnum * groupsize);
+			     (unsigned long)groupnum * groupsize);
 }
 
 void intel_sseu_set_info(struct sseu_dev_info *sseu, u8 max_slices,

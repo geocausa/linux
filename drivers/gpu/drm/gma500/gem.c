@@ -206,7 +206,7 @@ int psb_gem_dumb_create(struct drm_file *file, struct drm_device *dev,
 	u32 handle;
 	int ret;
 
-	pitch = args->width * DIV_ROUND_UP(args->bpp, 8);
+	pitch = (size_t)args->width * DIV_ROUND_UP(args->bpp, 8);
 	pitch = ALIGN(pitch, 64);
 
 	size = pitch * args->height;

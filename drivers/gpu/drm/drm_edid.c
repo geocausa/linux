@@ -4454,7 +4454,7 @@ static u8 drm_match_hdmi_mode_clock_tolerance(const struct drm_display_mode *to_
 					      unsigned int clock_tolerance)
 {
 	unsigned int match_flags = DRM_MODE_MATCH_TIMINGS | DRM_MODE_MATCH_FLAGS;
-	u8 vic;
+	unsigned int vic;
 
 	if (!to_match->clock)
 		return 0;
@@ -4492,7 +4492,7 @@ static u8 drm_match_hdmi_mode_clock_tolerance(const struct drm_display_mode *to_
 static u8 drm_match_hdmi_mode(const struct drm_display_mode *to_match)
 {
 	unsigned int match_flags = DRM_MODE_MATCH_TIMINGS | DRM_MODE_MATCH_FLAGS;
-	u8 vic;
+	unsigned int vic;
 
 	if (!to_match->clock)
 		return 0;

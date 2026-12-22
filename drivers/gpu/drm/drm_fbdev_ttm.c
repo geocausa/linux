@@ -69,7 +69,7 @@ static void drm_fbdev_ttm_damage_blit_real(struct drm_fb_helper *fb_helper,
 					   struct iosys_map *dst)
 {
 	struct drm_framebuffer *fb = fb_helper->fb;
-	size_t offset = clip->y1 * fb->pitches[0];
+	size_t offset = (size_t)clip->y1 * fb->pitches[0];
 	size_t len = clip->x2 - clip->x1;
 	unsigned int y;
 	void *src;

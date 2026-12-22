@@ -1821,7 +1821,8 @@ static int a6xx_gmu_rpmh_dep_votes_init(struct device *dev, u32 *votes,
 	/* Construct a vote for rest of the corners */
 	for (int i = 1; i < freqs_count; i++) {
 		unsigned int level = a6xx_gmu_get_arc_level(dev, freqs[i]);
-		u8 j, index = 0;
+		size_t j;
+		u8 index = 0;
 
 		/* Get the primary index that matches the arc level */
 		for (j = 0; j < count; j++) {

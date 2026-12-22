@@ -610,7 +610,7 @@ static char *lt9611uxc_firmware_read(struct lt9611uxc *lt9611uxc, size_t size)
 	};
 
 	char *readbuf;
-	u16 offset;
+	size_t offset;
 
 	readbuf = kzalloc(ALIGN(size, 32), GFP_KERNEL);
 	if (!readbuf)

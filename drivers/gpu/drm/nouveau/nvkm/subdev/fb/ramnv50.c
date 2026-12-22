@@ -519,7 +519,7 @@ nv50_fb_vram_rblock(struct nvkm_ram *ram)
 	rowbitsb = ((r4 & 0x00f00000) >> 20) + 8;
 	banks    = 1 << (((r4 & 0x03000000) >> 24) + 2);
 
-	rowsize = ram->parts * banks * (1 << colbits) * 8;
+	rowsize = (u64)ram->parts * banks * (1 << colbits) * 8;
 	predicted = rowsize << rowbitsa;
 	if (r0 & 0x00000004)
 		predicted += rowsize << rowbitsb;

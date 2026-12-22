@@ -98,7 +98,7 @@ static void drm_log_clear_line(struct drm_log_scanout *scanout, u32 line)
 
 	if (drm_client_buffer_vmap_local(scanout->buffer, &map))
 		return;
-	iosys_map_memset(&map, r.y1 * fb->pitches[0], 0, height * fb->pitches[0]);
+	iosys_map_memset(&map, (size_t)r.y1 * fb->pitches[0], 0, height * fb->pitches[0]);
 	drm_client_buffer_vunmap_local(scanout->buffer);
 	drm_client_buffer_flush(scanout->buffer, &r);
 }
@@ -119,7 +119,7 @@ static void drm_log_draw_line(struct drm_log_scanout *scanout, const char *s,
 	if (drm_client_buffer_vmap_local(scanout->buffer, &map))
 		return;
 
-	iosys_map_incr(&map, r.y1 * fb->pitches[0]);
+	iosys_map_incr(&map, (size_t)r.y1 * fb->pitches[0]);
 	for (i = 0; i < len && i < scanout->columns; i++) {
 		u32 color = (i < prefix_len) ? scanout->prefix_color : scanout->front_color;
 		src = font_data_glyph_buf(font->data, font->width, font->height,

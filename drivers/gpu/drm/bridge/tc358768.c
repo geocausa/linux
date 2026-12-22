@@ -771,7 +771,7 @@ static u32 tc358768_dpi_to_dsi_bytes(struct tc358768_priv *priv, u32 val)
 static u32 tc358768_dsi_bytes_to_ns(struct tc358768_priv *priv, u32 val)
 {
 	u64 m = (u64)val * NANO;
-	u64 n = priv->dsiclk / 4 * priv->dsi_lanes;
+	u64 n = (u64)priv->dsiclk / 4 * priv->dsi_lanes;
 
 	return (u32)div_u64(m, n);
 }

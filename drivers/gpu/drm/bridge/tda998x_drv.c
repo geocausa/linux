@@ -1539,7 +1539,7 @@ static void tda998x_bridge_mode_set(struct drm_bridge *bridge,
 		  SEL_CLK_SEL_VRF_CLK(rep ? 2 : 0);
 
 	/* the TMDS clock is scaled up by the pixel repeat */
-	tmds_clock = mode->clock * (1 + rep);
+	tmds_clock = (unsigned long)mode->clock * (1 + rep);
 
 	/*
 	 * The divisor is power-of-2. The TDA9983B datasheet gives

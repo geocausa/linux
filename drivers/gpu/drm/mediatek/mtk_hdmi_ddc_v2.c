@@ -130,7 +130,8 @@ static int mtk_ddcm_write_hdmi(struct mtk_hdmi_ddc *ddc, u16 addr_id,
 static int mtk_ddcm_read_hdmi(struct mtk_hdmi_ddc *ddc, u16 uc_dev,
 			      u8 addr, u8 *puc_value, u16 data_cnt)
 {
-	u16 dly_cnt, i, uc_idx;
+	u16 dly_cnt, uc_idx;
+	unsigned int i;
 	u32 rem, temp_length, uc_read_count, val;
 	u64 loop_counter;
 	int ret;

@@ -723,7 +723,7 @@ static int gfx_v12_1_mec_init(struct amdgpu_device *adev)
 
 	/* take ownership of the relevant compute queues */
 	amdgpu_gfx_compute_queue_acquire(adev);
-	mec_hpd_size = adev->gfx.num_compute_rings *
+	mec_hpd_size = (size_t)adev->gfx.num_compute_rings *
 		       GFX12_MEC_HPD_SIZE * num_xcc;
 
 	if (mec_hpd_size) {

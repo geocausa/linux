@@ -836,7 +836,7 @@ static void _tu_valid_boundary_calc(struct tu_algo_data *tu)
 	if (temp1_fp)
 		temp1 = drm_fixp2int_ceil(temp1_fp);
 
-	temp = tu->i_upper_boundary_count * tu->nlanes;
+	temp = (s64)tu->i_upper_boundary_count * tu->nlanes;
 	temp1_fp = drm_fixp_from_fraction(tu->tu_size, 1);
 	temp2_fp = drm_fixp_mul(tu->original_ratio_fp, temp1_fp);
 	temp1_fp = drm_fixp_from_fraction(tu->new_valid_boundary_link, 1);

@@ -286,7 +286,7 @@ int xe_gt_topology_dump(struct xe_gt *gt, struct drm_printer *p)
 unsigned int
 xe_dss_mask_group_ffs(const xe_dss_mask_t mask, int groupsize, int groupnum)
 {
-	return find_next_bit(mask, XE_MAX_DSS_FUSE_BITS, groupnum * groupsize);
+	return find_next_bit(mask, XE_MAX_DSS_FUSE_BITS, (unsigned long)groupnum * groupsize);
 }
 
 /* Used to obtain the index of the first L3 bank. */

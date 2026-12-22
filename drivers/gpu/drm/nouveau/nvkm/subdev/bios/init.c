@@ -2195,7 +2195,8 @@ init_gpio_ne(struct nvbios_init *init)
 	struct dcb_gpio_func func;
 	u8 count = nvbios_rd08(bios, init->offset + 1);
 	u8 idx = 0, ver, len;
-	u16 data, i;
+	u16 data;
+	unsigned int i;
 
 	trace("GPIO_NE\t");
 	init->offset += 2;

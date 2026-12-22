@@ -573,7 +573,8 @@ static int sii902x_select_mclk_div(u8 *i2s_config_reg, unsigned int rate,
 {
 	int div = mclk / rate;
 	int distance = 100000;
-	u8 i, nearest = 0;
+	unsigned int i;
+	u8 nearest = 0;
 
 	for (i = 0; i < ARRAY_SIZE(sii902x_mclk_div_table); i++) {
 		unsigned int d = abs(div - sii902x_mclk_div_table[i]);
@@ -691,7 +692,7 @@ static int sii902x_audio_hw_params(struct device *dev, void *data,
 		mclk_rate = clk_get_rate(sii902x->audio.mclk);
 		ret = sii902x_select_mclk_div(&i2s_config_reg,
 					      params->sample_rate, mclk_rate);
-		if (mclk_rate != ret * params->sample_rate)
+		if (mclk_rate != (unsigned long)ret * params->sample_rate)
 			dev_dbg(dev, "Inaccurate reference clock (%ld/%d != %u)\n",
 				mclk_rate, ret, params->sample_rate);
 	}

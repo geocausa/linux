@@ -332,7 +332,7 @@ int drm_dp_link_choose(struct drm_dp_link *link,
 	unsigned int i, j;
 
 	/* bandwidth requirement */
-	requirement = mode->clock * info->bpc * 3;
+	requirement = (unsigned long)mode->clock * info->bpc * 3;
 
 	for (i = 0; i < ARRAY_SIZE(lanes) && lanes[i] <= link->max_lanes; i++) {
 		for (j = 0; j < ARRAY_SIZE(rates) && rates[j] <= rate; j++) {

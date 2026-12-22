@@ -428,7 +428,7 @@ void cayman_dma_vm_set_pages(struct radeon_device *rdev,
 		ib->ptr[ib->length_dw++] = 0;
 
 		pe += ndw * 4;
-		addr += (ndw / 2) * incr;
+		addr += (unsigned long)(ndw / 2) * incr;
 		count -= ndw / 2;
 	}
 }

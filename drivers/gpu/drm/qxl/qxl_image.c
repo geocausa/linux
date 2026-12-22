@@ -75,7 +75,8 @@ qxl_image_alloc_objects(struct qxl_device *qdev,
 		return ret;
 	}
 
-	ret = qxl_allocate_chunk(qdev, release, image, sizeof(struct qxl_data_chunk) + stride * height);
+	ret = qxl_allocate_chunk(qdev, release, image,
+				sizeof(struct qxl_data_chunk) + (unsigned long)stride * height);
 	if (ret) {
 		qxl_bo_unref(&image->bo);
 		kfree(image);

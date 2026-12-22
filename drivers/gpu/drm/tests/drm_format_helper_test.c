@@ -582,7 +582,7 @@ static size_t conversion_buf_size(u32 dst_format, unsigned int dst_pitch,
 	if (!dst_pitch)
 		dst_pitch = drm_format_info_min_pitch(dst_fi, plane, drm_rect_width(clip));
 
-	return dst_pitch * drm_rect_height(clip);
+	return (size_t)dst_pitch * drm_rect_height(clip);
 }
 
 static u16 *le16buf_to_cpu(struct kunit *test, const __le16 *buf, size_t buf_size)

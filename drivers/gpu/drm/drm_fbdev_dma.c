@@ -111,7 +111,7 @@ static void drm_fbdev_dma_damage_blit_real(struct drm_fb_helper *fb_helper,
 					   struct iosys_map *dst)
 {
 	struct drm_framebuffer *fb = fb_helper->fb;
-	size_t offset = clip->y1 * fb->pitches[0];
+	size_t offset = (size_t)clip->y1 * fb->pitches[0];
 	size_t len = clip->x2 - clip->x1;
 	unsigned int y;
 	void *src;
@@ -212,7 +212,7 @@ static int drm_fbdev_dma_driver_fbdev_probe_tail(struct drm_fb_helper *fb_helper
 	info->flags |= FBINFO_VIRTFB; /* system memory */
 	if (dma_obj->map_noncoherent)
 		info->flags |= FBINFO_READS_FAST; /* signal caching */
-	info->screen_size = sizes->surface_height * fb->pitches[0];
+	info->screen_size = (unsigned long)sizes->surface_height * fb->pitches[0];
 	info->screen_buffer = map.vaddr;
 	if (!(info->flags & FBINFO_HIDE_SMEM_START)) {
 		if (!drm_WARN_ON(dev, is_vmalloc_addr(info->screen_buffer)))

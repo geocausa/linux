@@ -108,7 +108,8 @@ gp100_grctx_generate_smid_config(struct gf100_gr *gr)
 	struct nvkm_device *device = gr->base.engine.subdev.device;
 	const u32 dist_nr = DIV_ROUND_UP(gr->tpc_total, 4);
 	u32 dist[TPC_MAX / 4] = {}, gpcs[16] = {};
-	u8  sm, i;
+	u8 sm;
+	size_t i;
 
 	for (sm = 0; sm < gr->sm_nr; sm++) {
 		const u8 gpc = gr->sm[sm].gpc;

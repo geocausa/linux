@@ -94,7 +94,7 @@ static int adp_drm_gem_dumb_create(struct drm_file *file_priv,
 					struct drm_mode_create_dumb *args)
 {
 	args->height = ALIGN(args->height, 64);
-	args->size = args->pitch * args->height;
+	args->size = (__u64)args->pitch * args->height;
 
 	return drm_gem_dma_dumb_create_internal(file_priv, drm, args);
 }

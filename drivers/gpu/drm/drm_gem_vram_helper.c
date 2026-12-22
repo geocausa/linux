@@ -435,7 +435,7 @@ int drm_gem_vram_fill_create_dumb(struct drm_file *file,
 	int ret;
 	u32 handle;
 
-	pitch = args->width * DIV_ROUND_UP(args->bpp, 8);
+	pitch = (size_t)args->width * DIV_ROUND_UP(args->bpp, 8);
 	if (pitch_align) {
 		if (WARN_ON_ONCE(!is_power_of_2(pitch_align)))
 			return -EINVAL;

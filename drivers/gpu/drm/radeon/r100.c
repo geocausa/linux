@@ -2171,7 +2171,7 @@ static int r100_cs_track_cube(struct radeon_device *rdev,
 		if (compress_format) {
 			size = r100_track_compress_size(compress_format, w, h);
 		} else
-			size = w * h;
+			size = (unsigned long)w * h;
 		size *= track->textures[idx].cpp;
 
 		size += track->textures[idx].cube_info[face].offset;
@@ -2235,10 +2235,11 @@ static int r100_cs_track_texture_check(struct radeon_device *rdev,
 			}
 			if (track->textures[u].compress_format) {
 
-				size += r100_track_compress_size(track->textures[u].compress_format, w, h) * d;
+				size += (unsigned long)r100_track_compress_size(
+					track->textures[u].compress_format, w, h) * d;
 				/* compressed textures are block based */
 			} else
-				size += w * h * d;
+				size += (unsigned long)w * h * d;
 		}
 		size *= track->textures[u].cpp;
 
@@ -2286,7 +2287,7 @@ int r100_cs_track_check(struct radeon_device *rdev, struct r100_cs_track *track)
 			dev_warn_once(rdev->dev, "[drm] No buffer for color buffer %d !\n", i);
 			return -EINVAL;
 		}
-		size = track->cb[i].pitch * track->cb[i].cpp * track->maxy;
+		size = (unsigned long)track->cb[i].pitch * track->cb[i].cpp * track->maxy;
 		size += track->cb[i].offset;
 		if (size > radeon_bo_size(track->cb[i].robj)) {
 			dev_warn_once(rdev->dev, "[drm] Buffer too small for color buffer %d "
@@ -2305,7 +2306,7 @@ int r100_cs_track_check(struct radeon_device *rdev, struct r100_cs_track *track)
 			dev_warn_once(rdev->dev, "[drm] No buffer for z buffer !\n");
 			return -EINVAL;
 		}
-		size = track->zb.pitch * track->zb.cpp * track->maxy;
+		size = (unsigned long)track->zb.pitch * track->zb.cpp * track->maxy;
 		size += track->zb.offset;
 		if (size > radeon_bo_size(track->zb.robj)) {
 			dev_warn_once(rdev->dev, "[drm] Buffer too small for z buffer "
@@ -2325,7 +2326,7 @@ int r100_cs_track_check(struct radeon_device *rdev, struct r100_cs_track *track)
 			return -EINVAL;
 		}
 		/* I believe the format comes from colorbuffer0. */
-		size = track->aa.pitch * track->cb[0].cpp * track->maxy;
+		size = (unsigned long)track->aa.pitch * track->cb[0].cpp * track->maxy;
 		size += track->aa.offset;
 		if (size > radeon_bo_size(track->aa.robj)) {
 			dev_warn_once(rdev->dev, "[drm] Buffer too small for AA resolve buffer %d "
@@ -2384,7 +2385,7 @@ int r100_cs_track_check(struct radeon_device *rdev, struct r100_cs_track *track)
 		}
 		break;
 	case 3:
-		size = track->vtx_size * nverts;
+		size = (unsigned long)track->vtx_size * nverts;
 		if (size != track->immd_dwords) {
 			dev_warn_once(rdev->dev, "IMMD draw %u dwors but needs %lu dwords\n",
 				      track->immd_dwords, size);

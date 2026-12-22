@@ -187,9 +187,9 @@ nvkm_falcon_fw_sign(struct nvkm_falcon_fw *fw, u32 sig_base_img, u32 sig_size, c
 	if (!fw->sigs)
 		return -ENOMEM;
 
-	memcpy(fw->sigs, sigs + sig_base_prd, sig_nr_prd * fw->sig_size);
+	memcpy(fw->sigs, sigs + sig_base_prd, (size_t)sig_nr_prd * fw->sig_size);
 	if (sig_nr_dbg)
-		memcpy(fw->sigs + sig_size, sigs + sig_base_dbg, sig_nr_dbg * fw->sig_size);
+		memcpy(fw->sigs + sig_size, sigs + sig_base_dbg, (size_t)sig_nr_dbg * fw->sig_size);
 
 	return 0;
 }

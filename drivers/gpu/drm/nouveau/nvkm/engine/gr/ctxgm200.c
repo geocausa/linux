@@ -49,7 +49,8 @@ gm200_grctx_generate_smid_config(struct gf100_gr *gr)
 	const u32 dist_nr = DIV_ROUND_UP(gr->tpc_total, 4);
 	u32 dist[TPC_MAX / 4] = {};
 	u32 gpcs[GPC_MAX] = {};
-	u8  sm, i;
+	u8 sm;
+	unsigned int i;
 
 	for (sm = 0; sm < gr->sm_nr; sm++) {
 		const u8 gpc = gr->sm[sm].gpc;

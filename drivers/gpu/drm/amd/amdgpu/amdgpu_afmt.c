@@ -88,7 +88,7 @@ static void amdgpu_afmt_calc_cts(uint32_t clock, int *CTS, int *N, int freq)
 struct amdgpu_afmt_acr amdgpu_afmt_acr(uint32_t clock)
 {
 	struct amdgpu_afmt_acr res;
-	u8 i;
+	unsigned int i;
 
 	/* Precalculated values for common clocks */
 	for (i = 0; i < ARRAY_SIZE(amdgpu_afmt_predefined_acr); i++) {

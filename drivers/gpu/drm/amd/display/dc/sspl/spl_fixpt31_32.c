@@ -269,7 +269,7 @@ struct spl_fixed31_32 SPL_NAMESPACE(spl_fixpt_cos(struct spl_fixed31_32 arg))
 				SPL_NAMESPACE(spl_fixpt_mul(
 					square,
 					res)),
-				n * (n - 1)));
+				(long long)n * (n - 1)));
 
 		n -= 2;
 	} while (n != 0);

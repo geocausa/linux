@@ -4391,7 +4391,8 @@ static int cik_mec_init(struct radeon_device *rdev)
 
 	if (rdev->mec.hpd_eop_obj == NULL) {
 		r = radeon_bo_create(rdev,
-				     rdev->mec.num_mec *rdev->mec.num_pipe * MEC_HPD_SIZE * 2,
+				     (unsigned long)rdev->mec.num_mec * rdev->mec.num_pipe *
+					MEC_HPD_SIZE * 2,
 				     PAGE_SIZE, true,
 				     RADEON_GEM_DOMAIN_GTT, 0, NULL, NULL,
 				     &rdev->mec.hpd_eop_obj);

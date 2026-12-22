@@ -30,7 +30,7 @@ static void hibmc_dp_aux_read_data(struct hibmc_dp_dev *dp, u8 *buf, u8 size)
 	u32 reg_num;
 	u32 value;
 	u32 num;
-	u8 i, j;
+	unsigned int i, j;
 
 	reg_num = DIV_ROUND_UP(size, HIBMC_BYTES_IN_U32);
 	for (i = 0; i < reg_num; i++) {
@@ -48,7 +48,8 @@ static void hibmc_dp_aux_write_data(struct hibmc_dp_dev *dp, u8 *buf, u8 size)
 	u32 reg_num;
 	u32 value;
 	u32 num;
-	u8 i, j;
+	unsigned int i;
+	u8 j;
 
 	reg_num = DIV_ROUND_UP(size, HIBMC_BYTES_IN_U32);
 	for (i = 0; i < reg_num; i++) {

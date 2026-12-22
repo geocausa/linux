@@ -531,7 +531,7 @@ static void radeon_audio_calc_cts(unsigned int clock, int *CTS, int *N, int freq
 static const struct radeon_hdmi_acr *radeon_audio_acr(unsigned int clock)
 {
 	static struct radeon_hdmi_acr res;
-	u8 i;
+	unsigned int i;
 
 	static const struct radeon_hdmi_acr hdmi_predefined_acr[] = {
 		/*       32kHz    44.1kHz   48kHz    */

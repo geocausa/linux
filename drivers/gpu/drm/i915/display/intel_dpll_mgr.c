@@ -927,7 +927,7 @@ static void hsw_wrpll_update_rnp(u64 freq2k, unsigned int budget,
 
 	if (a < c && b < d) {
 		/* If both are above the budget, pick the closer */
-		if (best->p * best->r2 * diff < p * r2 * diff_best) {
+		if ((unsigned long)best->p * best->r2 * diff < (unsigned long)p * r2 * diff_best) {
 			best->p = p;
 			best->n2 = n2;
 			best->r2 = r2;
@@ -1669,7 +1669,7 @@ static void skl_wrpll_params_populate(struct skl_wrpll_params *params,
 	params->qdiv_ratio = p1;
 	params->qdiv_mode = (params->qdiv_ratio == 1) ? 0 : 1;
 
-	dco_freq = p0 * p1 * p2 * afe_clock;
+	dco_freq = (unsigned long)p0 * p1 * p2 * afe_clock;
 
 	/*
 	 * Intermediate values are in Hz.

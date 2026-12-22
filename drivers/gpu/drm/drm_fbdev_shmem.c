@@ -176,7 +176,7 @@ int drm_fbdev_shmem_driver_fbdev_probe(struct drm_fb_helper *fb_helper,
 	info->flags |= FBINFO_VIRTFB; /* system memory */
 	if (!shmem->map_wc)
 		info->flags |= FBINFO_READS_FAST; /* signal caching */
-	info->screen_size = sizes->surface_height * fb->pitches[0];
+	info->screen_size = (unsigned long)sizes->surface_height * fb->pitches[0];
 	info->screen_buffer = map.vaddr;
 	info->fix.smem_len = info->screen_size;
 

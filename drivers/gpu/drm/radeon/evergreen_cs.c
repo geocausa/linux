@@ -273,7 +273,7 @@ static int evergreen_surface_check_2d(struct radeon_cs_parser *p,
 	mtile_pr = surf->nbx / palign;
 	mtile_ps = (mtile_pr * surf->nby) / halign;
 	surf->layer_size = mtile_ps * mtileb * slice_pt;
-	surf->base_align = (palign / 8) * (halign / 8) * tileb;
+	surf->base_align = (unsigned long)(palign / 8) * (halign / 8) * tileb;
 	surf->palign = palign;
 	surf->halign = halign;
 
@@ -848,9 +848,9 @@ static int evergreen_cs_track_validate_texture(struct radeon_cs_parser *p,
 		return -EINVAL;
 	}
 	if (dim == SQ_TEX_DIM_3D) {
-		toffset += surf.layer_size * depth;
+		toffset += (unsigned long)surf.layer_size * depth;
 	} else {
-		toffset += surf.layer_size * mslice;
+		toffset += (unsigned long)surf.layer_size * mslice;
 	}
 	if (toffset > radeon_bo_size(texture)) {
 		dev_warn(p->dev, "%s:%d texture bo too small (layer size %d, "
@@ -908,9 +908,9 @@ static int evergreen_cs_track_validate_texture(struct radeon_cs_parser *p,
 		}
 
 		if (dim == SQ_TEX_DIM_3D) {
-			moffset += surf.layer_size * d;
+			moffset += (unsigned long)surf.layer_size * d;
 		} else {
-			moffset += surf.layer_size * mslice;
+			moffset += (unsigned long)surf.layer_size * mslice;
 		}
 		if (moffset > radeon_bo_size(mipmap)) {
 			dev_warn(p->dev, "%s:%d mipmap [%d] bo too small (layer size %d, "

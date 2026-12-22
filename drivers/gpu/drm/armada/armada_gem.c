@@ -250,7 +250,7 @@ int armada_gem_dumb_create(struct drm_file *file, struct drm_device *dev,
 	int ret;
 
 	args->pitch = armada_pitch(args->width, args->bpp);
-	args->size = size = args->pitch * args->height;
+	args->size = size = (size_t)args->pitch * args->height;
 
 	dobj = armada_gem_alloc_private_object(dev, size);
 	if (dobj == NULL)
@@ -365,7 +365,7 @@ int armada_gem_pwrite_ioctl(struct drm_device *dev, void *data,
 
 	if (args->offset > dobj->obj.size ||
 	    args->size > dobj->obj.size - args->offset) {
-		DRM_ERROR("invalid size: object size %u\n", dobj->obj.size);
+		DRM_ERROR("invalid size: object size %zu\n", dobj->obj.size);
 		ret = -EINVAL;
 		goto unref;
 	}

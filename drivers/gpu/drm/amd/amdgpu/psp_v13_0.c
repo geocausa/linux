@@ -156,7 +156,7 @@ static void psp_v13_0_bootloader_print_status(struct psp_context *psp,
 {
 	struct amdgpu_device *adev = psp->adev;
 	u32 bl_status_reg;
-	char bl_status_msg[PSP13_BL_STATUS_SIZE];
+	char bl_status_msg[PSP13_BL_STATUS_SIZE] = {};
 	int i, at;
 
 	if (amdgpu_ip_version(adev, MP0_HWIP, 0) == IP_VERSION(13, 0, 6) ||
@@ -169,7 +169,7 @@ static void psp_v13_0_bootloader_print_status(struct psp_context *psp,
 				(SOC15_REG_OFFSET(MP0, 0, regMP0_SMN_C2PMSG_92)
 				 << 2) +
 				amdgpu_reg_get_smn_base64(adev, MP0_HWIP, i);
-			at += snprintf(bl_status_msg + at,
+			at += scnprintf(bl_status_msg + at,
 				       PSP13_BL_STATUS_SIZE - at,
 				       " status(%02i): 0x%08x", i,
 				       RREG32_PCIE_EXT(bl_status_reg));

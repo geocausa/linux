@@ -2429,7 +2429,7 @@ static void dsi_set_lp_rx_timeout(struct dsi_data *dsi, unsigned int ticks,
 	r = FLD_MOD(r, ticks, 12, 0);	/* LP_RX_COUNTER */
 	dsi_write_reg(dsi, DSI_TIMING2, r);
 
-	total_ticks = ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
+	total_ticks = (unsigned long)ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
 
 	DSSDBG("LP_RX_TO %lu ticks (%#x%s%s) = %lu ns\n",
 			total_ticks,
@@ -2456,7 +2456,7 @@ static void dsi_set_ta_timeout(struct dsi_data *dsi, unsigned int ticks,
 	r = FLD_MOD(r, ticks, 28, 16);	/* TA_TO_COUNTER */
 	dsi_write_reg(dsi, DSI_TIMING1, r);
 
-	total_ticks = ticks * (x16 ? 16 : 1) * (x8 ? 8 : 1);
+	total_ticks = (unsigned long)ticks * (x16 ? 16 : 1) * (x8 ? 8 : 1);
 
 	DSSDBG("TA_TO %lu ticks (%#x%s%s) = %lu ns\n",
 			total_ticks,
@@ -2483,7 +2483,7 @@ static void dsi_set_stop_state_counter(struct dsi_data *dsi, unsigned int ticks,
 	r = FLD_MOD(r, ticks, 12, 0);	/* STOP_STATE_COUNTER_IO */
 	dsi_write_reg(dsi, DSI_TIMING1, r);
 
-	total_ticks = ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
+	total_ticks = (unsigned long)ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
 
 	DSSDBG("STOP_STATE_COUNTER %lu ticks (%#x%s%s) = %lu ns\n",
 			total_ticks,
@@ -2510,7 +2510,7 @@ static void dsi_set_hs_tx_timeout(struct dsi_data *dsi, unsigned int ticks,
 	r = FLD_MOD(r, ticks, 28, 16);	/* HS_TX_TO_COUNTER */
 	dsi_write_reg(dsi, DSI_TIMING2, r);
 
-	total_ticks = ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
+	total_ticks = (unsigned long)ticks * (x16 ? 16 : 1) * (x4 ? 4 : 1);
 
 	DSSDBG("HS_TX_TO %lu ticks (%#x%s%s) = %lu ns\n",
 			total_ticks,

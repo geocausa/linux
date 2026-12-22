@@ -3993,7 +3993,7 @@ static int si_populate_smc_voltage_tables(struct radeon_device *rdev,
 	struct rv7xx_power_info *pi = rv770_get_pi(rdev);
 	struct evergreen_power_info *eg_pi = evergreen_get_pi(rdev);
 	struct si_power_info *si_pi = si_get_pi(rdev);
-	u8 i;
+	unsigned int i;
 
 	if (si_pi->voltage_control_svi2) {
 		si_write_smc_soft_register(rdev, SI_SMC_SOFT_REGISTER_svi_rework_gpio_id_svc,

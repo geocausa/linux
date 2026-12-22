@@ -1298,9 +1298,9 @@ static void vop2_plane_atomic_update(struct drm_plane *plane,
 	if (afbc_en)
 		offset = 0;
 	else if (pstate->rotation & DRM_MODE_REFLECT_Y)
-		offset += ((src->y2 >> 16) - 1) * fb->pitches[0];
+		offset += (unsigned long)((src->y2 >> 16) - 1) * fb->pitches[0];
 	else
-		offset += (src->y1 >> 16) * fb->pitches[0];
+		offset += (unsigned long)(src->y1 >> 16) * fb->pitches[0];
 
 	rk_obj = to_rockchip_obj(fb->obj[0]);
 

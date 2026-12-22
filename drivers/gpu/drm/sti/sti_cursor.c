@@ -235,7 +235,7 @@ static int sti_cursor_atomic_check(struct drm_plane *drm_plane,
 			dma_free_wc(cursor->dev, cursor->pixmap.size,
 				    cursor->pixmap.base, cursor->pixmap.paddr);
 
-		cursor->pixmap.size = cursor->width * cursor->height;
+		cursor->pixmap.size = (size_t)cursor->width * cursor->height;
 
 		cursor->pixmap.base = dma_alloc_wc(cursor->dev,
 						   cursor->pixmap.size,

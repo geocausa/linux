@@ -218,7 +218,7 @@ static ssize_t ps8640_aux_transfer_msg(struct drm_dp_aux *aux,
 		     ~(DP_AUX_I2C_MOT | DP_AUX_I2C_WRITE_STATUS_UPDATE);
 	u8 *buf = msg->buffer;
 	u8 addr_len[PAGE0_SWAUX_LENGTH + 1 - PAGE0_SWAUX_ADDR_7_0];
-	u8 i;
+	size_t i;
 	bool is_native_aux = false;
 
 	if (len > DP_AUX_MAX_PAYLOAD_BYTES)
