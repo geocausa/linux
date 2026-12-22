@@ -424,7 +424,8 @@ static void read_shdrs(FILE *fp)
 		struct section *sec = &secs[i];
 
 		if (fread(&shdr, sizeof(shdr), 1, fp) != 1)
-			die("Cannot read ELF section headers %d/%ld: %s\n", i, shnum, strerror(errno));
+			die("Cannot read ELF section headers %d/%lu: %s\n",
+				i, shnum, strerror(errno));
 
 		sec->shdr.sh_name      = elf_word_to_cpu(shdr.sh_name);
 		sec->shdr.sh_type      = elf_word_to_cpu(shdr.sh_type);
@@ -799,7 +800,7 @@ static int do_reloc64(struct section *sec, Elf_Rel *rel, ElfW(Sym) *sym,
 		break;
 
 	default:
-		die("Unsupported relocation type: %s (%d)\n", rel_type(r_type), r_type);
+		die("Unsupported relocation type: %s (%u)\n", rel_type(r_type), r_type);
 		break;
 	}
 
@@ -844,7 +845,7 @@ static int do_reloc32(struct section *sec, Elf_Rel *rel, Elf_Sym *sym,
 		break;
 
 	default:
-		die("Unsupported relocation type: %s (%d)\n", rel_type(r_type), r_type);
+		die("Unsupported relocation type: %s (%u)\n", rel_type(r_type), r_type);
 		break;
 	}
 
@@ -911,7 +912,7 @@ static int do_reloc_real(struct section *sec, Elf_Rel *rel, Elf_Sym *sym, const 
 		break;
 
 	default:
-		die("Unsupported relocation type: %s (%d)\n", rel_type(r_type), r_type);
+		die("Unsupported relocation type: %s (%u)\n", rel_type(r_type), r_type);
 		break;
 	}
 

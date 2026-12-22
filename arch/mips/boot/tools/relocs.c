@@ -268,7 +268,7 @@ static void read_shdrs(FILE *fp)
 		die("Unable to allocate %d section headers\n", ehdr.e_shnum);
 
 	if (fseek(fp, ehdr.e_shoff, SEEK_SET) < 0)
-		die("Seek to %d failed: %s\n", ehdr.e_shoff, strerror(errno));
+		die("Seek to %llu failed: %s\n", (unsigned long long)ehdr.e_shoff, strerror(errno));
 
 	for (i = 0; i < ehdr.e_shnum; i++) {
 		struct section *sec = &secs[i];
@@ -304,12 +304,12 @@ static void read_strtabs(FILE *fp)
 
 		sec->strtab = malloc(sec->shdr.sh_size);
 		if (!sec->strtab)
-			die("malloc of %d bytes for strtab failed\n",
-			    sec->shdr.sh_size);
+			die("malloc of %llu bytes for strtab failed\n",
+			    (unsigned long long)sec->shdr.sh_size);
 
 		if (fseek(fp, sec->shdr.sh_offset, SEEK_SET) < 0)
-			die("Seek to %d failed: %s\n",
-			    sec->shdr.sh_offset, strerror(errno));
+			die("Seek to %llu failed: %s\n",
+			    (unsigned long long)sec->shdr.sh_offset, strerror(errno));
 
 		if (fread(sec->strtab, 1, sec->shdr.sh_size, fp) !=
 		    sec->shdr.sh_size)
@@ -328,12 +328,12 @@ static void read_symtabs(FILE *fp)
 
 		sec->symtab = malloc(sec->shdr.sh_size);
 		if (!sec->symtab)
-			die("malloc of %d bytes for symtab failed\n",
-			    sec->shdr.sh_size);
+			die("malloc of %llu bytes for symtab failed\n",
+			    (unsigned long long)sec->shdr.sh_size);
 
 		if (fseek(fp, sec->shdr.sh_offset, SEEK_SET) < 0)
-			die("Seek to %d failed: %s\n",
-			    sec->shdr.sh_offset, strerror(errno));
+			die("Seek to %llu failed: %s\n",
+			    (unsigned long long)sec->shdr.sh_offset, strerror(errno));
 
 		if (fread(sec->symtab, 1, sec->shdr.sh_size, fp) !=
 		    sec->shdr.sh_size)
@@ -372,12 +372,12 @@ static void read_relocs(FILE *fp)
 
 		sec->reltab = malloc(sec->shdr.sh_size);
 		if (!sec->reltab)
-			die("malloc of %d bytes for relocs failed\n",
-			    sec->shdr.sh_size);
+			die("malloc of %llu bytes for relocs failed\n",
+			    (unsigned long long)sec->shdr.sh_size);
 
 		if (fseek(fp, sec->shdr.sh_offset, SEEK_SET) < 0)
-			die("Seek to %d failed: %s\n",
-			    sec->shdr.sh_offset, strerror(errno));
+			die("Seek to %llu failed: %s\n",
+			    (unsigned long long)sec->shdr.sh_offset, strerror(errno));
 
 		if (fread(sec->reltab, 1, sec->shdr.sh_size, fp) !=
 		    sec->shdr.sh_size)
@@ -417,7 +417,7 @@ static void remove_relocs(FILE *fp)
 			continue;
 
 		if (fseek(fp, sec->shdr_offset, SEEK_SET) < 0)
-			die("Seek to %d failed: %s\n",
+			die("Seek to %ld failed: %s\n",
 			    sec->shdr_offset, strerror(errno));
 
 		if (fread(&shdr, sizeof(shdr), 1, fp) != 1)
@@ -431,7 +431,7 @@ static void remove_relocs(FILE *fp)
 		shdr.sh_size = 0;
 
 		if (fseek(fp, sec->shdr_offset, SEEK_SET) < 0)
-			die("Seek to %d failed: %s\n",
+			die("Seek to %ld failed: %s\n",
 			    sec->shdr_offset, strerror(errno));
 
 		if (fwrite(&shdr, sizeof(shdr), 1, fp) != 1)
@@ -547,7 +547,7 @@ static int do_reloc(struct section *sec, Elf_Rel *rel, Elf_Sym *sym,
 		break;
 
 	default:
-		die("Unsupported relocation type: %s (%d)\n",
+		die("Unsupported relocation type: %s (%u)\n",
 		    rel_type(r_type), r_type);
 		break;
 	}
@@ -612,8 +612,8 @@ static void emit_relocs(int as_text, int as_bin, FILE *outf)
 		* vmlinux kernel image.
 		*/
 		if (fseek(outf, sec_reloc->shdr.sh_offset, SEEK_SET) < 0) {
-			die("Seek to %d failed: %s\n",
-				sec_reloc->shdr.sh_offset, strerror(errno));
+			die("Seek to %llu failed: %s\n",
+				(unsigned long long)sec_reloc->shdr.sh_offset, strerror(errno));
 		}
 	}
 
