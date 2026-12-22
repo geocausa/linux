@@ -95,7 +95,7 @@ static inline int check_eraseblock(int ebnum, unsigned char *buf)
 
 	if (pgcnt) {
 		addr = (loff_t)(ebnum + 1) * mtd->erasesize - pgcnt * pgsize;
-		len = pgcnt * pgsize;
+		len = (size_t)pgcnt * pgsize;
 	}
 
 retry:
@@ -149,7 +149,7 @@ static inline int write_pattern(int ebnum, void *buf)
 
 	if (pgcnt) {
 		addr = (loff_t)(ebnum + 1) * mtd->erasesize - pgcnt * pgsize;
-		len = pgcnt * pgsize;
+		len = (size_t)pgcnt * pgsize;
 	}
 	err = mtd_write(mtd, addr, len, &written, buf);
 	if (err) {
@@ -376,7 +376,7 @@ static void report_corrupt(unsigned char *read, unsigned char *written)
 	size_t check_len = mtd->erasesize;
 
 	if (pgcnt)
-		check_len = pgcnt * pgsize;
+		check_len = (size_t)pgcnt * pgsize;
 
 	bytes = bits = pages = 0;
 	for (i = 0; i < check_len; i += pgsize)

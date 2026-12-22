@@ -169,7 +169,7 @@ static irqreturn_t idma64_irq(int irq, void *dev)
 	u32 status = dma_readl(idma64, STATUS_INT);
 	u32 status_xfer;
 	u32 status_err;
-	unsigned short i;
+	unsigned int i;
 
 	/* Since IRQ may be shared, check if DMA controller is powered on */
 	if (status == GENMASK(31, 0))
@@ -611,7 +611,7 @@ static int idma64_probe(struct idma64_chip *chip)
 static void idma64_remove(struct idma64_chip *chip)
 {
 	struct idma64 *idma64 = chip->idma64;
-	unsigned short i;
+	unsigned int i;
 
 	dma_async_device_unregister(&idma64->dma);
 

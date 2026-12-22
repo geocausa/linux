@@ -783,7 +783,7 @@ static struct mtd_info *cfi_amdstd_setup(struct mtd_info *mtd)
 {
 	struct map_info *map = mtd->priv;
 	struct cfi_private *cfi = map->fldrv_priv;
-	unsigned long devsize = (1<<cfi->cfiq->DevSize) * cfi->interleave;
+	unsigned long devsize = (1UL << cfi->cfiq->DevSize) * cfi->interleave;
 	unsigned long offset = 0;
 	int i,j;
 
@@ -800,7 +800,8 @@ static struct mtd_info *cfi_amdstd_setup(struct mtd_info *mtd)
 
 	for (i=0; i<cfi->cfiq->NumEraseRegions; i++) {
 		unsigned long ernum, ersize;
-		ersize = ((cfi->cfiq->EraseRegionInfo[i] >> 8) & ~0xff) * cfi->interleave;
+		ersize = (unsigned long)((cfi->cfiq->EraseRegionInfo[i] >> 8) & ~0xff) *
+			cfi->interleave;
 		ernum = (cfi->cfiq->EraseRegionInfo[i] & 0xffff) + 1;
 
 		if (mtd->erasesize < ersize) {
@@ -2870,7 +2871,7 @@ static int __maybe_unused cfi_ppb_unlock(struct mtd_info *mtd, loff_t ofs,
 		offset += size;
 		length -= size;
 
-		if (offset == regions[i].offset + size * regions[i].numblocks)
+		if (offset == regions[i].offset + (unsigned long long)size * regions[i].numblocks)
 			i++;
 
 		if (adr >> cfi->chipshift) {

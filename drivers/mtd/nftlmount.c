@@ -50,7 +50,7 @@ static int find_boot_record(struct NFTLrecord *nftl)
 
 		/* Check for ANAND header first. Then can whinge if it's found but later
 		   checks fail */
-		ret = mtd_read(mtd, block * nftl->EraseSize, SECTORSIZE,
+		ret = mtd_read(mtd, (loff_t)block * nftl->EraseSize, SECTORSIZE,
 			       &retlen, buf);
 		/* We ignore ret in case the ECC of the MediaHeader is invalid
 		   (which is apparently acceptable) */
@@ -176,7 +176,7 @@ device is already correct.
 			return -1;
 		}
 
-		nftl->mbd.size  = nftl->numvunits * (nftl->EraseSize / SECTORSIZE);
+		nftl->mbd.size  = (unsigned long)nftl->numvunits * (nftl->EraseSize / SECTORSIZE);
 
 		/* If we're not using the last sectors in the device for some reason,
 		   reduce nb_blocks accordingly so we forget they're there */
@@ -233,7 +233,7 @@ The new DiskOnChip driver already scanned the bad block table.  Just query it.
 				nftl->ReplUnitTable[i] = BLOCK_RESERVED;
 #endif
 			if (mtd_block_isbad(nftl->mbd.mtd,
-					    i * nftl->EraseSize))
+					    (loff_t)i * nftl->EraseSize))
 				nftl->ReplUnitTable[i] = BLOCK_RESERVED;
 		}
 

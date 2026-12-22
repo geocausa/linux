@@ -455,7 +455,7 @@ static enum dma_status ls1x_dma_tx_status(struct dma_chan *dchan,
 
 			/* count the residues */
 			list_for_each_entry_from(lli, &desc->lli_list, node)
-				bytes += lli->hw[LS1X_DMADESC_LENGTH] *
+				bytes += (unsigned long)lli->hw[LS1X_DMADESC_LENGTH] *
 					 chan->bus_width;
 		}
 	}

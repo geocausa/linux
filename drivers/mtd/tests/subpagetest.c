@@ -84,12 +84,12 @@ static int write_eraseblock2(int ebnum)
 	for (k = 1; k < 33; ++k) {
 		if (addr + (subpgsize * k) > (loff_t)(ebnum + 1) * mtd->erasesize)
 			break;
-		prandom_bytes_state(&rnd_state, writebuf, subpgsize * k);
-		err = mtd_write(mtd, addr, subpgsize * k, &written, writebuf);
-		if (unlikely(err || written != subpgsize * k)) {
+		prandom_bytes_state(&rnd_state, writebuf, (size_t)subpgsize * k);
+		err = mtd_write(mtd, addr, (size_t)subpgsize * k, &written, writebuf);
+		if (unlikely(err || written != (unsigned long)subpgsize * k)) {
 			pr_err("error: write failed at %#llx\n",
 			       (long long)addr);
-			if (written != subpgsize * k) {
+			if (written != (unsigned long)subpgsize * k) {
 				pr_err("  write size: %#x\n",
 				       subpgsize * k);
 				pr_err("  written: %#08zx\n",
@@ -97,7 +97,7 @@ static int write_eraseblock2(int ebnum)
 			}
 			return err ? err : -1;
 		}
-		addr += subpgsize * k;
+		addr += (long long)subpgsize * k;
 	}
 
 	return err;
@@ -184,11 +184,11 @@ static int verify_eraseblock2(int ebnum)
 	for (k = 1; k < 33; ++k) {
 		if (addr + (subpgsize * k) > (loff_t)(ebnum + 1) * mtd->erasesize)
 			break;
-		prandom_bytes_state(&rnd_state, writebuf, subpgsize * k);
-		clear_data(readbuf, subpgsize * k);
-		err = mtd_read(mtd, addr, subpgsize * k, &read, readbuf);
-		if (unlikely(err || read != subpgsize * k)) {
-			if (mtd_is_bitflip(err) && read == subpgsize * k) {
+		prandom_bytes_state(&rnd_state, writebuf, (size_t)subpgsize * k);
+		clear_data(readbuf, (size_t)subpgsize * k);
+		err = mtd_read(mtd, addr, (size_t)subpgsize * k, &read, readbuf);
+		if (unlikely(err || read != (unsigned long)subpgsize * k)) {
+			if (mtd_is_bitflip(err) && read == (unsigned long)subpgsize * k) {
 				pr_info("ECC correction at %#llx\n",
 				       (long long)addr);
 				err = 0;
@@ -198,12 +198,12 @@ static int verify_eraseblock2(int ebnum)
 				return err ? err : -1;
 			}
 		}
-		if (unlikely(memcmp(readbuf, writebuf, subpgsize * k))) {
+		if (unlikely(memcmp(readbuf, writebuf, (size_t)subpgsize * k))) {
 			pr_err("error: verify failed at %#llx\n",
 			       (long long)addr);
 			errcnt += 1;
 		}
-		addr += subpgsize * k;
+		addr += (long long)subpgsize * k;
 	}
 
 	return err;

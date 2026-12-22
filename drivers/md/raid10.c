@@ -3096,7 +3096,7 @@ static void raid10_set_cluster_sync_high(struct r10conf *conf)
 		extra_chunk = 0;
 	else
 		extra_chunk = 1;
-	window_size = (chunks + extra_chunk) * conf->mddev->chunk_sectors;
+	window_size = (sector_t)(chunks + extra_chunk) * conf->mddev->chunk_sectors;
 
 	/*
 	 * At least use a 32M window to align with raid1's resync window

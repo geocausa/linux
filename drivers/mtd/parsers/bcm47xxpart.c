@@ -88,7 +88,8 @@ static int bcm47xxpart_parse(struct mtd_info *master,
 			     struct mtd_part_parser_data *data)
 {
 	struct mtd_partition *parts;
-	uint8_t i, curr_part = 0;
+	size_t i;
+	uint8_t curr_part = 0;
 	uint32_t *buf;
 	size_t bytes_read;
 	uint32_t offset;

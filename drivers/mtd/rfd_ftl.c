@@ -95,7 +95,7 @@ static int build_block_map(struct partition *part, int block_no)
 	struct block *block = &part->blocks[block_no];
 	int i;
 
-	block->offset = part->block_size * block_no;
+	block->offset = (unsigned long)part->block_size * block_no;
 
 	if (le16_to_cpu(part->header_cache[0]) != RFD_MAGIC) {
 		block->state = BLOCK_UNUSED;
@@ -198,7 +198,7 @@ static int scan_header(struct partition *part)
 		part->sector_map[i] = -1;
 
 	for (i=0, blocks_found=0; i<part->total_blocks; i++) {
-		rc = mtd_read(part->mbd.mtd, i * part->block_size,
+		rc = mtd_read(part->mbd.mtd, (loff_t)i * part->block_size,
 			      part->header_size, &retlen,
 			      (u_char *)part->header_cache);
 

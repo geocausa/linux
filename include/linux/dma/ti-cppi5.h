@@ -9,6 +9,7 @@
 #define __TI_CPPI5_H__
 
 #include <linux/bitops.h>
+#include <linux/overflow.h>
 #include <linux/printk.h>
 #include <linux/bug.h>
 
@@ -962,8 +963,8 @@ static inline size_t cppi5_trdesc_calc_size(u32 tr_count, u32 tr_size)
 	 * tr_count x tr_size : Transfer Request Records +
 	 * tr_count x sizeof(struct cppi5_tr_resp_t) : Transfer Response Records
 	 */
-	return tr_size * (tr_count + 1) +
-		sizeof(struct cppi5_tr_resp_t) * tr_count;
+	return size_add(size_mul(tr_size, size_add(tr_count, 1)),
+			size_mul(sizeof(struct cppi5_tr_resp_t), tr_count));
 }
 
 /**

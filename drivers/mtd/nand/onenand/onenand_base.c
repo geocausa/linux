@@ -2250,7 +2250,7 @@ static int onenand_multiblock_erase(struct mtd_info *mtd,
 		eb_count++;
 
 		/* verify */
-		verify_instr.len = eb_count * block_size;
+		verify_instr.len = (uint64_t)eb_count * block_size;
 		if (onenand_multiblock_erase_verify(mtd, &verify_instr)) {
 			instr->fail_addr = verify_instr.fail_addr;
 			return -EIO;
@@ -2283,7 +2283,7 @@ static int onenand_block_by_block_erase(struct mtd_info *mtd,
 
 	if (region) {
 		/* region is set for Flex-OneNAND */
-		region_end = region->offset + region->erasesize * region->numblocks;
+		region_end = region->offset + (unsigned long)region->erasesize * region->numblocks;
 	}
 
 	/* Loop through the blocks */
@@ -2320,7 +2320,8 @@ static int onenand_block_by_block_erase(struct mtd_info *mtd,
 			region++;
 
 			block_size = region->erasesize;
-			region_end = region->offset + region->erasesize * region->numblocks;
+			region_end = region->offset + (unsigned long)region->erasesize *
+				region->numblocks;
 
 			if (len & (block_size - 1)) {
 				/* FIXME: This should be handled at MTD partitioning level. */

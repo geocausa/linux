@@ -643,7 +643,7 @@ static int add_dataflash_otp(struct spi_device *spi, char *name, int nr_pages,
 
 	device = &priv->mtd;
 	device->name = (pdata && pdata->name) ? pdata->name : priv->name;
-	device->size = nr_pages * pagesize;
+	device->size = (uint64_t)nr_pages * pagesize;
 	device->erasesize = pagesize;
 	device->writesize = pagesize;
 	device->type = MTD_DATAFLASH;

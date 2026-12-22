@@ -620,7 +620,7 @@ static struct mtd_info *cfi_intelext_setup(struct mtd_info *mtd)
 	struct cfi_private *cfi = map->fldrv_priv;
 	unsigned long offset = 0;
 	int i,j;
-	unsigned long devsize = (1<<cfi->cfiq->DevSize) * cfi->interleave;
+	unsigned long devsize = (1UL << cfi->cfiq->DevSize) * cfi->interleave;
 
 	//printk(KERN_DEBUG "number of CFI chips: %d\n", cfi->numchips);
 
@@ -634,7 +634,8 @@ static struct mtd_info *cfi_intelext_setup(struct mtd_info *mtd)
 
 	for (i=0; i<cfi->cfiq->NumEraseRegions; i++) {
 		unsigned long ernum, ersize;
-		ersize = ((cfi->cfiq->EraseRegionInfo[i] >> 8) & ~0xff) * cfi->interleave;
+		ersize = (unsigned long)((cfi->cfiq->EraseRegionInfo[i] >> 8) & ~0xff) *
+			cfi->interleave;
 		ernum = (cfi->cfiq->EraseRegionInfo[i] & 0xffff) + 1;
 
 		if (mtd->erasesize < ersize) {

@@ -740,7 +740,7 @@ static unsigned long bch_mca_count(struct shrinker *shrink,
 	if (c->btree_cache_alloc_lock)
 		return 0;
 
-	return mca_can_free(c) * c->btree_pages;
+	return (unsigned long)mca_can_free(c) * c->btree_pages;
 }
 
 void bch_btree_cache_free(struct cache_set *c)

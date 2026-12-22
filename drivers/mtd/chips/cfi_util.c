@@ -424,7 +424,7 @@ int cfi_varsize_frob(struct mtd_info *mtd, varsize_frob_t frob,
 		ofs += size;
 		len -= size;
 
-		if (ofs == regions[i].offset + size * regions[i].numblocks)
+		if (ofs == regions[i].offset + (unsigned long long)size * regions[i].numblocks)
 			i++;
 
 		if (adr >> cfi->chipshift) {

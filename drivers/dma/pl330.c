@@ -1362,7 +1362,7 @@ static inline int _loop(struct pl330_dmac *pl330, unsigned dry_run, u8 buf[],
 		off += _emit_LPEND(dry_run, &buf[off], &lpend);
 	}
 
-	*bursts = lcnt1 * cyc;
+	*bursts = (unsigned long)lcnt1 * cyc;
 	if (lcnt0)
 		*bursts *= lcnt0;
 
@@ -1921,7 +1921,7 @@ static int dmac_alloc_resources(struct pl330_dmac *pl330)
 	 * A channel's buffer offset is (Channel_Id * MCODE_BUFF_PERCHAN)
 	 */
 	pl330->mcode_cpu = dma_alloc_attrs(pl330->ddma.dev,
-				chans * pl330->mcbufsz,
+				(size_t)chans * pl330->mcbufsz,
 				&pl330->mcode_bus, GFP_KERNEL,
 				DMA_ATTR_PRIVILEGED);
 	if (!pl330->mcode_cpu) {
@@ -1935,7 +1935,7 @@ static int dmac_alloc_resources(struct pl330_dmac *pl330)
 		dev_err(pl330->ddma.dev, "%s:%d Can't to create channels for DMAC!\n",
 			__func__, __LINE__);
 		dma_free_attrs(pl330->ddma.dev,
-				chans * pl330->mcbufsz,
+				(size_t)chans * pl330->mcbufsz,
 				pl330->mcode_cpu, pl330->mcode_bus,
 				DMA_ATTR_PRIVILEGED);
 		return ret;
@@ -2017,7 +2017,7 @@ static void pl330_del(struct pl330_dmac *pl330)
 	dmac_free_threads(pl330);
 
 	dma_free_attrs(pl330->ddma.dev,
-		pl330->pcfg.num_chan * pl330->mcbufsz, pl330->mcode_cpu,
+		(size_t)pl330->pcfg.num_chan * pl330->mcbufsz, pl330->mcode_cpu,
 		pl330->mcode_bus, DMA_ATTR_PRIVILEGED);
 }
 

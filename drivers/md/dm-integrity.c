@@ -3220,7 +3220,8 @@ oom:
 		DMCRIT("out of memory for recalculate buffer - recalculation disabled");
 		goto free_ret;
 	}
-	recalc_tags_size = (recalc_sectors >> ic->sb->log2_sectors_per_block) * ic->tag_size;
+	recalc_tags_size = (size_t)(recalc_sectors >> ic->sb->log2_sectors_per_block) *
+		ic->tag_size;
 	if (ic->internal_hash_digestsize > ic->tag_size)
 		recalc_tags_size += ic->internal_hash_digestsize - ic->tag_size;
 	recalc_tags = kvmalloc(recalc_tags_size, GFP_NOIO);
@@ -3385,7 +3386,8 @@ oom:
 		goto free_ret;
 	}
 
-	recalc_tags_size = (recalc_sectors >> ic->sb->log2_sectors_per_block) * ic->tuple_size;
+	recalc_tags_size = (size_t)(recalc_sectors >> ic->sb->log2_sectors_per_block) *
+			ic->tuple_size;
 	if (ic->internal_hash_digestsize > ic->tuple_size)
 		recalc_tags_size += ic->internal_hash_digestsize - ic->tuple_size;
 	recalc_tags = kmalloc(recalc_tags_size, GFP_NOIO | __GFP_NOWARN);

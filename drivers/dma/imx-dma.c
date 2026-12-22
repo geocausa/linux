@@ -962,7 +962,7 @@ static struct dma_async_tx_descriptor *imxdma_prep_dma_interleaved(
 	desc->x = xt->sgl[0].size;
 	desc->y = xt->numf;
 	desc->w = xt->sgl[0].icg + desc->x;
-	desc->len = desc->x * desc->y;
+	desc->len = (size_t)desc->x * desc->y;
 	desc->direction = DMA_MEM_TO_MEM;
 	desc->config_port = IMX_DMA_MEMSIZE_32;
 	desc->config_mem = IMX_DMA_MEMSIZE_32;
