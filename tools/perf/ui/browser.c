@@ -284,6 +284,7 @@ void ui_browser__show_title(struct ui_browser *browser, const char *title)
 int ui_browser__show(struct ui_browser *browser, const char *title,
 		     const char *helpline, ...)
 {
+	char *new_title;
 	int err;
 	va_list ap;
 
@@ -293,10 +294,16 @@ int ui_browser__show(struct ui_browser *browser, const char *title,
 	browser->refresh_dimensions(browser);
 
 	mutex_lock(&ui__lock);
-	__ui_browser__show_title(browser, title);
+	/* Resize can pass browser->title back to us. */
+	new_title = strdup(title);
+	if (!new_title) {
+		mutex_unlock(&ui__lock);
+		return -1;
+	}
+	__ui_browser__show_title(browser, new_title);
 
 	free(browser->title);
-	browser->title = strdup(title);
+	browser->title = new_title;
 	zfree(&browser->helpline);
 
 	va_start(ap, helpline);
