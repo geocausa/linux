@@ -5070,7 +5070,7 @@ oldQFSInfoRetry:
 			response_data = (FILE_SYSTEM_ALLOC_INFO *)
 				(((char *) &pSMBr->hdr.Protocol) + data_offset);
 			FSData->f_bsize =
-				le16_to_cpu(response_data->BytesPerSector) *
+				(long)le16_to_cpu(response_data->BytesPerSector) *
 				le32_to_cpu(response_data->
 					SectorsPerAllocationUnit);
 			/*
@@ -5160,7 +5160,7 @@ QFSInfoRetry:
 			     *) (((char *) &pSMBr->hdr.Protocol) +
 				 data_offset);
 			FSData->f_bsize =
-			    le32_to_cpu(response_data->BytesPerSector) *
+			    (long)le32_to_cpu(response_data->BytesPerSector) *
 			    le32_to_cpu(response_data->
 					SectorsPerAllocationUnit);
 			/*

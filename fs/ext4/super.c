@@ -3545,7 +3545,7 @@ static loff_t ext4_max_bitmap_size(int bits, int has_huge_files)
 
 	/* Compute how many blocks we can address by block tree */
 	res += ppb;
-	res += ppb * ppb;
+	res += (long)ppb * ppb;
 	res += ((loff_t)ppb) * ppb * ppb;
 	/* Compute how many metadata blocks are needed */
 	meta_blocks = 1;
@@ -3562,13 +3562,13 @@ static loff_t ext4_max_bitmap_size(int bits, int has_huge_files)
 	meta_blocks = 1;
 	upper_limit -= ppb;
 	/* double indirect blocks */
-	if (upper_limit < ppb * ppb) {
+	if (upper_limit < (long)ppb * ppb) {
 		meta_blocks += 1 + DIV_ROUND_UP_ULL(upper_limit, ppb);
 		res -= meta_blocks;
 		goto check_lfs;
 	}
 	meta_blocks += 1 + ppb;
-	upper_limit -= ppb * ppb;
+	upper_limit -= (long)ppb * ppb;
 	/* tripple indirect blocks for the rest */
 	meta_blocks += 1 + DIV_ROUND_UP_ULL(upper_limit, ppb) +
 		DIV_ROUND_UP_ULL(upper_limit, ppb*ppb);

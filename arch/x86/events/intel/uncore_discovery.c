@@ -282,7 +282,7 @@ static int __parse_discovery_table(struct uncore_discovery_domain *domain,
 		return -EINVAL;
 	}
 
-	size = (1 + global.max_units) * global.stride * 8;
+	size = (unsigned long)(1 + global.max_units) * global.stride * 8;
 	io_addr = ioremap(addr, size);
 	if (!io_addr)
 		return -ENOMEM;

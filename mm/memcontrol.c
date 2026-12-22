@@ -468,7 +468,8 @@ static u8 mem_cgroup_stats_index[MEMCG_NR_STAT] __read_mostly;
 
 static void init_memcg_stats(void)
 {
-	u8 i, j = 0;
+	size_t i;
+	u8 j = 0;
 
 	BUILD_BUG_ON(MEMCG_NR_STAT >= U8_MAX);
 
@@ -649,7 +650,7 @@ static u8 mem_cgroup_events_index[NR_VM_EVENT_ITEMS] __read_mostly;
 
 static void init_memcg_events(void)
 {
-	u8 i;
+	size_t i;
 
 	BUILD_BUG_ON(NR_VM_EVENT_ITEMS >= U8_MAX);
 

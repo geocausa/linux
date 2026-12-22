@@ -35,7 +35,7 @@ static struct page *pcpu_chunk_page(struct pcpu_chunk *chunk,
 static struct page **pcpu_get_pages(gfp_t gfp)
 {
 	static struct page **pages;
-	size_t pages_size = pcpu_nr_units * pcpu_unit_pages * sizeof(pages[0]);
+	size_t pages_size = (size_t)pcpu_nr_units * pcpu_unit_pages * sizeof(pages[0]);
 
 	lockdep_assert_held(&pcpu_alloc_mutex);
 

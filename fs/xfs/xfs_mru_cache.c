@@ -136,7 +136,7 @@ _xfs_mru_cache_migrate(
 		return 0;
 
 	/* While time zero is older than the time spanned by all the lists. */
-	while (mru->time_zero <= now - mru->grp_count * mru->grp_time) {
+	while (mru->time_zero <= now - (unsigned long)mru->grp_count * mru->grp_time) {
 
 		/*
 		 * If the LRU list isn't empty, migrate its elements to the tail
@@ -171,7 +171,7 @@ _xfs_mru_cache_migrate(
 		lru_list = mru->lists + ((mru->lru_grp + grp) % mru->grp_count);
 		if (!list_empty(lru_list))
 			return mru->time_zero +
-			       (mru->grp_count + grp) * mru->grp_time;
+			       (unsigned long)(mru->grp_count + grp) * mru->grp_time;
 	}
 
 	/* All the lists must be empty. */
@@ -385,7 +385,7 @@ xfs_mru_cache_flush(
 		spin_lock(&mru->lock);
 	}
 
-	_xfs_mru_cache_migrate(mru, jiffies + mru->grp_count * mru->grp_time);
+	_xfs_mru_cache_migrate(mru, jiffies + (unsigned long)mru->grp_count * mru->grp_time);
 	_xfs_mru_cache_clear_reap_list(mru);
 
 	spin_unlock(&mru->lock);

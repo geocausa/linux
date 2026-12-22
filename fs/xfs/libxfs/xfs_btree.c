@@ -1115,7 +1115,7 @@ xfs_btree_readahead_ptr(
 	if (xfs_btree_ptr_to_daddr(cur, ptr, &daddr))
 		return;
 	xfs_buf_readahead(xfs_btree_buftarg(cur), daddr,
-			xfs_btree_bbsize(cur) * count,
+			(size_t)xfs_btree_bbsize(cur) * count,
 			cur->bc_ops->buf_ops);
 }
 

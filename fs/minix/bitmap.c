@@ -84,7 +84,7 @@ int minix_new_block(struct inode * inode)
 			minix_set_bit(j, bh->b_data);
 			spin_unlock(&bitmap_lock);
 			mark_buffer_dirty(bh);
-			j += i * bits_per_zone + sbi->s_firstdatazone-1;
+			j += (unsigned long)i * bits_per_zone + sbi->s_firstdatazone-1;
 			if (j < sbi->s_firstdatazone || j >= sbi->s_nzones)
 				break;
 			return j;
@@ -253,7 +253,7 @@ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
 	}
 	spin_unlock(&bitmap_lock);
 	mark_buffer_dirty(bh);
-	j += i * bits_per_zone;
+	j += (unsigned long)i * bits_per_zone;
 	if (!j || j > sbi->s_ninodes) {
 		iput(inode);
 		return ERR_PTR(-EFSCORRUPTED);

@@ -3295,7 +3295,7 @@ static void bfq_set_budget_timeout(struct bfq_data *bfqd,
 	bfqd->last_budget_start = blk_time_get();
 
 	bfqq->budget_timeout = jiffies +
-		bfqd->bfq_timeout * timeout_coeff;
+		(unsigned long)bfqd->bfq_timeout * timeout_coeff;
 }
 
 static void __bfq_set_in_service_queue(struct bfq_data *bfqd,

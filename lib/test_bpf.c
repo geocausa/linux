@@ -882,7 +882,7 @@ static int __bpf_fill_pattern(struct bpf_test *self, void *arg,
 	int i = 0;
 
 	/* Total number of iterations for the two pattern */
-	count = (dbits - 1) * (sbits - 1) * block1 * block1 * ARRAY_SIZE(sgn);
+	count = (unsigned long)(dbits - 1) * (sbits - 1) * block1 * block1 * ARRAY_SIZE(sgn);
 	count += (max(dbits, sbits) - 1) * block2 * block2 * ARRAY_SIZE(sgn);
 
 	/* Compute the maximum number of insns and allocate the buffer */

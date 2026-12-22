@@ -12083,7 +12083,7 @@ static inline long sibling_imbalance(struct lb_env *env,
 	}
 
 	/* Balance such that nr_running/ncores ratio are same on both groups */
-	imbalance = ncores_local * busiest->sum_nr_running;
+	imbalance = (long)ncores_local * busiest->sum_nr_running;
 	lsub_positive(&imbalance, ncores_busiest * local->sum_nr_running);
 	/* Normalize imbalance and do rounding on normalization */
 	imbalance = 2 * imbalance + ncores_local + ncores_busiest;

@@ -185,7 +185,7 @@ static unsigned long dir_block_index(unsigned int level,
 	for (i = 0; i < level; i++)
 		bidx += mul_u32_u32(dir_buckets(i, dir_level),
 				    bucket_blocks(i));
-	bidx += idx * bucket_blocks(level);
+	bidx += (unsigned long)idx * bucket_blocks(level);
 	return bidx;
 }
 

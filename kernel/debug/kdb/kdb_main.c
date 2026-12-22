@@ -1690,8 +1690,8 @@ static int kdb_md(int argc, const char **argv)
 			int s = num * (z-2);
 			kdb_printf(kdb_machreg_fmt0 "-" kdb_machreg_fmt0
 				   " zero suppressed\n",
-				addr, addr + bytesperword * s - 1);
-			addr += bytesperword * s;
+				addr, addr + (unsigned long)bytesperword * s - 1);
+			addr += (unsigned long)bytesperword * s;
 			repeat -= s;
 		}
 	}

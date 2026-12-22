@@ -809,7 +809,7 @@ xfs_growfs_rt_nrblocks(
 
 	step = (bmbno + 1) * mp->m_rtx_per_rbmblock * rextsize;
 	if (xfs_has_rtgroups(mp)) {
-		xfs_rfsblock_t	rgblocks = mp->m_sb.sb_rgextents * rextsize;
+		xfs_rfsblock_t	rgblocks = (xfs_rfsblock_t)mp->m_sb.sb_rgextents * rextsize;
 
 		step = min(rgblocks, step) + rgblocks * rtg_rgno(rtg);
 	}
@@ -1001,7 +1001,7 @@ xfs_growfs_rt_bmblock(
 	 * the incore size so that inode inactivation won't punch what it thinks
 	 * are "posteof" blocks.
 	 */
-	rbmip->i_disk_size = nmp->m_sb.sb_rbmblocks * nmp->m_sb.sb_blocksize;
+	rbmip->i_disk_size = (xfs_fsize_t)nmp->m_sb.sb_rbmblocks * nmp->m_sb.sb_blocksize;
 	i_size_write(VFS_I(rbmip), rbmip->i_disk_size);
 	xfs_trans_log_inode(args.tp, rbmip, XFS_ILOG_CORE);
 

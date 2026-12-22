@@ -716,7 +716,7 @@ xlog_recover_do_inode_buffer(
 		 * reads it next....
 		 */
 		xfs_dinode_calc_crc(mp,
-				xfs_buf_offset(bp, i * mp->m_sb.sb_inodesize));
+				xfs_buf_offset(bp, (size_t)i * mp->m_sb.sb_inodesize));
 
 	}
 

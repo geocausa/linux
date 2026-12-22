@@ -1151,7 +1151,7 @@ static int tomoyo_write_domain2(struct tomoyo_policy_namespace *ns,
 		{ "misc ", tomoyo_write_misc },
 		{ "task ", tomoyo_write_task },
 	};
-	u8 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(tomoyo_callback); i++) {
 		if (!tomoyo_str_starts(&param.data,

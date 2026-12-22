@@ -323,7 +323,7 @@ static uint find_free_dqentry(struct qtree_mem_dqinfo *info,
 	}
 	dquot->dq_off = ((loff_t)blk << info->dqi_blocksize_bits) +
 			sizeof(struct qt_disk_dqdbheader) +
-			i * info->dqi_entry_size;
+			(unsigned long long)i * info->dqi_entry_size;
 	kfree(buf);
 	return blk;
 out_buf:
@@ -649,7 +649,7 @@ static loff_t find_block_dqentry(struct qtree_mem_dqinfo *info,
 		goto out_buf;
 	} else {
 		ret = ((loff_t)blk << info->dqi_blocksize_bits) + sizeof(struct
-		  qt_disk_dqdbheader) + i * info->dqi_entry_size;
+		  qt_disk_dqdbheader) + (unsigned long long)i * info->dqi_entry_size;
 	}
 out_buf:
 	kfree(buf);

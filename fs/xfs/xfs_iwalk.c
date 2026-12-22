@@ -114,7 +114,7 @@ xfs_iwalk_ichunk_ra(
 		if (imask & ~irec->ir_free) {
 			xfs_buf_readahead(mp->m_ddev_targp,
 					xfs_agbno_to_daddr(pag, agbno),
-					igeo->blocks_per_cluster * mp->m_bsize,
+					(size_t)igeo->blocks_per_cluster * mp->m_bsize,
 					&xfs_inode_buf_ops);
 		}
 		agbno += igeo->blocks_per_cluster;

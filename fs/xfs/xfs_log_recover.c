@@ -316,7 +316,7 @@ xlog_find_verify_cycle(
 	uint		stop_on_cycle_no,
 	xfs_daddr_t	*new_blk)
 {
-	xfs_daddr_t	i, j;
+	xfs_daddr_t	i, j, end_blk;
 	uint		cycle;
 	char		*buffer;
 	xfs_daddr_t	bufblks;
@@ -329,6 +329,14 @@ xlog_find_verify_cycle(
 	 * try a smaller size.  We need to be able to read at least
 	 * a log sector, or we're out of luck.
 	 */
+	if (start_blk < 0 || nbblks < 0 ||
+	    check_add_overflow(start_blk, nbblks, &end_blk))
+		return -EFSCORRUPTED;
+	if (!nbblks) {
+		*new_blk = -1;
+		return 0;
+	}
+
 	bufblks = roundup_pow_of_two(nbblks);
 	while (bufblks > log->l_logBBsize)
 		bufblks >>= 1;
@@ -338,10 +346,10 @@ xlog_find_verify_cycle(
 			return -ENOMEM;
 	}
 
-	for (i = start_blk; i < start_blk + nbblks; i += bufblks) {
+	for (i = start_blk; i < end_blk; ) {
 		int	bcount;
 
-		bcount = min(bufblks, (start_blk + nbblks - i));
+		bcount = min(bufblks, end_blk - i);
 
 		error = xlog_bread(log, i, bcount, buffer, &buf);
 		if (error)
@@ -356,6 +364,7 @@ xlog_find_verify_cycle(
 
 			buf += BBSIZE;
 		}
+		i += bcount;
 	}
 
 	*new_blk = -1;

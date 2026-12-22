@@ -446,7 +446,8 @@ static int uni2char(const wchar_t uni,
 			MAP_SJIS2EUC(ch, cl, 0xF5, out[1], out[2], 0xF5);
 		} else if (IS_SJIS_IBM(out[0], out[1])) {
 			/* IBM extended characters */
-			unsigned char euc[3], i;
+			unsigned char euc[3];
+			int i;
 
 			n = sjisibm2euc(euc, out[0], out[1]);
 			if (boundlen < n)

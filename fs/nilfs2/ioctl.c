@@ -903,7 +903,7 @@ static int nilfs_ioctl_clean_segments(struct inode *inode, struct file *filp,
 		if (argv[n].v_nmembs >= UINT_MAX / argv[n].v_size)
 			goto out_free;
 
-		len = argv[n].v_size * argv[n].v_nmembs;
+		len = (size_t)argv[n].v_size * argv[n].v_nmembs;
 		if (len == 0) {
 			kbufs[n] = NULL;
 			continue;
@@ -1220,7 +1220,7 @@ static int nilfs_ioctl_set_suinfo(struct inode *inode, struct file *filp,
 	if (argv.v_nmembs >= UINT_MAX / argv.v_size)
 		goto out;
 
-	len = argv.v_size * argv.v_nmembs;
+	len = (size_t)argv.v_size * argv.v_nmembs;
 	if (!len) {
 		ret = 0;
 		goto out;

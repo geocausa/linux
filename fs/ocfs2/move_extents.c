@@ -507,7 +507,7 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
 	/*
 	 * movement is not gonna cross two groups.
 	 */
-	if ((le16_to_cpu(bg->bg_bits) - goal_bit) * osb->s_clustersize <
+	if ((unsigned long)(le16_to_cpu(bg->bg_bits) - goal_bit) * osb->s_clustersize <
 								range->me_len) {
 		ret = -EINVAL;
 		goto out;

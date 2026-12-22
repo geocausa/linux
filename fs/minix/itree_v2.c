@@ -22,7 +22,7 @@ static inline block_t *i_data(struct inode *inode)
 }
 
 #define DIRCOUNT 7
-#define INDIRCOUNT(sb) (1 << ((sb)->s_blocksize_bits - 2))
+#define INDIRCOUNT(sb) (1L << ((sb)->s_blocksize_bits - 2))
 
 static int block_to_path(struct inode * inode, long block, int offsets[DEPTH])
 {

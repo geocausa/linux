@@ -305,7 +305,7 @@ static void nilfs_skip_summary_info(struct the_nilfs *nilfs,
 
 		count -= rest_item_in_current_block;
 		bcnt = DIV_ROUND_UP(count, nitem_per_block);
-		*offset = bytes * (count - (bcnt - 1) * nitem_per_block);
+		*offset = bytes * (count - (unsigned long)(bcnt - 1) * nitem_per_block);
 
 		brelse(*pbh);
 		*pbh = __bread(nilfs->ns_bdev, blocknr + bcnt,
