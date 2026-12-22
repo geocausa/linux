@@ -355,7 +355,7 @@ static int adis16475_set_freq(struct adis16475 *st, const u32 freq)
 		 * lower than the IMU max sample rate.
 		 */
 		if (scaled_rate > max_sample_rate)
-			scaled_rate = max_sample_rate / st->clk_freq * st->clk_freq;
+			scaled_rate = (unsigned long)max_sample_rate / st->clk_freq * st->clk_freq;
 		else
 			scaled_rate = max_sample_rate / scaled_rate * scaled_rate;
 

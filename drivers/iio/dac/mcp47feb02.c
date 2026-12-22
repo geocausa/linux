@@ -544,7 +544,7 @@ static int mcp47feb02_suspend(struct device *dev)
 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
 	struct mcp47feb02_data *data = iio_priv(indio_dev);
 	int ret;
-	u8 ch;
+	unsigned int ch;
 
 	guard(mutex)(&data->lock);
 
@@ -570,7 +570,7 @@ static int mcp47feb02_resume(struct device *dev)
 {
 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
 	struct mcp47feb02_data *data = iio_priv(indio_dev);
-	u8 ch;
+	unsigned int ch;
 
 	guard(mutex)(&data->lock);
 

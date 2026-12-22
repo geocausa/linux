@@ -558,7 +558,8 @@ static irqreturn_t ads7138_event_handler(int irq, void *priv)
 	struct iio_dev *indio_dev = priv;
 	struct ads7138_data *data = iio_priv(indio_dev);
 	struct device *dev = &data->client->dev;
-	u8 i, events_high, events_low;
+	int i;
+	u8 events_high, events_low;
 	u64 code;
 	int ret;
 

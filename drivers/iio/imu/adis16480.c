@@ -357,7 +357,8 @@ static int adis16480_set_freq(struct iio_dev *indio_dev, int val, int val2)
 		 * lower than the IMU max sample rate.
 		 */
 		if (scaled_rate > st->chip_info->int_clk)
-			scaled_rate = st->chip_info->int_clk / st->clk_freq * st->clk_freq;
+			scaled_rate = (unsigned long)st->chip_info->int_clk /
+				st->clk_freq * st->clk_freq;
 		else
 			scaled_rate = st->chip_info->int_clk / scaled_rate * scaled_rate;
 

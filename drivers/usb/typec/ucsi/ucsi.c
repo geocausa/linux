@@ -951,10 +951,12 @@ static int ucsi_get_pd_message(struct ucsi_connector *con, u8 recipient,
 {
 	size_t len = min(bytes, UCSI_MAX_DATA_LENGTH(con->ucsi));
 	u64 command;
-	u8 offset;
+	size_t offset;
 	int ret;
 
 	for (offset = 0; offset < bytes; offset += len) {
+		if (offset > U8_MAX)
+			return -EOVERFLOW;
 		len = min(len, bytes - offset);
 
 		command = UCSI_COMMAND(UCSI_GET_PD_MESSAGE) | UCSI_CONNECTOR_NUMBER(con->num);

@@ -112,7 +112,7 @@ static int bh1750_read(struct bh1750_data *data, int *val)
 	int ret;
 	__be16 result;
 	const struct bh1750_chip_info *chip_info = data->chip_info;
-	unsigned long delay = chip_info->mtreg_to_usec * data->mtreg;
+	unsigned long delay = (unsigned long)chip_info->mtreg_to_usec * data->mtreg;
 
 	/*
 	 * BH1721 will enter continuous mode on receiving this command.

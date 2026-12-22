@@ -251,7 +251,7 @@ static int ltrf216a_get_lux(struct ltrf216a_data *data)
 	if (greendata < 0)
 		return greendata;
 
-	lux = greendata * data->info->lux_multiplier * LTRF216A_WIN_FAC;
+	lux = (u64)greendata * data->info->lux_multiplier * LTRF216A_WIN_FAC;
 
 	return lux;
 }

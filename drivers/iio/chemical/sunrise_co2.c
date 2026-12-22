@@ -324,7 +324,7 @@ static ssize_t sunrise_error_status_read(struct iio_dev *iiodev,
 	ssize_t len = 0;
 	u16 value;
 	int ret;
-	u8 i;
+	unsigned int i;
 
 	mutex_lock(&sunrise->lock);
 	ret = sunrise_read_word(sunrise, SUNRISE_ERROR_STATUS_REG, &value);

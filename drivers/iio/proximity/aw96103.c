@@ -472,7 +472,7 @@ static int aw96103_reg_version_comp(struct aw96103 *aw96103,
 				    struct aw_bin *aw_bin)
 {
 	u32 blfilt1_data, fw_ver;
-	unsigned char i;
+	unsigned int i;
 	int ret;
 
 	ret = regmap_read(aw96103->regmap, AW96103_REG_FWVER2, &fw_ver);

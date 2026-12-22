@@ -287,7 +287,8 @@ static int bmc150_magn_set_power_state(struct bmc150_magn_data *data, bool on)
 static int bmc150_magn_get_odr(struct bmc150_magn_data *data, int *val)
 {
 	int ret, reg_val;
-	u8 i, odr_val;
+	u8 odr_val;
+	size_t i;
 
 	ret = regmap_read(data->regmap, BMC150_MAGN_REG_OPMODE_ODR, &reg_val);
 	if (ret < 0)
@@ -305,7 +306,7 @@ static int bmc150_magn_get_odr(struct bmc150_magn_data *data, int *val)
 
 static int bmc150_magn_set_odr(struct bmc150_magn_data *data, int val)
 {
-	u8 i;
+	size_t i;
 
 	for (i = 0; i < ARRAY_SIZE(bmc150_magn_samp_freq_table); i++) {
 		if (bmc150_magn_samp_freq_table[i].freq != val)
@@ -579,7 +580,7 @@ static ssize_t bmc150_magn_show_samp_freq_avail(struct device *dev,
 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
 	struct bmc150_magn_data *data = iio_priv(indio_dev);
 	size_t len = 0;
-	u8 i;
+	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(bmc150_magn_samp_freq_table); i++) {
 		if (bmc150_magn_samp_freq_table[i].freq > data->max_odr)

@@ -2280,24 +2280,28 @@ static int cyapa_gen5_read_panel_scan_raw_data(struct cyapa *cyapa,
 			break;
 
 		data_size = (resp_data[9] & GEN5_PWC_DATA_ELEMENT_SIZE_MASK);
+		if (data_size != 1 && data_size != 2 && data_size != 4)
+			return -EINVAL;
+		if (resp_len > sizeof(resp_data) ||
+		    read_elements > (resp_len - GEN5_RESP_DATA_STRUCTURE_OFFSET) / data_size ||
+		    read_elements > U16_MAX - offset ||
+		    (intp && read_elements > raw_data_max_num - count))
+			return -EINVAL;
+
 		offset += read_elements;
-		if (read_elements) {
-			for (i = GEN5_RESP_DATA_STRUCTURE_OFFSET;
-			     i < (read_elements * data_size +
-					GEN5_RESP_DATA_STRUCTURE_OFFSET);
-			     i += data_size) {
-				value = cyapa_parse_structure_data(resp_data[9],
-						&resp_data[i], data_size);
-				*raw_data_min = min(value, *raw_data_min);
-				*raw_data_max = max(value, *raw_data_max);
+		for (i = 0; i < read_elements; i++) {
+			int pos = GEN5_RESP_DATA_STRUCTURE_OFFSET + i * data_size;
 
-				if (intp)
-					put_unaligned_le32(value, &intp[count]);
+			value = cyapa_parse_structure_data(resp_data[9],
+							   &resp_data[pos], data_size);
+			*raw_data_min = min(value, *raw_data_min);
+			*raw_data_max = max(value, *raw_data_max);
 
-				sum += value;
-				count++;
+			if (intp)
+				put_unaligned_le32(value, &intp[count]);
 
-			}
+			sum += value;
+			count++;
 		}
 
 		if (count >= raw_data_max_num)

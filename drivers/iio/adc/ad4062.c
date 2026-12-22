@@ -309,7 +309,7 @@ static ssize_t sampling_frequency_available_show(struct device *dev,
 {
 	int ret = 0;
 
-	for (u8 i = 0; i < ARRAY_SIZE(ad4062_conversion_freqs); i++)
+	for (unsigned int i = 0; i < ARRAY_SIZE(ad4062_conversion_freqs); i++)
 		ret += sysfs_emit_at(buf, ret, "%d%s", ad4062_conversion_freqs[i],
 				     i != (ARRAY_SIZE(ad4062_conversion_freqs) - 1) ? " " : "\n");
 	return ret;
@@ -383,7 +383,7 @@ static int ad4062_calc_sampling_frequency(unsigned int fosc, unsigned int oversa
 
 static int ad4062_populate_sampling_frequency(struct ad4062_state *st)
 {
-	for (u8 i = 0; i < ARRAY_SIZE(ad4062_conversion_freqs); i++)
+	for (unsigned int i = 0; i < ARRAY_SIZE(ad4062_conversion_freqs); i++)
 		st->samp_freqs[i] =
 			ad4062_calc_sampling_frequency(ad4062_conversion_freqs[i],
 						       st->oversamp_ratio);

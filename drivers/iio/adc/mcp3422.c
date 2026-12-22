@@ -192,7 +192,7 @@ static int mcp3422_write_raw(struct iio_dev *iio,
 	u8 config = adc->config;
 	u8 req_channel = channel->channel;
 	u8 sample_rate = FIELD_GET(MCP3422_SRATE_MASK, config);
-	u8 i;
+	unsigned int i;
 
 	switch (mask) {
 	case IIO_CHAN_INFO_SCALE:

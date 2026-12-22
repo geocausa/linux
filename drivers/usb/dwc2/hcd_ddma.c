@@ -942,7 +942,7 @@ static void dwc2_complete_isoc_xfer_ddma(struct dwc2_hsotg *hsotg,
 	struct dwc2_hcd_iso_packet_desc *frame_desc;
 	struct dwc2_qtd *qtd, *qtd_tmp;
 	struct dwc2_qh *qh;
-	u16 idx;
+	unsigned int idx;
 	int rc;
 
 	qh = chan->qh;

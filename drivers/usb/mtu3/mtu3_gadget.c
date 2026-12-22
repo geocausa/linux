@@ -690,7 +690,7 @@ static void init_hw_ep(struct mtu3 *mtu, struct mtu3_ep *mep,
 
 static void mtu3_gadget_init_eps(struct mtu3 *mtu)
 {
-	u8 epnum;
+	int epnum;
 
 	/* initialize endpoint list just once */
 	INIT_LIST_HEAD(&(mtu->g.ep_list));
