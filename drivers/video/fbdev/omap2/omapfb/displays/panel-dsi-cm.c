@@ -994,7 +994,9 @@ static int dsicm_memory_read(struct omap_dss_device *dssdev,
 	int plen;
 	unsigned buf_used = 0;
 
-	if (size < w * h * 3)
+	size_t requested;
+
+	if (check_mul_overflow((size_t)w * h, 3, &requested) || size < requested)
 		return -ENOMEM;
 
 	mutex_lock(&ddata->lock);
@@ -1004,9 +1006,8 @@ static int dsicm_memory_read(struct omap_dss_device *dssdev,
 		goto err1;
 	}
 
-	size = min(w * h * 3,
-			dssdev->panel.timings.x_res *
-			dssdev->panel.timings.y_res * 3);
+	size = min(requested, size_mul((size_t)dssdev->panel.timings.x_res *
+				       dssdev->panel.timings.y_res, 3));
 
 	in->ops.dsi->bus_lock(in);
 

@@ -489,8 +489,8 @@ static int ps3fb_sync(struct fb_info *info, u32 frame)
 		goto out;
 	}
 
-	xdr_base = frame * par->xdr_frame_size;
-	ddr_base = frame * par->ddr_frame_size;
+	xdr_base = (u64)frame * par->xdr_frame_size;
+	ddr_base = (u64)frame * par->ddr_frame_size;
 
 	ps3fb_sync_image(info->device, ddr_base + par->full_offset,
 			 ddr_base + par->fb_offset, xdr_base + par->pan_offset,
@@ -656,7 +656,7 @@ static int ps3fb_set_par(struct fb_info *info)
 	if (par->full_offset)
 		lines++;
 	maxlines = info->fix.smem_len / ddr_line_length;
-	for (dst = 0; lines; dst += maxlines * ddr_line_length) {
+	for (dst = 0; lines; dst += (u64)maxlines * ddr_line_length) {
 		unsigned int l = min(lines, maxlines);
 		ps3fb_sync_image(info->device, 0, dst, 0, vmode->xres, l,
 				 ddr_line_length, ddr_line_length);

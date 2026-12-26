@@ -393,12 +393,15 @@ static void offb_init_fb(struct platform_device *parent, const char *name,
 			 int pitch, unsigned long address,
 			 int foreign_endian, struct device_node *dp)
 {
-	unsigned long res_size = pitch * height;
+	unsigned long res_size;
 	unsigned long res_start = address;
 	struct fb_fix_screeninfo *fix;
 	struct fb_var_screeninfo *var;
 	struct fb_info *info;
 	struct offb_par *par;
+
+	if (pitch <= 0 || height <= 0 || check_mul_overflow(pitch, height, &res_size))
+		return;
 
 	if (!request_mem_region(res_start, res_size, "offb"))
 		return;

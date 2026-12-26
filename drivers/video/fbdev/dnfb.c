@@ -154,7 +154,8 @@ void dnfb_copyarea(struct fb_info *info, const struct fb_copyarea *area)
 	int incr, y_delta, pre_read = 0, x_end, x_word_count;
 	uint start_mask, end_mask, dest;
 	ushort *src, dummy;
-	short i, j;
+	unsigned int i;
+	int j;
 
 	incr = (area->dy <= area->sy) ? 1 : -1;
 

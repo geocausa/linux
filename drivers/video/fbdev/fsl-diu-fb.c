@@ -1137,7 +1137,9 @@ static int fsl_diu_set_par(struct fb_info *info)
 
 	set_fix(info);
 
-	len = info->var.yres_virtual * info->fix.line_length;
+	if (check_mul_overflow(info->var.yres_virtual, info->fix.line_length, &len) ||
+	    len > UINT_MAX)
+		return -EOVERFLOW;
 	/* Alloc & dealloc each time resolution/bpp change */
 	if (len != info->fix.smem_len) {
 		if (info->fix.smem_start)

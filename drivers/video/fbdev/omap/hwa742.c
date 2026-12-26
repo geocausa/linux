@@ -790,10 +790,13 @@ static int setup_tearsync(unsigned long pix_clk, int extif_div)
 	int hdisp, vdisp;
 	int hndp, vndp;
 	int hsw, vsw;
-	int hs, vs;
+	u64 hs, vs;
 	int hs_pol_inv, vs_pol_inv;
 	int use_hsvs, use_ndp;
 	u8  b;
+
+	if (pix_clk < 1000)
+		return -EINVAL;
 
 	hsw = hwa742_read_reg(HWA742_HS_W_REG);
 	vsw = hwa742_read_reg(HWA742_VS_W_REG);
@@ -863,16 +866,15 @@ static int setup_tearsync(unsigned long pix_clk, int extif_div)
 		}
 	}
 
-	hs = hs * 1000000 / (pix_clk / 1000);			/* ps */
-	hs *= 1000;
-
-	vs = vs * (hdisp + hndp) * 1000000 / (pix_clk / 1000);	/* ps */
-	vs *= 1000;
+	hs = div_u64(hs * 1000000, pix_clk / 1000) * 1000;
+	vs = div_u64(vs * (hdisp + hndp) * 1000000, pix_clk / 1000) * 1000;
 
 	if (vs <= hs)
 		return -EDOM;
 	/* set VS to 120% of HS to minimize VS detection time */
-	vs = hs * 12 / 10;
+	vs = div_u64(hs * 12, 10);
+	if (vs > INT_MAX)
+		return -ERANGE;
 	/* minimize HS too */
 	hs = 10000;
 
@@ -888,7 +890,7 @@ static int setup_tearsync(unsigned long pix_clk, int extif_div)
 		"pix_clk %ld HZ pix_tx_time %ld ps line_upd_time %ld ps\n",
 		pix_clk, hwa742.pix_tx_time, hwa742.line_upd_time);
 	dev_dbg(hwa742.fbdev->dev,
-		"hs %d ps vs %d ps mode %d vsync_only %d\n",
+		"hs %llu ps vs %llu ps mode %d vsync_only %d\n",
 		hs, vs, (b & 0x3), !use_hsvs);
 
 	return hwa742.extif->setup_tearsync(1, hs, vs,

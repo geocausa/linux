@@ -445,7 +445,10 @@ static int check_fb_size(const struct omapfb_info *ofbi,
 {
 	unsigned long max_frame_size = ofbi->region->size;
 	int bytespp = var->bits_per_pixel >> 3;
-	unsigned long line_size = var->xres_virtual * bytespp;
+	unsigned long line_size;
+
+	if (check_mul_overflow(var->xres_virtual, bytespp, &line_size))
+		return -EOVERFLOW;
 
 	if (ofbi->rotation_type == OMAP_DSS_ROT_VRFB) {
 		/* One needs to check for both VRFB and OMAPFB limitations. */
@@ -464,15 +467,16 @@ static int check_fb_size(const struct omapfb_info *ofbi,
 
 	DBG("max frame size %lu, line size %lu\n", max_frame_size, line_size);
 
-	if (line_size * var->yres_virtual > max_frame_size)
+	if (size_mul(line_size, var->yres_virtual) > max_frame_size)
 		shrink_height(max_frame_size, var);
 
-	if (line_size * var->yres_virtual > max_frame_size) {
+	if (size_mul(line_size, var->yres_virtual) > max_frame_size) {
 		shrink_width(max_frame_size, var);
-		line_size = var->xres_virtual * bytespp;
+		if (check_mul_overflow(var->xres_virtual, bytespp, &line_size))
+			return -EOVERFLOW;
 	}
 
-	if (line_size * var->yres_virtual > max_frame_size) {
+	if (size_mul(line_size, var->yres_virtual) > max_frame_size) {
 		DBG("cannot fit FB to memory\n");
 		return -EINVAL;
 	}
@@ -1455,10 +1459,11 @@ static int omapfb_alloc_fbmem_display(struct fb_info *fbi, unsigned long size,
 			size = max(omap_vrfb_min_phys_size(w, h, bytespp),
 					omap_vrfb_min_phys_size(h, w, bytespp));
 
-			DBG("adjusting fb mem size for VRFB, %u -> %lu\n",
-					w * h * bytespp, size);
+			DBG("adjusting fb mem size for VRFB, %llu -> %lu\n",
+					(u64)w * h * bytespp, size);
 		} else {
-			size = w * h * bytespp;
+			if (check_mul_overflow((size_t)w * h, bytespp, &size))
+				return -EOVERFLOW;
 		}
 	}
 
