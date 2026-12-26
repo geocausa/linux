@@ -6716,8 +6716,8 @@ static unsigned long ibmvnic_get_desired_dma(struct vio_dev *vdev)
 		ret += 4 * PAGE_SIZE; /* the scrq message queue */
 
 	for (i = 0; i < adapter->num_active_rx_pools; i++)
-		ret += adapter->rx_pool[i].size *
-		    IOMMU_PAGE_ALIGN(adapter->rx_pool[i].buff_size, tbl);
+		ret += (unsigned long)adapter->rx_pool[i].size *
+		       IOMMU_PAGE_ALIGN((unsigned long)adapter->rx_pool[i].buff_size, tbl);
 
 	return ret;
 }
