@@ -1536,7 +1536,7 @@ static void hclge_clear_fd_rules_in_list(struct hclge_dev *hdev,
 {
 	struct hclge_fd_rule *rule;
 	struct hlist_node *node;
-	u16 location;
+	unsigned long location;
 
 	spin_lock_bh(&hdev->fd_rule_lock);
 
