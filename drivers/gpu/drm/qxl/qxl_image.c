@@ -61,7 +61,12 @@ qxl_image_alloc_objects(struct qxl_device *qdev,
 			int height, int stride)
 {
 	struct qxl_drm_image *image;
-	int ret;
+	int ret, chunk_size;
+
+	if (height < 0 || stride < 0 ||
+	    check_mul_overflow(height, stride, &chunk_size) ||
+	    check_add_overflow(chunk_size, sizeof(struct qxl_data_chunk), &chunk_size))
+		return -EOVERFLOW;
 
 	image = kmalloc_obj(struct qxl_drm_image);
 	if (!image)
@@ -75,8 +80,7 @@ qxl_image_alloc_objects(struct qxl_device *qdev,
 		return ret;
 	}
 
-	ret = qxl_allocate_chunk(qdev, release, image,
-				sizeof(struct qxl_data_chunk) + (unsigned long)stride * height);
+	ret = qxl_allocate_chunk(qdev, release, image, chunk_size);
 	if (ret) {
 		qxl_bo_unref(&image->bo);
 		kfree(image);
@@ -169,9 +173,10 @@ qxl_image_init_helper(struct qxl_device *qdev,
 			unsigned int page_base, page_offset, out_offset;
 
 			for (i = 0 ; i < height ; ++i) {
-				i_data = (void *)data + i * stride;
+				i_data = (void *)data + (size_t)i * stride;
 				remain = linesize;
-				out_offset = offsetof(struct qxl_data_chunk, data) + i * chunk_stride;
+				out_offset = offsetof(struct qxl_data_chunk, data) +
+					     (size_t)i * chunk_stride;
 
 				while (remain > 0) {
 					page_base = out_offset & PAGE_MASK;

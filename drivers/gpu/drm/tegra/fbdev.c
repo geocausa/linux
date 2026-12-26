@@ -87,7 +87,7 @@ int tegra_fbdev_driver_fbdev_probe(struct drm_fb_helper *helper,
 	format = drm_get_format_info(drm, fourcc, DRM_FORMAT_MOD_LINEAR);
 	pitch = round_up(drm_format_info_min_pitch(format, 0, sizes->surface_width),
 			 tegra->pitch_align);
-	size = ALIGN(pitch * sizes->surface_height, PAGE_SIZE);
+	size = ALIGN((u64)pitch * sizes->surface_height, PAGE_SIZE);
 
 	bo = tegra_bo_create(drm, size, 0);
 	if (IS_ERR(bo))

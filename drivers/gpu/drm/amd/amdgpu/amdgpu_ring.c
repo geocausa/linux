@@ -241,7 +241,7 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
 	int sched_hw_submission = amdgpu_sched_hw_submission;
 	u32 *num_sched;
 	u32 hw_ip;
-	unsigned int max_ibs_dw;
+	unsigned int max_ibs_dw, ring_dw;
 
 	/* Set the hw submission limit higher for KIQ because
 	 * it's used for a number of gfx/compute tasks by both
@@ -255,6 +255,22 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
 		sched_hw_submission = 8;
 	else if (ring == &adev->sdma.instance[0].page)
 		sched_hw_submission = 256;
+
+	ring_dw = max_dw;
+	if (ring->funcs->type != AMDGPU_RING_TYPE_CPER) {
+		max_ibs_dw = ring->funcs->emit_frame_size +
+			     amdgpu_ring_max_ibs(ring->funcs->type) * ring->funcs->emit_ib_size;
+		max_ibs_dw = (max_ibs_dw + ring->funcs->align_mask) & ~ring->funcs->align_mask;
+
+		if (WARN_ON(max_ibs_dw > max_dw))
+			max_dw = max_ibs_dw;
+
+		if (sched_hw_submission <= 0 ||
+		    check_mul_overflow(max_dw, sched_hw_submission, &ring_dw))
+			return -EOVERFLOW;
+	}
+	if (!ring_dw || ring_dw > BIT(29))
+		return -EOVERFLOW;
 
 	if (ring->adev == NULL) {
 		if (adev->num_rings >= AMDGPU_MAX_RINGS)
@@ -337,16 +353,9 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
 			return r;
 		}
 
-		max_ibs_dw = ring->funcs->emit_frame_size +
-			     amdgpu_ring_max_ibs(ring->funcs->type) * ring->funcs->emit_ib_size;
-		max_ibs_dw = (max_ibs_dw + ring->funcs->align_mask) & ~ring->funcs->align_mask;
-
-		if (WARN_ON(max_ibs_dw > max_dw))
-			max_dw = max_ibs_dw;
-
-		ring->ring_size = roundup_pow_of_two(max_dw * 4 * sched_hw_submission);
+		ring->ring_size = roundup_pow_of_two(ring_dw * 4);
 	} else {
-		ring->ring_size = roundup_pow_of_two(max_dw * 4);
+		ring->ring_size = roundup_pow_of_two(ring_dw * 4);
 		ring->count_dw = (ring->ring_size - 4) >> 2;
 		/* ring buffer is empty now */
 		ring->wptr = *ring->rptr_cpu_addr = 0;
