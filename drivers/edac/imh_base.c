@@ -65,7 +65,7 @@ struct local_reg {
 		.pbase	= (north ? (cfg)->mmio_base_l_north :			\
 			  (cfg)->mmio_base_l_south) +				\
 			  (cfg)->ip_name##_base +				\
-			  (cfg)->ip_name##_size * (ip_idx),			\
+			  (u64)(cfg)->ip_name##_size * (ip_idx),			\
 		.size	= (cfg)->ip_name##_size,				\
 		.offset	= (cfg)->ip_name##_reg_##reg_name##_offset,		\
 		.width	= (cfg)->ip_name##_reg_##reg_name##_width,		\

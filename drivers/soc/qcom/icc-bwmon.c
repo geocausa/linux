@@ -553,11 +553,10 @@ static unsigned int bwmon_kbps_to_count(struct icc_bwmon *bwmon,
 static void bwmon_set_threshold(struct icc_bwmon *bwmon,
 				struct regmap_field *reg, unsigned int kbps)
 {
-	unsigned int thres;
+	u64 thres = (u64)bwmon_kbps_to_count(bwmon, kbps) * bwmon->data->sample_ms;
 
-	thres = mult_frac(bwmon_kbps_to_count(bwmon, kbps),
-			  bwmon->data->sample_ms, MSEC_PER_SEC);
-	regmap_field_write(reg, thres);
+	thres = div_u64(thres, MSEC_PER_SEC);
+	regmap_field_write(reg, min_t(u64, thres, UINT_MAX));
 }
 
 static void bwmon_start(struct icc_bwmon *bwmon)

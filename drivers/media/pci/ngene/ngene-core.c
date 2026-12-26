@@ -882,16 +882,19 @@ static int AllocateRingBuffers(struct pci_dev *pci_dev,
 {
 	dma_addr_t tmp;
 	u32 i, j;
-	u32 SCListMemSize = pRingBuffer->NumBuffers
-		* ((Buffer2Length != 0) ? (NUM_SCATTER_GATHER_ENTRIES * 2) :
-		    NUM_SCATTER_GATHER_ENTRIES)
-		* sizeof(struct HW_SCATTER_GATHER_ELEMENT);
+	u32 SCListMemSize;
+	size_t entries = Buffer2Length ? 2 * NUM_SCATTER_GATHER_ENTRIES :
+					NUM_SCATTER_GATHER_ENTRIES;
 
 	u64 PASCListMem;
 	struct HW_SCATTER_GATHER_ELEMENT *SCListEntry;
 	u64 PASCListEntry;
 	struct SBufferHeader *Cur;
 	void *SCListMem;
+
+	if (check_mul_overflow(pRingBuffer->NumBuffers,
+			       entries * sizeof(*SCListEntry), &SCListMemSize))
+		return -EOVERFLOW;
 
 	if (SCListMemSize < 4096)
 		SCListMemSize = 4096;

@@ -318,9 +318,14 @@ static int hci_dma_init(struct i3c_hci *hci)
 		dev_dbg(&hci->master.dev,
 			"xfer_struct_sz = %d, resp_struct_sz = %d",
 			rh->xfer_struct_sz, rh->resp_struct_sz);
-		xfers_sz = round_up(rh->xfer_struct_sz * rh->xfer_entries, 4);
-		resps_sz = rh->resp_struct_sz * rh->xfer_entries;
-		rh->xfer_alloc_sz = xfers_sz + resps_sz;
+		ret = -EOVERFLOW;
+		if (check_mul_overflow(rh->xfer_struct_sz, rh->xfer_entries, &xfers_sz) ||
+		    check_mul_overflow(rh->resp_struct_sz, rh->xfer_entries, &resps_sz) ||
+		    xfers_sz > UINT_MAX - 3)
+			goto err_out;
+		xfers_sz = round_up(xfers_sz, 4);
+		if (check_add_overflow(xfers_sz, resps_sz, &rh->xfer_alloc_sz))
+			goto err_out;
 
 		rh->xfer = dma_alloc_coherent(rings->sysdev, rh->xfer_alloc_sz,
 					      &rh->xfer_dma, GFP_KERNEL);
