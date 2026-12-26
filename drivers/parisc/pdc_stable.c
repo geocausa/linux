@@ -724,9 +724,9 @@ static ssize_t pdcs_fastsize_read(struct kobject *kobj,
 static ssize_t pdcs_osdep2_read(struct kobject *kobj,
 				struct kobj_attribute *attr, char *buf)
 {
-	char *out = buf;
+	int len = 0;
 	unsigned long size;
-	unsigned short i;
+	unsigned long i;
 	u32 result;
 
 	if (unlikely(pdcs_size <= 224))
@@ -737,14 +737,16 @@ static ssize_t pdcs_osdep2_read(struct kobject *kobj,
 	if (!buf)
 		return -EINVAL;
 
-	for (i=0; i<size; i+=4) {
+	for (i = 0; i < size; i += 4) {
 		if (unlikely(pdc_stable_read(PDCS_ADDR_OSD2 + i, &result,
 					sizeof(result)) != PDC_OK))
 			return -EIO;
-		out += sprintf(out, "0x%.8x\n", result);
+		len += sysfs_emit_at(buf, len, "0x%.8x\n", result);
+		if (len >= PAGE_SIZE - 1)
+			break;
 	}
 
-	return out - buf;
+	return len;
 }
 
 /**
@@ -912,7 +914,7 @@ static ssize_t pdcs_osdep2_write(struct kobject *kobj,
 				 const char *buf, size_t count)
 {
 	unsigned long size;
-	unsigned short i;
+	size_t i;
 	u8 in[4];
 
 	if (!capable(CAP_SYS_ADMIN))
@@ -934,7 +936,7 @@ static ssize_t pdcs_osdep2_write(struct kobject *kobj,
 
 	/* We'll use a local copy of buf */
 
-	for (i=0; i<count; i+=4) {
+	for (i = 0; i < count; i += 4) {
 		memset(in, 0, 4);
 		memcpy(in, buf+i, (count-i < 4) ? count-i : 4);
 		if (unlikely(pdc_stable_write(PDCS_ADDR_OSD2 + i, &in,
