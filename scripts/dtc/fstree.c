@@ -6,6 +6,8 @@
 #include "dtc.h"
 
 #include <dirent.h>
+#include <fcntl.h>
+#include <unistd.h>
 #include <sys/stat.h>
 
 static struct node *read_fstree(const char *dirname)
@@ -30,22 +32,31 @@ static struct node *read_fstree(const char *dirname)
 
 		tmpname = join_path(dirname, de->d_name);
 
-		if (stat(tmpname, &st) < 0)
+		if (fstatat(dirfd(d), de->d_name, &st, 0) < 0)
 			die("stat(%s): %s\n", tmpname, strerror(errno));
 
 		if (S_ISREG(st.st_mode)) {
 			struct property *prop;
+			struct stat opened;
 			FILE *pfile;
+			int fd;
 
-			pfile = fopen(tmpname, "rb");
-			if (! pfile) {
+			fd = openat(dirfd(d), de->d_name, O_RDONLY | O_NONBLOCK | O_NOCTTY);
+			pfile = fd < 0 ? NULL : fdopen(fd, "rb");
+			if (!pfile) {
 				fprintf(stderr,
 					"WARNING: Cannot open %s: %s\n",
 					tmpname, strerror(errno));
+				if (fd >= 0)
+					close(fd);
+			} else if (fstat(fd, &opened) || !S_ISREG(opened.st_mode) ||
+				   st.st_dev != opened.st_dev || st.st_ino != opened.st_ino) {
+				fclose(pfile);
+				die("File changed while reading %s", tmpname);
 			} else {
 				prop = build_property(de->d_name,
 						      data_copy_file(pfile,
-								     st.st_size),
+								     opened.st_size),
 						      NULL);
 				add_property(tree, prop);
 				fclose(pfile);

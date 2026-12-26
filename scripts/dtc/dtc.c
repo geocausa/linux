@@ -4,6 +4,8 @@
  */
 
 #include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 #include "dtc.h"
 #include "srcpos.h"
@@ -135,25 +137,24 @@ static const char *guess_input_format(const char *fname, const char *fallback)
 {
 	struct stat statbuf;
 	fdt32_t magic;
-	FILE *f;
+	int fd;
+	ssize_t len;
 
-	if (stat(fname, &statbuf) != 0)
+	fd = open(fname, O_RDONLY | O_NONBLOCK | O_NOCTTY);
+	if (fd < 0)
 		return fallback;
-
-	if (S_ISDIR(statbuf.st_mode))
-		return "fs";
-
-	if (!S_ISREG(statbuf.st_mode))
-		return fallback;
-
-	f = fopen(fname, "r");
-	if (f == NULL)
-		return fallback;
-	if (fread(&magic, 4, 1, f) != 1) {
-		fclose(f);
+	if (fstat(fd, &statbuf) != 0) {
+		close(fd);
 		return fallback;
 	}
-	fclose(f);
+	if (!S_ISREG(statbuf.st_mode)) {
+		close(fd);
+		return S_ISDIR(statbuf.st_mode) ? "fs" : fallback;
+	}
+	len = read(fd, &magic, sizeof(magic));
+	close(fd);
+	if (len != sizeof(magic))
+		return fallback;
 
 	if (fdt32_to_cpu(magic) == FDT_MAGIC)
 		return "dtb";
