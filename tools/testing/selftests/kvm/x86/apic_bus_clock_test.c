@@ -86,7 +86,7 @@ static void apic_guest_code(u64 apic_hz, u64 delay_ms)
 		 */
 		apic_write_reg(APIC_TMICT, 0);
 
-		freq = (tmict - tmcct) * tdcrs[i].divide_count * tsc_hz / (tsc1 - tsc0);
+		freq = (u64)(tmict - tmcct) * tdcrs[i].divide_count * tsc_hz / (tsc1 - tsc0);
 		/* Check if measured frequency is within 5% of configured frequency. */
 		__GUEST_ASSERT(freq < apic_hz * 105 / 100 && freq > apic_hz * 95 / 100,
 			       "Frequency = %lu (wanted %lu - %lu), bus = %lu, div = %u, tsc = %lu",

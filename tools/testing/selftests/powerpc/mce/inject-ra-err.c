@@ -39,9 +39,8 @@ static int test_ra_error(void)
 	attr.version = 1;
 	attr.vas_id = 0;
 
-	SKIP_IF(access(devname, F_OK));
-
 	fd = open(devname, O_RDWR);
+	SKIP_IF(fd < 0 && errno == ENOENT);
 	FAIL_IF(fd < 0);
 	FAIL_IF(ioctl(fd, VAS_TX_WIN_OPEN, &attr) < 0);
 	FAIL_IF(sigaction(SIGBUS, &act, NULL) != 0);

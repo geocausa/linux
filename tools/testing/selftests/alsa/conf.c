@@ -148,9 +148,8 @@ static char *sysfs_get(const char *sysfs_root, const char *id)
 	if (id[0] == '/')
 		id++;
 	snprintf(path, sizeof(path), "%s/%s", sysfs_root, id);
-	if (lstat(path, &sb) != 0)
-		return NULL;
-	if (S_ISLNK(sb.st_mode)) {
+	fd = open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_NOCTTY);
+	if (fd < 0 && errno == ELOOP) {
 		len = readlink(path, link, sizeof(link) - 1);
 		if (len <= 0) {
 			ksft_exit_fail_msg("sysfs: cannot read link '%s': %s\n",
@@ -163,17 +162,15 @@ static char *sysfs_get(const char *sysfs_root, const char *id)
 			return strdup(e + 1);
 		return NULL;
 	}
-	if (S_ISDIR(sb.st_mode))
-		return NULL;
-	if ((sb.st_mode & S_IRUSR) == 0)
-		return NULL;
-
-	fd = open(path, O_RDONLY);
 	if (fd < 0) {
-		if (errno == ENOENT)
+		if (errno == ENOENT || errno == EACCES)
 			return NULL;
 		ksft_exit_fail_msg("sysfs: open failed for '%s': %s\n",
 				   path, strerror(errno));
+	}
+	if (fstat(fd, &sb) || !S_ISREG(sb.st_mode) || !(sb.st_mode & 0400)) {
+		close(fd);
+		return NULL;
 	}
 	len = read(fd, path, sizeof(path)-1);
 	close(fd);
