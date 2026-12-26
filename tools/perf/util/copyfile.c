@@ -11,35 +11,29 @@
 #include <string.h>
 #include <unistd.h>
 
-static int slow_copyfile(const char *from, const char *to, struct nsinfo *nsi)
+static int slow_copyfile(int fromfd, int tofd)
 {
-	int err = -1;
-	char *line = NULL;
-	size_t n;
-	FILE *from_fp, *to_fp;
-	struct nscookie nsc;
+	char buf[4096];
 
-	nsinfo__mountns_enter(nsi, &nsc);
-	from_fp = fopen(from, "r");
-	nsinfo__mountns_exit(&nsc);
-	if (from_fp == NULL)
-		goto out;
+	for (;;) {
+		ssize_t n = read(fromfd, buf, sizeof(buf));
+		ssize_t pos = 0;
 
-	to_fp = fopen(to, "w");
-	if (to_fp == NULL)
-		goto out_fclose_from;
+		if (n < 0 && errno == EINTR)
+			continue;
+		if (n <= 0)
+			return n == 0 ? 0 : -1;
 
-	while (getline(&line, &n, from_fp) > 0)
-		if (fputs(line, to_fp) == EOF)
-			goto out_fclose_to;
-	err = 0;
-out_fclose_to:
-	fclose(to_fp);
-	free(line);
-out_fclose_from:
-	fclose(from_fp);
-out:
-	return err;
+		while (pos < n) {
+			ssize_t written = write(tofd, buf + pos, n - pos);
+
+			if (written < 0 && errno == EINTR)
+				continue;
+			if (written <= 0)
+				return -1;
+			pos += written;
+		}
+	}
 }
 
 int copyfile_offset(int ifd, loff_t off_in, int ofd, loff_t off_out, u64 size)
@@ -80,11 +74,13 @@ static int copyfile_mode_ns(const char *from, const char *to, mode_t mode,
 	struct nscookie nsc;
 
 	nsinfo__mountns_enter(nsi, &nsc);
-	err = stat(from, &st);
+	fromfd = open(from, O_RDONLY);
 	nsinfo__mountns_exit(&nsc);
-	if (err)
-		goto out;
+	if (fromfd < 0)
+		return -1;
 	err = -1;
+	if (fstat(fromfd, &st))
+		goto out;
 
 	/* extra 'x' at the end is to reserve space for '.' */
 	if (asprintf(&tmp, "%s.XXXXXXx", to) < 0) {
@@ -102,7 +98,7 @@ static int copyfile_mode_ns(const char *from, const char *to, mode_t mode,
 		goto out;
 
 	if (st.st_size == 0) { /* /proc? do it slowly... */
-		err = slow_copyfile(from, tmp, nsi);
+		err = slow_copyfile(fromfd, tofd);
 		if (!err && fchmod(tofd, mode))
 			err = -1;
 		goto out_close_to;
@@ -111,21 +107,15 @@ static int copyfile_mode_ns(const char *from, const char *to, mode_t mode,
 	if (fchmod(tofd, mode))
 		goto out_close_to;
 
-	nsinfo__mountns_enter(nsi, &nsc);
-	fromfd = open(from, O_RDONLY);
-	nsinfo__mountns_exit(&nsc);
-	if (fromfd < 0)
-		goto out_close_to;
-
 	err = copyfile_offset(fromfd, 0, tofd, 0, st.st_size);
 
-	close(fromfd);
 out_close_to:
 	close(tofd);
 	if (!err)
 		err = link(tmp, to);
 	unlink(tmp);
 out:
+	close(fromfd);
 	free(tmp);
 	return err;
 }
