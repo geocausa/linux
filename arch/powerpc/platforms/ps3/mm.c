@@ -477,7 +477,7 @@ static int dma_ioc0_free_chunk(struct dma_chunk *c)
 
 	DBG("%s:start\n", __func__);
 	for (iopage = 0; iopage < (c->len >> r->page_size); iopage++) {
-		offset = (1 << r->page_size) * iopage;
+		offset = (1UL << r->page_size) * iopage;
 		/* put INVALID entry */
 		result = lv1_put_iopte(0,
 				       c->bus_addr + offset,
@@ -590,7 +590,7 @@ static int dma_ioc0_map_pages(struct ps3_dma_region *r, unsigned long phys_addr,
 	DBG("%s: pgsize=%#x len=%#lx pages=%#x iopteflag=%#llx\n", __func__,
 	    r->page_size, r->len, pages, iopte_flag);
 	for (iopage = 0; iopage < pages; iopage++) {
-		offset = (1 << r->page_size) * iopage;
+		offset = (1UL << r->page_size) * iopage;
 		result = lv1_put_iopte(0,
 				       c->bus_addr + offset,
 				       c->lpar_addr + offset,
@@ -615,7 +615,7 @@ static int dma_ioc0_map_pages(struct ps3_dma_region *r, unsigned long phys_addr,
 
 fail_map:
 	for (iopage--; 0 <= iopage; iopage--) {
-		offset = (1 << r->page_size) * iopage;
+		offset = (1UL << r->page_size) * iopage;
 		lv1_put_iopte(0,
 			      c->bus_addr + offset,
 			      c->lpar_addr + offset,

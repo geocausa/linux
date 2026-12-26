@@ -824,6 +824,8 @@ static int parse_thread_groups(struct device_node *dn,
 	int i = 0;
 
 	count = of_property_count_u32_elems(dn, "ibm,thread-groups");
+	if (count < 0)
+		return count;
 	thread_group_array = kcalloc(count, sizeof(u32), GFP_KERNEL);
 	if (!thread_group_array)
 		return -ENOMEM;
@@ -836,10 +838,19 @@ static int parse_thread_groups(struct device_node *dn,
 		int j;
 		struct thread_groups *tg = &tglp->property_tgs[property_idx++];
 
+		if (count - i < 3) {
+			ret = -EOVERFLOW;
+			goto out_free;
+		}
 		tg->property = thread_group_array[i];
 		tg->nr_groups = thread_group_array[i + 1];
 		tg->threads_per_group = thread_group_array[i + 2];
-		total_threads = tg->nr_groups * tg->threads_per_group;
+		if (check_mul_overflow(tg->nr_groups, tg->threads_per_group, &total_threads) ||
+		    total_threads > count - i - 3 ||
+		    total_threads > ARRAY_SIZE(tg->thread_list)) {
+			ret = -EOVERFLOW;
+			goto out_free;
+		}
 
 		thread_list = &thread_group_array[i + 3];
 

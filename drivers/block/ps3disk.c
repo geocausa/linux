@@ -118,7 +118,7 @@ static blk_status_t ps3disk_submit_request_sg(struct ps3_storage_device *dev,
 #endif
 
 	start_sector = blk_rq_pos(req) * priv->blocking_factor;
-	sectors = blk_rq_sectors(req) * priv->blocking_factor;
+	sectors = (u64)blk_rq_sectors(req) * priv->blocking_factor;
 	dev_dbg(&dev->sbd.core, "%s:%u: %s %llu sectors starting at %llu\n",
 		__func__, __LINE__, op, sectors, start_sector);
 
@@ -299,7 +299,7 @@ static u64 ata_id_n_sectors(const u16 *id)
 		if (ata_id_current_chs_valid(id))
 			return ata_id_u32(id, 57);
 		else
-			return id[1] * id[3] * id[6];
+			return (u64)id[1] * id[3] * id[6];
 	}
 }
 
