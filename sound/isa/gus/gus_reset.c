@@ -167,7 +167,7 @@ static void snd_gf1_clear_voices(struct snd_gus_card * gus, unsigned short v_min
 
 void snd_gf1_stop_voices(struct snd_gus_card * gus, unsigned short v_min, unsigned short v_max)
 {
-	short i, ramp_ok;
+	int i, ramp_ok;
 	unsigned short ramp_end;
 
 	if (!in_interrupt()) {	/* this can't be done in interrupt */

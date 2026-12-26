@@ -151,9 +151,9 @@ static int acpbus_dma_start(struct acp_dev_data *adata, unsigned int ch,
 {
 	struct snd_sof_dev *sdev = adata->dev;
 	int ret;
-	u16 dscr;
+	unsigned int dscr;
 
-	if (!dscr_info || !dscr_count)
+	if (!dscr_info || !dscr_count || dscr_count > ACP_MAX_DESC)
 		return -EINVAL;
 
 	for (dscr = 0; dscr < dscr_count; dscr++)
