@@ -746,8 +746,8 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
 					    stats.rx_bufshift);
 		} else {
 			rtl_dbg(rtlpriv, COMP_ERR, DBG_WARNING,
-				"skb->end - skb->tail = %d, len is %d\n",
-				skb->end - skb->tail, len);
+				"skb->end - skb->tail = %td, len is %d\n",
+				skb_end_pointer(skb) - skb_tail_pointer(skb), len);
 			dev_kfree_skb_any(skb);
 			goto new_trx_end;
 		}

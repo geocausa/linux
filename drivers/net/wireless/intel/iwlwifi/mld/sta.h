@@ -156,7 +156,7 @@ iwl_mld_cleanup_sta(void *data, struct ieee80211_sta *sta)
 {
 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
 	struct iwl_mld_link_sta *mld_link_sta;
-	u8 link_id;
+	unsigned int link_id;
 
 	for (int i = 0; i < ARRAY_SIZE(sta->txq); i++)
 		CLEANUP_STRUCT(iwl_mld_txq_from_mac80211(sta->txq[i]));

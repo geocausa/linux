@@ -1165,10 +1165,13 @@ static int rt2x00lib_probe_hw(struct rt2x00_dev *rt2x00dev)
 		 * tx_queues * entry_num and round up to the nearest
 		 * power of 2.
 		 */
-		int kfifo_size =
-			roundup_pow_of_two(rt2x00dev->ops->tx_queues *
-					   rt2x00dev->tx->limit *
-					   sizeof(u32));
+		size_t bytes = array3_size(rt2x00dev->ops->tx_queues,
+					   rt2x00dev->tx->limit, sizeof(u32));
+		unsigned int kfifo_size;
+
+		if (!bytes || bytes > BIT(31))
+			return -EOVERFLOW;
+		kfifo_size = roundup_pow_of_two(bytes);
 
 		status = kfifo_alloc(&rt2x00dev->txstatus_fifo, kfifo_size,
 				     GFP_KERNEL);
