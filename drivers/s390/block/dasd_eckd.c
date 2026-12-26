@@ -2903,7 +2903,8 @@ dasd_eckd_build_format(struct dasd_device *base, struct dasd_device *startdev,
 	struct ccw1 *ccw;
 	void *data;
 	int rpt;
-	int cplength, datasize;
+	int cplength, records;
+	size_t datasize;
 	int i, j;
 	int intensity = 0;
 	int r0_perm;
@@ -2923,6 +2924,9 @@ dasd_eckd_build_format(struct dasd_device *base, struct dasd_device *startdev,
 	rpt = recs_per_track(&base_priv->rdc_data, 0, fdata->blksize);
 
 	nr_tracks = fdata->stop_unit - fdata->start_unit + 1;
+	if (nr_tracks <= 0 || rpt < 0 ||
+	    check_mul_overflow(rpt, nr_tracks, &records) || records > INT_MAX - 2)
+		return ERR_PTR(-EOVERFLOW);
 
 	/*
 	 * fdata->intensity is a bit string that tells us what to do:
@@ -2955,29 +2959,29 @@ dasd_eckd_build_format(struct dasd_device *base, struct dasd_device *startdev,
 	switch (intensity) {
 	case 0x00:	/* Normal format */
 	case 0x08:	/* Normal format, use cdl. */
-		cplength = 2 + (rpt*nr_tracks);
+		cplength = 2 + records;
 		if (use_prefix)
 			datasize = sizeof(struct PFX_eckd_data) +
 				sizeof(struct LO_eckd_data) +
-				rpt * nr_tracks * sizeof(struct eckd_count);
+				records * sizeof(struct eckd_count);
 		else
 			datasize = sizeof(struct DE_eckd_data) +
 				sizeof(struct LO_eckd_data) +
-				rpt * nr_tracks * sizeof(struct eckd_count);
+				records * sizeof(struct eckd_count);
 		break;
 	case 0x01:	/* Write record zero and format track. */
 	case 0x09:	/* Write record zero and format track, use cdl. */
-		cplength = 2 + rpt * nr_tracks;
+		cplength = 2 + records;
 		if (use_prefix)
 			datasize = sizeof(struct PFX_eckd_data) +
 				sizeof(struct LO_eckd_data) +
 				sizeof(struct eckd_count) +
-				rpt * nr_tracks * sizeof(struct eckd_count);
+				records * sizeof(struct eckd_count);
 		else
 			datasize = sizeof(struct DE_eckd_data) +
 				sizeof(struct LO_eckd_data) +
 				sizeof(struct eckd_count) +
-				rpt * nr_tracks * sizeof(struct eckd_count);
+				records * sizeof(struct eckd_count);
 		break;
 	case 0x04:	/* Invalidate track. */
 	case 0x0c:	/* Invalidate track, use cdl. */
@@ -3001,6 +3005,9 @@ dasd_eckd_build_format(struct dasd_device *base, struct dasd_device *startdev,
 	/* room for the label data that R4 carries in addition to its count */
 	if (write_label)
 		datasize += fdata->blksize;
+
+	if (datasize + cplength * sizeof(struct ccw1) + ALIGN(sizeof(*fcp), 8) > INT_MAX)
+		return ERR_PTR(-EOVERFLOW);
 
 	fcp = dasd_fmalloc_request(DASD_ECKD_MAGIC, cplength, datasize, startdev);
 	if (IS_ERR(fcp))

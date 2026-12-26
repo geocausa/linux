@@ -2351,8 +2351,8 @@ static void zfcp_fsf_req_trace(struct zfcp_fsf_req *req, struct scsi_cmnd *scsi)
 	    !(req->status & ZFCP_STATUS_FSFREQ_ERROR)) {
 		zfcp_sdev = sdev_to_zfcp(scsi->device);
 		blktrc.flags |= ZFCP_BLK_LAT_VALID;
-		blktrc.channel_lat = lat_in->channel_lat * ticks;
-		blktrc.fabric_lat = lat_in->fabric_lat * ticks;
+		blktrc.channel_lat = (u64)lat_in->channel_lat * ticks;
+		blktrc.fabric_lat = (u64)lat_in->fabric_lat * ticks;
 
 		switch (req->qtcb->bottom.io.data_direction) {
 		case FSF_DATADIR_DIF_READ_STRIP:

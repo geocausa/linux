@@ -249,7 +249,7 @@ static int find_lnx1_partitions(struct parsed_partitions *state,
 		 * the disk, otherwise we need additional information
 		 * that we can only get from a real DASD device.
 		 */
-		geo_size = geo->cylinders * geo->heads
+		geo_size = (loff_t)geo->cylinders * geo->heads
 			* geo->sectors * secperblk;
 		size = nr_sectors;
 		if (size != geo_size) {
@@ -288,8 +288,8 @@ static int find_cms1_partitions(struct parsed_partitions *state,
 	if (label->cms.disk_offset != 0) {
 		seq_buf_printf(&state->pp_buf, "CMS1/%8s(MDSK):", name);
 		/* disk is reserved minidisk */
-		offset = label->cms.disk_offset * secperblk;
-		size = (label->cms.block_count - 1) * secperblk;
+		offset = (loff_t)label->cms.disk_offset * secperblk;
+		size = ((loff_t)label->cms.block_count - 1) * secperblk;
 	} else {
 		seq_buf_printf(&state->pp_buf, "CMS1/%8s:", name);
 		/*
@@ -303,7 +303,7 @@ static int find_cms1_partitions(struct parsed_partitions *state,
 			offset = 2 * secperblk;
 		else
 			offset = labelsect + secperblk;
-		size = label->cms.block_count * secperblk;
+		size = (loff_t)label->cms.block_count * secperblk;
 	}
 
 	put_partition(state, 1, offset, size-offset);
@@ -386,7 +386,7 @@ int ibm_partition(struct parsed_partitions *state)
 		if (info->format == DASD_FORMAT_LDL) {
 			seq_buf_puts(&state->pp_buf, "(nonl)");
 			size = nr_sectors;
-			offset = (info->label_block + 1) * (blocksize >> 9);
+			offset = ((loff_t)info->label_block + 1) * (blocksize >> 9);
 			put_partition(state, 1, offset, size-offset);
 			seq_buf_puts(&state->pp_buf, "\n");
 		}
